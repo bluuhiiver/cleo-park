@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-locked">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,7 +32,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
 html,body{margin:0;padding:0}
-html.is-locked,body.is-locked{overflow:hidden;overscroll-behavior:none;height:100%;scrollbar-gutter:auto}
 body{min-height:100svh;overflow-x:hidden;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit}
@@ -51,45 +50,15 @@ h1,h2,h3,h4,p{margin:0}
 .v3-topright{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
 .v3-topmeta{white-space:nowrap}
 .v3-brand{display:inline-flex;align-items:baseline;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
-.replay-hint{font-size:8px;letter-spacing:.14em;color:var(--accent);opacity:0;transform:translateY(2px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
-.v3-brand:hover .replay-hint,.v3-brand:focus-visible .replay-hint{opacity:1;transform:none}
-.replay-btn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:#7a7a7a;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
-.replay-btn:hover{color:var(--accent);border-color:var(--accent)}
-
-/* ============ stage 0 · A24 35mm film leader countdown ============ */
-.curtain{position:fixed;inset:0;z-index:950;height:100vh;height:100svh;min-height:100svh;background:#0A0A0C;color:#fff;overflow:hidden;isolation:isolate;touch-action:none;clip-path:inset(0 0 0 0);opacity:1;transition:clip-path .44s cubic-bezier(.76,0,.24,1);will-change:clip-path;cursor:pointer;user-select:none;-webkit-user-select:none}
-body.curtain-open .curtain{clip-path:inset(0 0 100% 0);pointer-events:none}
-.ld-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
-.ld-cross{position:absolute;inset:0;z-index:2;pointer-events:none}
-.ld-cross::before,.ld-cross::after{content:"";position:absolute;background:rgba(255,255,255,.14)}
-.ld-cross::before{left:0;right:0;top:50%;height:1px;margin-top:-.5px}
-.ld-cross::after{top:0;bottom:0;left:50%;width:1px;margin-left:-.5px}
-.ld-dialwrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.ld-dial{position:relative;width:min(320px,72vw);aspect-ratio:1/1}
-.ld-svg{display:block;width:100%;height:100%;overflow:visible}
-.ld-ring{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1;vector-effect:non-scaling-stroke}
-.ld-tick{stroke:rgba(255,255,255,.28);stroke-width:1;vector-effect:non-scaling-stroke}
-.ld-dot{fill:#0047FF}
-.ld-sweep{transform-box:view-box;transform-origin:160px 160px;will-change:transform}
-.ld-sweep-line{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
-.ld-sweep-wedge{fill:#0047FF;opacity:.42}
-.ld-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:.06em;font-family:var(--serif);font-weight:400;font-size:clamp(110px,24vw,170px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;color:#fff;text-align:center;transform-origin:50% 50%}
-.ld-num.is-snap{animation:ldSnap .2s cubic-bezier(.2,.8,.25,1)}
-@keyframes ldSnap{0%{transform:scale(1.12);opacity:.88}100%{transform:scale(1);opacity:1}}
-.ld-corner{position:absolute;z-index:5;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);line-height:1;pointer-events:none;white-space:nowrap}
-.ld-tl{top:calc(22px + env(safe-area-inset-top));left:clamp(18px,4.5vw,48px)}
-.ld-tr{top:calc(22px + env(safe-area-inset-top));right:clamp(18px,4.5vw,48px)}
-.ld-skip{left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);letter-spacing:.24em}
-.sc-flash{position:fixed;inset:0;z-index:960;pointer-events:none;opacity:0;background:#fff}
-.sc-flash.is-on{animation:ldFlash .12s linear forwards}
-@keyframes ldFlash{0%{opacity:1}100%{opacity:0}}
+.v3-brand b{transition:color .25s ease}
+.v3-brand:hover b,.v3-brand:focus-visible b{color:var(--accent)}
 
 /* ============ stage 1 · statement / chapter deck ============ */
 .stage1{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:92svh;padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,56px)}
-.stage1-statement{max-width:1040px;font-family:var(--sans);font-size:clamp(28px,4.4vw,60px);font-weight:600;line-height:1.16;letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.16,.84,.24,1),filter .9s ease}
-.stage1.is-live .stage1-statement{opacity:1;transform:none;filter:none}
+.stage1-statement{max-width:1040px;font-family:var(--sans);font-size:clamp(28px,4.4vw,60px);font-weight:600;line-height:1.16;letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.stage1.is-live .stage1-statement{opacity:1;transform:none}
 .stage1-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(34px,5vw,64px)}
-.gate-card{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,30px);min-height:clamp(112px,12vw,148px);padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) clamp(14px,1.8vw,20px);text-align:left;border:1px solid rgba(13,13,13,.16);border-radius:10px;background:#fff;color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.88,.24,1),border-color .3s ease,background .3s ease}
+.gate-card{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,30px);min-height:clamp(112px,12vw,148px);padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) clamp(14px,1.8vw,20px);text-align:left;border:1px solid rgba(13,13,13,.16);border-radius:10px;background:#fff;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),border-color .3s ease,background .3s ease}
 .gate-card.in{opacity:1;transform:none}
 .gate-card:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.035)}
 .gate-card:active{transform:scale(.994);transition-duration:.15s}
@@ -101,7 +70,8 @@ body.curtain-open .curtain{clip-path:inset(0 0 100% 0);pointer-events:none}
 .gate-name{font-family:var(--sans);font-size:clamp(16px,1.7vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .gate-arrow{font-family:var(--mono);font-size:16px;line-height:1;color:var(--accent);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .gate-card:hover .gate-arrow{transform:translateX(4px)}
-.stage1-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(34px,5vw,56px);font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#7a7a7a}
+.stage1-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(34px,5vw,56px);font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#7a7a7a;opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.stage1.is-live .stage1-foot{opacity:1;transform:none}
 .stage1-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .stage1-links a{color:#5a5a5a;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
 .stage1-links a:hover{color:var(--accent);border-color:var(--accent)}
@@ -289,9 +259,6 @@ body.bp-on .blueprint{opacity:1}
 
 /* ============ scroll progress hairline ============ */
 .scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:930;pointer-events:none;will-change:transform;transition:background .4s ease}
-.cut-flash{position:fixed;inset:0;z-index:920;background:#08090B;opacity:0;pointer-events:none}
-.cut-flash.is-on{animation:cutFlash .16s ease-out forwards}
-@keyframes cutFlash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
 
 /* ============ scroll-choreographed reveal (Stage 2 / 3) ============ */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
@@ -342,50 +309,22 @@ body.bp-on .blueprint{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
-  .ld-num.is-snap{animation:none !important}
-  .stage1-statement,.gate-card,.rv{opacity:1 !important;transform:none !important;filter:none !important}
+  .stage1-statement,.gate-card,.stage1-foot,.rv{opacity:1 !important;transform:none !important;filter:none !important}
 }
 .noscript{border:1px solid var(--ink);padding:16px;margin:24px 0;font-size:13px;line-height:1.7}
 </style>
-<noscript><style>html.is-locked,body.is-locked{overflow:auto;height:auto}.curtain{display:none}.rv{opacity:1 !important;transform:none !important}.stage1-statement,.gate-card{opacity:1 !important;transform:none !important;filter:none !important}</style></noscript>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}.stage1-statement,.gate-card,.stage1-foot{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
-<body class="is-locked">
+<body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- Stage 0 · A24 35mm film leader countdown -->
-<section class="curtain" id="curtain" aria-label="Opening — 35mm film leader countdown">
-  <div class="ld-grain" aria-hidden="true"></div>
-  <div class="ld-cross" aria-hidden="true"></div>
-  <div class="ld-dialwrap" aria-hidden="true">
-    <div class="ld-dial">
-      <svg class="ld-svg" viewBox="0 0 320 320" focusable="false" aria-hidden="true">
-        <circle class="ld-ring" cx="160" cy="160" r="140"></circle>
-        <circle class="ld-ring" cx="160" cy="160" r="108"></circle>
-        <line class="ld-tick" x1="160" y1="20" x2="160" y2="8"></line>
-        <circle class="ld-dot" cx="160" cy="8" r="2.5"></circle>
-        <g class="ld-sweep" id="ldSweep">
-          <path class="ld-sweep-wedge" d="M160 160 L160 52 A108 108 0 0 0 71.5 98.1 Z"></path>
-          <line class="ld-sweep-line" x1="160" y1="160" x2="160" y2="52"></line>
-        </g>
-      </svg>
-      <div class="ld-num" id="ldNum">5</div>
-    </div>
-  </div>
-  <span class="ld-corner ld-tl" aria-hidden="true">CLEO PARK</span>
-  <span class="ld-corner ld-tr" aria-hidden="true">SEOUL · 2026</span>
-  <span class="ld-corner ld-skip" aria-hidden="true">TAP OR SCROLL TO SKIP</span>
-</section>
-<div class="sc-flash" id="scFlash" aria-hidden="true"></div>
-<div class="cut-flash" id="cutFlash" aria-hidden="true"></div>
-
-<div class="page" id="page" inert>
+<div class="page" id="page">
   <div class="wrap">
     <header class="v3-topbar">
-      <button class="v3-brand" id="brandReplay" type="button" title="Replay opening curtain" aria-label="Cleo Park — replay opening curtain"><b>CLEO PARK</b><span class="replay-hint" aria-hidden="true">↑ Opening</span></button>
+      <button class="v3-brand" id="brandTop" type="button" title="Back to top" aria-label="Cleo Park — back to top"><b>CLEO PARK</b></button>
       <div class="v3-topright">
         <span class="v3-topmeta">FILM · GLOBAL · GROWTH</span>
-        <button class="replay-btn" id="replayOpening" type="button" aria-label="Replay opening curtain">↑ Opening</button>
       </div>
     </header>
 
@@ -482,11 +421,11 @@ body.bp-on .blueprint{opacity:1}
 /* ================= DATA ================= */
 const WORKS = [
   {id:"riiff", no:"01", code:"CP–01", cat:"Film & Festival", krtitle:"로드아일랜드 국제영화제",
-   title:"Rhode Island International Film Festival", tag:"Print / Traffic", year:"2025",
-   lead:"Screened 20+ shorts weekly and managed DCPs, subtitles, press kits and video interviews in English.",
-   sub:"매주 단편 20편 이상을 심사하고 DCP·자막·프레스킷 수급과 감독 화상 인터뷰를 영문으로 진행했습니다.",
-   stats:[["20+","Shorts / week"],["5 mo","Duration"],["EN","Coordination"]],
-   tags:["Print Traffic","DCP","Interviews"],
+   title:"Rhode Island International Film Festival", tag:"Print & Traffic Intern", year:"2025.04–08",
+   lead:"Screened 20+ shorts weekly and tracked DCPs, subtitles, press kits, credits and stills in shared team sheets. Coordinated missing assets with international directors via English email and hosted remote video interviews.",
+   sub:"원격 인턴으로 매주 단편 20편 이상을 시사하고, 공유 시트에서 DCP·자막·프레스킷·크레딧·스틸컷 수령을 관리했습니다. 해외 감독·프로듀서와 영문 메일로 자료·일정을 조율하고 미참석자 영어 화상 인터뷰를 진행했습니다.",
+   stats:[["20+","SHORTS / WK"],["5 mo","REMOTE INTERN"],["DCP · EN","PRINT / TRAFFIC"]],
+   tags:["Print Traffic","DCP","Subtitles","Interviews"],
    gallery:"single",
    images:[
      {src:"assets/riiff-interview.jpg", w:817, h:405,
@@ -495,87 +434,87 @@ const WORKS = [
    ]},
 
   {id:"gujiff", no:"02", code:"CP–02", cat:"Film & Festival", krtitle:"GUJIff 독립영화 상영회",
-   title:"GUJIff (Film Culture Collective)", tag:"Marketing", year:"2024–25",
-   lead:"Curated two paid indie screenings — Lucky Process & C and D Chord — with 180+ guests, Q&As and live music.",
-   sub:"배급사 협업으로 비극장 유료 상영회 2회를 열고(180명+) GV·인디 밴드 공연·구지피디아를 기획했습니다.",
-   stats:[["2","Screenings"],["180+","Paid guests"],["17 mo","Run"]],
-   tags:["Curation","Marketing","GV"],
+   title:"GUJIff (Film Culture Collective)", tag:"Marketing Lead", year:"2024.04–2025.08",
+   lead:"Cleared indie titles with distributors (Central Park, Film Dabin) to run two paid non-theatrical screenings — 1st “Lucky Process” (2024.07, Gongsangondo) & 3rd “C and D Code” (2025.07, Unplugged Hongdae, paired with live indie duo). With near-zero ad budget, drew 180+ paid attendees via Univ. Tomorrow & magazine collabs, ‘GUJIpedia’ card news, GVs and live coverage.",
+   sub:"센트럴파크·필름다빈 등 배급사와 수급해 제1회 「Lucky Process」(2024.07·공상온도)와 제3회 「C와 D코드」(2025.07·언플러그드 홍대·산만한시선 공연 결합) 유료 상영회를 열었습니다. 대학내일·매거진 협업과 ‘구지피디아’ 카드뉴스·GV 진행으로 유료 관객 180명 이상을 모았습니다.",
+   stats:[["180+","PAID GUESTS"],["2","SCREENINGS"],["2024–25","MARKETING LEAD"]],
+   tags:["Distribution","Marketing","GV","Live Music"],
    gallery:"two",
    images:[
      {src:"assets/gujiff-lucky-process.jpg", w:570, h:776,
       alt:"Green poster for the 2024 GUJIff screening Lucky Process.",
       cap:"2024 「Lucky Process」 — 공상온도"},
-     {src:"assets/gujiff-c-and-d.jpg", w:568, h:776,
-      alt:"Poster for the 2025 GUJIff screening C and D Chord.",
+     {src:"assets/gujiff-c-and-d.jpg", w:1296, h:1728,
+      alt:"Poster for the 2025 GUJIff screening C and D Code.",
       cap:"2025 「C와 D코드」 — 언플러그드 홍대"}
    ]},
 
   {id:"alien", no:"03", code:"CP–03", cat:"Film & Festival", krtitle:"죽은 외계인은 말이 많다",
-   title:"Dead Aliens Talk Too Much", tag:"Producer", year:"2026",
-   lead:"Produced a 35-crew short film on ₩16M, reshaping a five-day shoot into three to finish on budget.",
-   sub:"제작진 35명, 예산 약 1,600만 원. 5일 촬영을 3일로 조정해 예산 안에 완성했습니다.",
-   stats:[["35","Crew"],["₩16M","Budget"],["5 → 3","Days"]],
+   title:"Dead Aliens Talk Too Much", tag:"Producer", year:"2025.05–2026.10",
+   lead:"Managed a 35-person crew, ~₩16M budget, location scouting and permits. Prioritized essential scenes and regrouped locations with the director to compress a 5-day shoot into 3 days — completing every needed scene within budget.",
+   sub:"제작진 35명·예산 약 1,600만 원 규모의 일정·예산·로케이션 섭외를 총괄했습니다. 감독과 필수 장면 우선순위를 정리하고 동선을 묶어 5일 촬영을 3일로 압축해 예산 안에서 완주했습니다.",
+   stats:[["35","CREW"],["~₩16M","BUDGET"],["5d → 3d","SHOOT CUT"]],
    tags:["Producing","Scheduling","Locations"],
    gallery:"stack",
    images:[
-     {src:"assets/alien-still.jpg", w:842, h:347,
+     {src:"assets/alien-still.jpg", w:1600, h:658,
       alt:"Still from Dead Aliens Talk Too Much: a figure standing inside an overgrown bus.",
       cap:"「죽은 외계인은 말이 많다」 스틸"},
-     {src:"assets/alien-set.jpg", w:1195, h:797,
+     {src:"assets/alien-set.jpg", w:2268, h:1179,
       alt:"Behind the scenes: crew operating a camera on a slider on the film set.",
       cap:"촬영 현장 — behind the scenes"}
    ]},
 
   {id:"horizon", no:"04", code:"CP–04", cat:"Film & Festival", krtitle:"생각의 지평",
    title:"Horizon of Thought", tag:"Line Producer", year:"2025",
-   lead:"Line produced Horizon of Thought; also credited on Exchange 9.",
-   sub:"「생각의 지평」 라인 프로듀서. 그 외 「9 교환」 제작부로 참여했습니다.",
-   stats:[["Line PD","Role"],["2","Credits"],["2025","Year"]],
-   tags:["Line Producing","Exchange 9","Short Film"],
+   lead:"Line produced the short film “Horizon of Thought,” managing daily shoot logistics and crew coordination alongside production-department work on “9 Exchange.”",
+   sub:"단편영화 「생각의 지평」 라인 프로듀서로 촬영 현장 일정·제작 진행을 조율했으며, 「9 교환」 제작부로도 참여했습니다.",
+   stats:[["Line PD","ROLE"],["2 Films","CREDITS"]],
+   tags:["Line Producing","9 Exchange","Short Film"],
    gallery:"two",
    images:[
-     {src:"assets/horizon-still-1.jpg", w:399, h:225,
+     {src:"assets/horizon-still-1.jpg", w:1920, h:957,
       alt:"Still from Horizon of Thought: people sitting on a bench under a willow tree in a park.",
       cap:"「생각의 지평」 스틸 01"},
-     {src:"assets/horizon-still-2.jpg", w:399, h:225,
+     {src:"assets/horizon-still-2.jpg", w:1600, h:900,
       alt:"Still from Horizon of Thought: a monitor showing a wall of pinned cards in an office.",
       cap:"「생각의 지평」 스틸 02"}
    ]},
 
   {id:"xdinary", no:"05", code:"CP–05", cat:"Film & Festival", krtitle:"엑스디너리 히어로즈",
    title:"Xdinary Heroes — “Obsessed with Youth”", tag:"Line PD", year:"2026",
-   lead:"Line produced the live clip for Xdinary Heroes’ “Obsessed with Youth.”",
-   sub:"엑스디너리 히어로즈 「Obsessed with Youth」 라이브 클립 라인PD로 참여했습니다.",
-   stats:[["Line PD","Role"],["Live Clip","Format"]],
-   tags:["Live Clip","Line Producing"],
+   lead:"Line produced the official live clip for Xdinary Heroes’ “Obsessed with Youth” (JYP Entertainment), coordinating on-set production schedules and crew.",
+   sub:"엑스디너리 히어로즈 「Obsessed with Youth」 공식 라이브 클립의 라인 PD로 현장 진행과 스케줄 조율을 맡았습니다.",
+   stats:[["Line PD","ROLE"],["2026","RELEASE"],["Live Clip","FORMAT"]],
+   tags:["Live Clip","Line Producing","JYP"],
    video:{id:"N5Q5snlM7_8", url:"https://www.youtube.com/watch?v=N5Q5snlM7_8", title:"Xdinary Heroes “Obsessed with Youth” LIVE CLIP"}},
 
   {id:"galaxy", no:"06", code:"CP–06", cat:"Global & Growth", krtitle:"갤럭시코퍼레이션",
-   title:"Galaxy Corporation", tag:"China BD", year:"Now",
-   lead:"Reviews English contracts and tracks artists' Greater China campaigns and brand partnerships.",
-   sub:"영문 계약서를 검토하고 아티스트의 중화권 활동·광고 현황을 조사합니다.",
-   stats:[["EN","Contracts"],["GCN","Research"],["Now","2026.11–"]],
-   tags:["Contracts","Research","CN Market"]},
+   title:"Galaxy Corporation", tag:"Greater China BD Intern", year:"2026.11–Present",
+   lead:"Reviewing English contracts and researching K-POP artists’ Greater China activities, brand endorsements and market dynamics to support international business development.",
+   sub:"중화권사업개발팀 인턴으로 영문 계약서를 검토하고, K-POP 아티스트의 중화권 활동·광고 현황 및 시장 리서치를 수행하고 있습니다.",
+   stats:[["Current","2026.11–"],["EN / CN","CONTRACTS & MKT"]],
+   tags:["Contracts","K-POP","CN Market","Research"]},
 
-  {id:"kakao", no:"07", code:"CP–07", cat:"Global & Growth", krtitle:"카카오스타일 — 글로벌 뷰티",
-   title:"Kakao Style — Global Beauty", tag:"Growth", year:"2025–26",
-   lead:"Recruited 7,000 European affiliates in English, ran 15 campaigns and unified 26-country sheets.",
-   sub:"유럽 어필리에이트 약 7,000명을 영어로 모집·응대하고 15회 캠페인과 26개국 우편번호 시트를 운영했습니다.",
-   stats:[["7,000","Partners"],["15","Campaigns"],["26","Countries"]],
-   tags:["Affiliate","Operations","Automation"]},
+  {id:"kakao", no:"07", code:"CP–07", cat:"Global & Growth", krtitle:"카카오스타일 글로벌 뷰티 — PIYONNA",
+   title:"Kakao Style · Piyonna", tag:"Growth Hacking Intern", year:"2025.10–2026.08",
+   lead:"Scaled European K-beauty affiliate program to ~7,000 sign-ups in 8 months (benchmarked 4 competitors) and grew TikTok 0→4.2K, IG 0→2.9K & Discord 0→2K. Ran 15 seeding campaigns (up to 200 creators/round, 80–93% return rate) and a 7-day challenge hitting 1,264 submissions (500% of goal, 2.6M+ TikTok views). Automated 8 email templates & 26-country postal checks via Apps Script.",
+   sub:"유럽 K-뷰티 플랫폼 PIYONNA 어필리에이트를 8개월간 약 7,000명 규모로 키워 TikTok 4.2K·IG 2.9K·Discord 2K를 구축했습니다. 시딩 캠페인 15회(회수율 80~93%)와 챌린지 1,264건 제출(목표 500%·260만+ 뷰)을 운영하고, Apps Script 안내 메일 8종·26개국 우편번호 검증을 자동화했습니다.",
+   stats:[["~7,000","EU AFFILIATES"],["500%","CHALLENGE GOAL"],["80–93%","RETURN RATE"],["26","COUNTRIES"]],
+   tags:["Affiliates","Seeding","TikTok","Automation"]},
 
   {id:"witu", no:"08", code:"CP–08", cat:"Global & Growth",
-   title:"witU", tag:"Brand AE", year:"2025",
-   lead:"Wrote global TikTok proposals, sourced overseas creators and managed CPA settlements.",
-   sub:"K-뷰티 글로벌 TikTok 제안서 작성, 해외 크리에이터 섭외·검수, CPA 정산과 성과 리포트를 맡았습니다.",
-   stats:[["3","Brands"],["TikTok","Campaigns"],["CPA","Settlement"]],
-   tags:["TikTok","Creators","AE"]},
+   title:"witU", tag:"Global Brand AE Intern", year:"2025.06–08",
+   lead:"Built global TikTok campaign proposals for K-beauty brands, managed overseas creator outreach, scheduling and video QC, and handled CPA settlements and performance reports.",
+   sub:"글로벌브랜드전략팀 AE 인턴으로 K-뷰티 브랜드의 글로벌 TikTok 캠페인 제안서를 작성하고, 해외 크리에이터 섭외·일정·영상 검수 및 CPA 정산·성과 리포트를 맡았습니다.",
+   stats:[["TikTok","CAMPAIGNS"],["Global","CREATORS"],["CPA","SETTLEMENT"]],
+   tags:["TikTok","Creators","CPA","AE"]},
 
   {id:"fault", no:"09", code:"CP–09", cat:"Games",
-   title:"FAULT", tag:"Director", year:"Now",
-   lead:"Directing a choice-driven story game built on decisions and emotion math.",
-   sub:"선택과 감정 계산으로 굴러가는 스토리 게임. 디렉터로 기획·대본·아트를 맡고 있습니다.",
-   stats:[["Director","Role"],["4","Team"],["2027.04","EP1"]],
+   title:"FAULT", tag:"Director", year:"2026–",
+   lead:"Directing a branching narrative indie game where choices and emotion math drive the story — leading game design and implementation with a 4-person team.",
+   sub:"선택과 감정 계산으로 굴러가는 스토리 게임. 디렉터로 게임 디자인·구현을 맡고 4인 팀과 함께 만들고 있습니다.",
+   stats:[["Director","ROLE"],["4","TEAM"],["2027.04","EP1"]],
    tags:["Game Design","Narrative","Directing"]}
 ];
 
@@ -610,9 +549,7 @@ const V3LIST=$("v3List"), heroSub=$("heroSub"),
       envScene=$("envScene"), envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"),
       envCopy=$("envCopy"), envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
       rulerNum=$("rulerNum"), rulerTrack=$("rulerTrack"),
-      heroPills=$("heroPills"), scFlash=$("scFlash"), cutFlash=$("cutFlash"), ldNumEl=$("ldNum"), ldSweepEl=$("ldSweep"),
-      curtainEl=$("curtain"), pageEl=$("page"), stage1El=$("stage1"),
-      brandReplay=$("brandReplay"), replayOpening=$("replayOpening"), scrollProgress=$("scrollProgress"),
+      heroPills=$("heroPills"), stage1El=$("stage1"), brandTop=$("brandTop"), scrollProgress=$("scrollProgress"),
       lightbox=$("lightbox"), lbImg=$("lbImg"), lbCap=$("lbCap"),
       lbCount=$("lbCount"), lbClose=$("lbClose");
 
@@ -777,55 +714,6 @@ function closeLightbox(){
 lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLightbox(); });
 lightbox.addEventListener("click", function(){ closeLightbox(); });
 
-/* ================= STAGE 0 · A24 35MM FILM LEADER COUNTDOWN ================= */
-let ldRunning=false, ldTimers=[], ldTimer=0, ldSweepAnim=null, ldSwipe=null;
-const LD_START=5, LD_BEAT=500;
-function ldPaint(n){
-  if(!ldNumEl) return;
-  ldNumEl.textContent=String(n);
-  if(!reduceMQ.matches){
-    ldNumEl.classList.remove("is-snap");
-    void ldNumEl.offsetWidth;
-    ldNumEl.classList.add("is-snap");
-  }
-}
-function ldSpin(){
-  if(!ldSweepEl) return;
-  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
-  if(reduceMQ.matches || !ldSweepEl.animate) return;
-  ldSweepAnim=ldSweepEl.animate(
-    [{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],
-    {duration:LD_BEAT, easing:"linear", fill:"forwards"}
-  );
-}
-function startLeader(){
-  clearTimeout(ldTimer); ldTimer=0;
-  ldTimers.forEach(clearTimeout); ldTimers=[];
-  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
-  if(scFlash) scFlash.classList.remove("is-on");
-  ldRunning=true;
-  let n=LD_START;
-  ldPaint(n); ldSpin();
-  if(reduceMQ.matches){ ldTimer=setTimeout(function(){ endLeader("auto"); }, 300); return; }
-  const tick=function(){
-    n--;
-    if(n<=0){ endLeader("auto"); return; }
-    ldPaint(n); ldSpin();
-    ldTimer=setTimeout(tick, LD_BEAT);
-  };
-  ldTimer=setTimeout(tick, LD_BEAT);
-}
-curtainEl.addEventListener("pointerdown", function(e){
-  if(locked) ldSwipe={x:e.clientX, y:e.clientY, id:e.pointerId};
-},{passive:true});
-curtainEl.addEventListener("pointermove", function(e){
-  if(!locked || !ldSwipe || e.pointerId!==ldSwipe.id) return;
-  const dx=e.clientX-ldSwipe.x, dy=e.clientY-ldSwipe.y;
-  if(dy < -18 && Math.abs(dy) > Math.abs(dx)){ ldSwipe=null; endLeader("swipe"); }
-},{passive:true});
-curtainEl.addEventListener("pointerup", function(){ ldSwipe=null; },{passive:true});
-curtainEl.addEventListener("pointercancel", function(){ ldSwipe=null; },{passive:true});
-
 /* ================= CHAPTER PILLS ================= */
 /* ================= CHAPTER PILLS ================= */
 heroPills.addEventListener("click", function(e){
@@ -835,7 +723,6 @@ heroPills.addEventListener("click", function(e){
   const g=document.getElementById("chapter-"+(i+1));
   if(g){
     revealChapterNow(g);
-    if(cutFlash){ cutFlash.classList.remove("is-on"); void cutFlash.offsetWidth; cutFlash.classList.add("is-on"); }
     g.scrollIntoView({behavior: reduceMQ.matches?"auto":"smooth", block:"start"});
     setTimeout(function(){ if(window.__rvSweep) window.__rvSweep(); }, reduceMQ.matches?0:420);
   }
@@ -1037,14 +924,6 @@ document.addEventListener("click", e=>{
   flashBlueprint();
 });
 document.addEventListener("keydown", e=>{
-  if(locked){
-    const onDot = e.target && e.target.closest && e.target.closest("#accentDot");
-    if(!onDot && (e.key===" "||e.key==="Spacebar"||e.key==="Enter"||e.key==="ArrowDown"||e.key==="PageDown")){
-      e.preventDefault();
-      endLeader("key");
-    }
-    return;
-  }
   if(!lightbox.hidden){
     if(e.key==="Escape"){ closeLightbox(); return; }
     if(e.key==="Tab"){ e.preventDefault(); lbClose.focus(); return; }
@@ -1110,83 +989,20 @@ function onScrollProgress(){
   progRaf=requestAnimationFrame(function(){ progRaf=0; updateProgress(); });
 }
 
-/* ================= OPENING CURTAIN · LEADER / LOCK / UNLOCK ================= */
-let locked=true, gateTimers=[];
-function endLeader(reason){
-  if(!locked || !ldRunning) return;
-  ldRunning=false;
-  clearTimeout(ldTimer); ldTimer=0;
-  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
-  ldTimers.forEach(clearTimeout); ldTimers=[];
-  if(reduceMQ.matches){ finishLeader(); return; }
-  if(scFlash){ scFlash.classList.remove("is-on"); void scFlash.offsetWidth; scFlash.classList.add("is-on"); }
-  ldTimers.push(setTimeout(finishLeader, 120));
-}
-function finishLeader(){
-  locked=false;
-  document.documentElement.classList.remove("is-locked");
-  document.body.classList.remove("is-locked");
-  document.body.classList.add("curtain-open");
-  pageEl.removeAttribute("inert");
-  try{ pageEl.inert=false; }catch(_){}
-  curtainEl.setAttribute("aria-hidden","true");
-  try{ curtainEl.inert=true; }catch(_){}
-  revealStage1(reduceMQ.matches?0:380);
-  updateProgress();
-  setTimeout(function(){ if(window.__rvSweep) window.__rvSweep(); }, 460);
-  setTimeout(function(){ if(scFlash) scFlash.classList.remove("is-on"); }, 320);
-}
-function replayCurtain(){
-  if(locked) return;
-  ldTimers.forEach(clearTimeout); ldTimers=[];
-  window.scrollTo(0,0);
-  resetStage1();
-  locked=true;
-  document.documentElement.classList.add("is-locked");
-  document.body.classList.add("is-locked");
-  curtainEl.style.transition="none";
-  document.body.classList.remove("curtain-open");
-  void curtainEl.offsetWidth;
-  curtainEl.style.transition="";
-  pageEl.setAttribute("inert","");
-  try{ pageEl.inert=true; }catch(_){}
-  curtainEl.removeAttribute("aria-hidden");
-  try{ curtainEl.inert=false; }catch(_){}
-  if(scFlash) scFlash.classList.remove("is-on");
-  if(cutFlash) cutFlash.classList.remove("is-on");
-  ldSwipe=null;
-  updateProgress();
-  startLeader();
-}
-function revealStage1(delay){
+/* ================= CLEAN WHITE ENTRY · 0.5s FADE-IN ================= */
+let gateTimers=[];
+function revealStage1(){
   gateTimers.forEach(clearTimeout); gateTimers=[];
   stage1El.classList.add("is-live");
   const cards=heroPills.querySelectorAll(".gate-card");
   [].forEach.call(cards, function(c,i){
     if(reduceMQ.matches){ c.classList.add("in"); return; }
-    gateTimers.push(setTimeout(function(){ c.classList.add("in"); }, (delay||0) + i*130));
+    gateTimers.push(setTimeout(function(){ c.classList.add("in"); }, i*70));
   });
 }
-function resetStage1(){
-  gateTimers.forEach(clearTimeout); gateTimers=[];
-  stage1El.classList.remove("is-live");
-  [].forEach.call(heroPills.querySelectorAll(".gate-card"), function(c){ c.classList.remove("in"); });
-}
-brandReplay.addEventListener("click", replayCurtain);
-replayOpening.addEventListener("click", replayCurtain);
-curtainEl.addEventListener("click", function(e){
-  if(!locked) return;
-  endLeader("click");
+if(brandTop) brandTop.addEventListener("click", function(){
+  window.scrollTo({top:0, left:0, behavior: reduceMQ.matches ? "auto" : "smooth"});
 });
-window.addEventListener("wheel", function(e){
-  if(!locked) return;
-  e.preventDefault();
-  endLeader("wheel");
-},{passive:false});
-document.addEventListener("touchmove", function(e){
-  if(!locked) return;
-  e.preventDefault();
-},{passive:false});
 
 /* ================= SCROLL REVEAL (STAGE 2 / 3) ================= */
 let rvIO=null;
@@ -1244,8 +1060,8 @@ applyMood(false);
 renderAll();
 applyPersp(false);
 setupReveal();
-startLeader();
 updateProgress();
+requestAnimationFrame(function(){ requestAnimationFrame(revealStage1); });
 window.addEventListener("scroll", onScrollProgress, {passive:true});
 window.addEventListener("resize", onScrollProgress);
 window.addEventListener("load", updateProgress);
