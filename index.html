@@ -50,11 +50,13 @@ html.view-locked,html.view-locked body{overflow:hidden}
 .view[hidden]{display:none}
 
 /* --- screen 1 · opening · pure-white living film ribbon --- */
-.view-opening{position:fixed;inset:0;z-index:50;height:100svh;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column;--hx:0;--hy:0}
+.view-opening{position:fixed;inset:0;z-index:50;height:100svh;overflow:hidden;background:#fff;cursor:grab;display:flex;flex-direction:column;--hx:0;--hy:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.view-opening.op-rubbing{cursor:grabbing}
+.view-opening.op-rubbing .op-cue{animation:none;opacity:.4}
 .op-bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) clamp(18px,4vw,48px) 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:#8e8e8e}
 .op-brand{color:var(--ink);font-weight:600}
 .op-stage{flex:1;min-height:0}
-.op-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.op-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}
 .view-opening.entering .op-canvas{animation:ribbonIn .72s cubic-bezier(.22,1,.36,1) both}
 @keyframes ribbonIn{from{opacity:0;filter:blur(8px);transform:scale(1.05)}to{opacity:1;filter:blur(0);transform:none}}
 .view-opening.unspool .op-bar,.view-opening.unspool .op-cue{opacity:0;transition:opacity .26s ease}
@@ -261,7 +263,7 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .paper-wrap{position:relative;perspective:1200px;perspective-origin:50% 36%}
 
 /* real embossed cotton-paper relief photo + soft bright wash for crisp text */
-.sheet,.envelope{position:relative;color:var(--ink);overflow:hidden;background-color:#FAFAF8;background-image:radial-gradient(118% 86% at 50% 46%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.74) 42%,rgba(255,255,255,.36) 72%,rgba(255,255,255,.12) 100%),linear-gradient(rgba(255,255,255,.46),rgba(255,255,255,.46)),url("assets/contact-paper-relief.jpg?v=13");background-size:100% 100%,100% 100%,cover;background-position:center,center,50% 50%;background-repeat:no-repeat;box-shadow:0 30px 54px -34px rgba(18,20,28,.36),0 10px 20px -12px rgba(18,20,28,.18),0 2px 4px rgba(18,20,28,.06)}
+.sheet,.envelope{position:relative;color:var(--ink);overflow:hidden;background-color:#FAFAF8;background-image:radial-gradient(118% 86% at 50% 46%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.74) 42%,rgba(255,255,255,.36) 72%,rgba(255,255,255,.12) 100%),linear-gradient(rgba(255,255,255,.46),rgba(255,255,255,.46)),url("assets/contact-paper-relief.jpg?v=14");background-size:100% 100%,100% 100%,cover;background-position:center,center,50% 50%;background-repeat:no-repeat;box-shadow:0 30px 54px -34px rgba(18,20,28,.36),0 10px 20px -12px rgba(18,20,28,.18),0 2px 4px rgba(18,20,28,.06)}
 
 .sheet{transform-origin:50% 50%;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(20px,3vw,36px) clamp(26px,3.4vw,42px);min-height:clamp(240px,27vw,320px);transform-style:preserve-3d;will-change:transform,opacity}
 .sheet.unfold{animation:sheetIn .62s cubic-bezier(.2,.85,.2,1) both}
@@ -271,8 +273,11 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .slot:focus-within{background:var(--accent-soft-2);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4)}
 .slot.filled{background:var(--accent-soft-2)}
 .badge{flex:none;width:1.72em;height:1.72em;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.46em;font-weight:600;display:grid;place-items:center;line-height:1;transition:background .4s}
-.slot-in{font:inherit;letter-spacing:inherit;color:#141414;background:transparent;border:0;outline:0;padding:0;margin:0;min-width:0;line-height:1.18;caret-color:var(--accent)}
-.slot-in::placeholder{color:var(--accent);opacity:.55}
+/* v14 · inline inputs typed text is always cobalt blue (incl. iOS text-fill / autofill) */
+input.slot-in,.slot .slot-in,.slot input,.slot-in,.sheet .slot-in,.stage .slot-in,.c-input{font:inherit;letter-spacing:inherit;color:#0047FF !important;-webkit-text-fill-color:#0047FF !important;caret-color:#0047FF !important;background:transparent;border:0;outline:0;padding:0;margin:0;min-width:0;line-height:1.18}
+input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,.slot-in::placeholder,.c-input::placeholder{color:rgba(0,71,255,.45) !important;-webkit-text-fill-color:rgba(0,71,255,.45) !important;opacity:1 !important}
+.slot-in:-webkit-autofill,.slot-in:-webkit-autofill:hover,.slot-in:-webkit-autofill:focus{-webkit-text-fill-color:#0047FF !important;caret-color:#0047FF !important;box-shadow:0 0 0 40px #e8f0ff inset;transition:background-color 9999s ease-out 0s}
+.slot-in:focus,.slot-in:active{color:#0047FF !important;-webkit-text-fill-color:#0047FF !important}
 .checkbtn{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.18em;padding:0 .55em;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:baseline;transition:background .3s,box-shadow .3s,transform .15s,color .3s;transform:translateY(-.1em)}
 .checkbtn svg{width:.62em;height:.62em;display:block;opacity:.92}
 .checkbtn.ready{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(var(--accent-rgb),.8)}
@@ -281,36 +286,90 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .checkbtn.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translate(-2px,-.1em)}20%,80%{transform:translate(4px,-.1em)}30%,50%,70%{transform:translate(-6px,-.1em)}40%,60%{transform:translate(6px,-.1em)}}
 
-/* phase 1 · fold the ENTIRE sheet (origami wings + cobalt center seam) */
-.sheet-folds{position:absolute;inset:0;z-index:3;pointer-events:none;transform-style:preserve-3d;border-radius:inherit}
-.fold{position:absolute;top:0;bottom:0;width:50.5%;opacity:0;pointer-events:none;will-change:transform,opacity;background-color:#FAFAF8;background-image:radial-gradient(120% 95% at 20% 10%,rgba(255,255,255,.95),rgba(255,255,255,0) 60%),linear-gradient(150deg,#FBFBF9 0%,#F4F4F1 55%,#ECECE8 100%),var(--grain);box-shadow:0 16px 26px -14px rgba(18,20,28,.38)}
-.fold-l{left:0;transform-origin:100% 50%;clip-path:polygon(0 0,100% 6%,100% 94%,0 100%);border-radius:6px 0 0 6px}
-.fold-r{right:0;transform-origin:0 50%;clip-path:polygon(100% 0,0 6%,0 94%,100% 100%);border-radius:0 6px 6px 0}
-.fold-l::after,.fold-r::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,rgba(0,71,255,.15),var(--accent) 28%,var(--accent) 72%,rgba(0,71,255,.15));box-shadow:0 0 14px rgba(var(--accent-rgb),.6)}
-.fold-l::after{right:0}
-.fold-r::after{left:0}
-.fold-seam{position:absolute;left:50%;top:4%;bottom:4%;width:2px;margin-left:-1px;border-radius:2px;background:var(--accent);box-shadow:0 0 20px rgba(var(--accent-rgb),.65);opacity:0;transform:scaleY(.15);transform-origin:50% 50%}
-.stage.is-folding .sheetline{opacity:0;filter:blur(2px)}
-.stage.is-folding .sheet{animation:sheetCrease .75s cubic-bezier(.45,.05,.2,1) forwards}
-@keyframes sheetCrease{0%{transform:scale(1) rotate(0deg)}35%{transform:scale(1.012) rotate(.3deg)}100%{transform:scale(.985) rotate(0deg)}}
-.stage.is-folding .fold-l{animation:foldL .75s cubic-bezier(.5,.02,.18,1) forwards}
-.stage.is-folding .fold-r{animation:foldR .75s cubic-bezier(.5,.02,.18,1) forwards}
-@keyframes foldL{0%{opacity:0;transform:rotateY(0deg)}10%{opacity:1}100%{opacity:1;transform:rotateY(-158deg)}}
-@keyframes foldR{0%{opacity:0;transform:rotateY(0deg)}10%{opacity:1}100%{opacity:1;transform:rotateY(158deg)}}
-.stage.is-folding .fold-seam{animation:seamIn .75s ease forwards}
-@keyframes seamIn{0%{opacity:0;transform:scaleY(.15)}70%{opacity:.9;transform:scaleY(.85)}100%{opacity:1;transform:scaleY(1)}}
+/* ============ v14 · physical 4-stage origami fold rig (A corners → B wings → C match-cut → D glide) ============ */
+.stage.is-folding .sheetline{opacity:0;filter:blur(2px);transform:translateY(-4px)}
+.stage.is-folding .sheet{animation:sheetOut .42s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sheetOut{0%{opacity:1;transform:scale(1) rotate(0deg)}100%{opacity:0;transform:scale(.86) rotate(-1.2deg)}}
+.origami{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;opacity:0;perspective:1100px;perspective-origin:50% 42%}
+.stage.is-folding .origami{animation:orIn .2s linear forwards}
+@keyframes orIn{from{opacity:0}to{opacity:1}}
+.or-paper{position:relative;width:clamp(205px,24vw,270px);aspect-ratio:100/130;transform-style:preserve-3d;transform-origin:50% 50%;filter:contrast(1.07) drop-shadow(0 20px 22px rgba(18,20,28,.16));will-change:transform,opacity}
+.or-base,.or-flap{position:absolute;inset:0;background-color:#FAFAF7;background-image:linear-gradient(rgba(255,255,255,.0),rgba(255,255,255,.0)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%;background-position:50% 50%,50% 50%;background-repeat:no-repeat;-webkit-backface-visibility:visible;backface-visibility:visible}
+.or-base{clip-path:polygon(50% 0%,50% 0%,100% 0%,100% 100%,0% 100%,0% 0%)}
+.or-flap{opacity:0;will-change:transform,opacity}
+/* Stage A · top-left / top-right triangular corner flaps (creases: apex 50% 0 → 0%/100% 38.5%) */
+.or-al{clip-path:polygon(50% 0%,0% 0%,0% 38.5%);transform-origin:25% 19.25%;background-image:radial-gradient(105% 105% at 0% 0%,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 30%,rgba(52,56,66,0) 62%),linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
+.or-ar{clip-path:polygon(50% 0%,100% 0%,100% 38.5%);transform-origin:75% 19.25%;background-image:radial-gradient(105% 105% at 100% 0%,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 30%,rgba(52,56,66,0) 62%),linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.24)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:100% 0%,50% 50%,50% 50%}
+/* Stage B · narrow wing flaps folded to the centre line (creases: apex 50% 0 → 0%/100% 100%) */
+.or-bl{clip-path:polygon(50% 0%,0% 38.5%,0% 100%);transform-origin:25% 50%;background-image:linear-gradient(to right,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 32%,rgba(52,56,66,0) 60%),linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.32)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
+.or-br{clip-path:polygon(50% 0%,100% 38.5%,100% 100%);transform-origin:75% 50%;background-image:linear-gradient(to left,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 32%,rgba(52,56,66,0) 60%),linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
+.or-seam{position:absolute;left:50%;top:1.5%;height:54%;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(to bottom,rgba(0,71,255,0),#0047ff 16%,#0047ff 84%,rgba(0,71,255,0));box-shadow:0 0 12px rgba(0,71,255,.55);opacity:0;transform:scaleY(.2);transform-origin:50% 0}
+/* Stage A (0–700ms) · sheet clears, corners fold inward over the centre line */
+.stage.is-folding .or-base{animation:orBaseA .7s cubic-bezier(.45,.05,.2,1) forwards}
+@keyframes orBaseA{
+  0%{clip-path:polygon(50% 0%,50% 0%,100% 0%,100% 100%,0% 100%,0% 0%)}
+  100%{clip-path:polygon(50% 0%,50% 0%,100% 38.5%,100% 100%,0% 100%,0% 38.5%)}
+}
+.stage.is-folding .or-al{animation:orFoldAL .7s cubic-bezier(.5,.02,.18,1) forwards}
+@keyframes orFoldAL{
+  0%{opacity:0;transform:translateZ(.5px) rotate3d(-.706,.708,0,0deg);filter:brightness(1)}
+  10%{opacity:1}
+  55%{filter:brightness(1.06) drop-shadow(0 6px 7px rgba(18,20,28,.30))}
+  100%{opacity:1;transform:translateZ(1.6px) rotate3d(-.706,.708,0,180deg);filter:brightness(.985) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
+}
+.stage.is-folding .or-ar{animation:orFoldAR .7s cubic-bezier(.5,.02,.18,1) forwards}
+@keyframes orFoldAR{
+  0%{opacity:0;transform:translateZ(.5px) rotate3d(.706,.708,0,0deg);filter:brightness(1)}
+  10%{opacity:1}
+  55%{filter:brightness(1.04) drop-shadow(0 6px 7px rgba(18,20,28,.30))}
+  100%{opacity:1;transform:translateZ(1.6px) rotate3d(.706,.708,0,-180deg);filter:brightness(.97) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
+}
+/* Stage B (700–1450ms) · pointed house/arrow → narrow wings folded to the centre ridge → slim dart */
+/* Stage B · the folded corners are now part of the wings being folded → they lift away with them */
+.stage.is-folding.is-wing .or-al,.stage.is-folding.is-wing .or-ar{animation:cornerHide .5s ease forwards}
+@keyframes cornerHide{0%{opacity:1}100%{opacity:0}}
+.stage.is-folding.is-wing .or-base{animation:orBaseB .74s cubic-bezier(.45,.05,.2,1) forwards}
+@keyframes orBaseB{
+  0%{clip-path:polygon(50% 0%,50% 0%,100% 38.5%,100% 100%,0% 100%,0% 38.5%)}
+  100%{clip-path:polygon(50% 0%,50% 0%,100% 100%,100% 100%,0% 100%,0% 100%)}
+}
+.stage.is-folding.is-wing .or-bl{animation:orFoldBL .74s cubic-bezier(.5,.02,.18,1) forwards}
+@keyframes orFoldBL{
+  0%{opacity:0;transform:translateZ(2px) rotate3d(-.3587,.9334,0,0deg);filter:brightness(1)}
+  10%{opacity:1}
+  55%{filter:brightness(1.06) drop-shadow(0 7px 8px rgba(18,20,28,.30))}
+  100%{opacity:1;transform:translateZ(3px) rotate3d(-.3587,.9334,0,180deg);filter:brightness(.985) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
+}
+.stage.is-folding.is-wing .or-br{animation:orFoldBR .74s cubic-bezier(.5,.02,.18,1) forwards}
+@keyframes orFoldBR{
+  0%{opacity:0;transform:translateZ(2px) rotate3d(.3587,.9334,0,0deg);filter:brightness(1)}
+  10%{opacity:1}
+  55%{filter:brightness(1.04) drop-shadow(0 7px 8px rgba(18,20,28,.30))}
+  100%{opacity:1;transform:translateZ(3px) rotate3d(.3587,.9334,0,-180deg);filter:brightness(.97) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
+}
+.stage.is-folding.is-wing .or-seam{animation:seamIn .6s ease forwards}
+@keyframes seamIn{0%{opacity:0;transform:scaleY(.15)}70%{opacity:.95;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
 
-/* phase 2 · tuck the folded sheet into the real cotton-paper origami airplane (photo on pure white, multiply blend) */
+/* (kept from v13) real cotton-paper origami airplane photo, multiply blend on pure white */
 .paper-plane{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0;mix-blend-mode:multiply}
 .paper-plane img{display:block;width:min(72%,400px);height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;filter:saturate(1.02) contrast(1.02);transform-origin:50% 50%}
-.stage.is-plane .sheet{animation:sheetTuck .5s cubic-bezier(.55,0,.25,1) forwards}
-@keyframes sheetTuck{0%{opacity:1;transform:scale(.985) rotate(0deg) translateY(0)}45%{opacity:.95;transform:scale(.62) rotate(-4deg) translateY(6px)}100%{opacity:0;transform:scale(.32) rotate(-10deg) translateY(14px)}}
-.stage.is-plane .paper-plane{animation:planeIn .5s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes planeIn{0%{opacity:0;transform:translate(-8%,12%) scale(.32) rotate(-14deg)}55%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}}
 
-/* phase 3 · graceful takeoff along the plane's natural ~30° nose angle → Sent to Cleo cotton card lands */
-.stage.is-flight .paper-plane{animation:planeGlide .9s cubic-bezier(.42,.05,.25,1) forwards}
-@keyframes planeGlide{0%{opacity:1;transform:translate(0,0) rotate(-2deg) scale(1)}12%{opacity:1;transform:translate(4vw,-3.4svh) rotate(-4deg) scale(1.04)}100%{opacity:0;transform:translate(74vw,-84svh) rotate(-5deg) scale(1.5)}}
+/* Stage C (1450–2050ms) · folded dart tilts ~36° up-right & contracts while the real photo match-cut crossfades in at the same spot/angle */
+.stage.is-folding.is-tuck .or-paper{animation:orTuck .62s cubic-bezier(.42,.05,.25,1) forwards}
+@keyframes orTuck{
+  0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
+  50%{opacity:1}
+  100%{transform:translate(2%,-11%) rotate(36deg) scale(.98);opacity:0}
+}
+.stage.is-folding.is-tuck .or-seam{animation:seamFade .45s ease forwards}
+@keyframes seamFade{from{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(1)}}
+.stage.is-folding.is-tuck .paper-plane{animation:planeMatch .56s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes planeMatch{0%{opacity:0;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+
+/* Stage D (2050–3200ms) · glide off along the nose angle → Sent to Cleo cotton card lands */
+.stage.is-folding.is-flight .paper-plane{animation:planeGlide .95s cubic-bezier(.42,.05,.25,1) forwards}
+@keyframes planeGlide{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}14%{opacity:1;transform:translate(3.4vw,-2.8svh) rotate(2deg) scale(1.04)}100%{opacity:0;transform:translate(74vw,-78svh) rotate(5deg) scale(1.5)}}
+
 .env-scene{position:absolute;inset:0;z-index:5;display:flex;align-items:stretch;justify-content:center}
 .envelope{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(22px,3.2vw,40px) clamp(20px,2.8vw,32px);transform:rotate(-1.5deg);animation:sentIn .72s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
 @keyframes sentIn{0%{opacity:0;transform:translateY(26px) rotate(-4deg) scale(.94)}100%{opacity:1;transform:translateY(0) rotate(-1.5deg) scale(1)}}
@@ -431,9 +490,9 @@ html.lb-open, html.lb-open body{overflow:hidden}
     <span class="op-meta">SEOUL · FILM · GLOBAL</span>
   </div>
   <div class="op-stage" aria-hidden="true"></div>
-  <button class="op-cue" id="opCue" type="button" aria-label="Enter — click to enter">
-    <span class="op-cue-en"><span class="op-cue-click">CLICK TO ENTER</span><span class="op-cue-tap">TAP TO ENTER</span> <i aria-hidden="true">→</i></span>
-    <span class="op-cue-kr" lang="ko">탭해서 입장</span>
+  <button class="op-cue" id="opCue" type="button" aria-label="Drag to spin, tap to enter">
+    <span class="op-cue-en"><span class="op-cue-click">DRAG TO SPIN · TAP TO ENTER</span><span class="op-cue-tap">RUB TO SPIN · TAP TO ENTER</span> <i aria-hidden="true">→</i></span>
+    <span class="op-cue-kr" lang="ko">문질러 돌리기 · 탭해서 입장</span>
   </button>
 </section>
 
@@ -511,14 +570,19 @@ html.lb-open, html.lb-open body{overflow:hidden}
       <div class="paper-wrap" id="paperWrap">
         <div class="sheet" id="sheetCard">
           <p class="sheetline" id="sheetLine"></p>
-          <div class="sheet-folds" aria-hidden="true">
-            <span class="fold fold-l"></span>
-            <span class="fold fold-r"></span>
-            <span class="fold-seam"></span>
+        </div>
+        <div class="origami" id="origami" aria-hidden="true">
+          <div class="or-paper" id="orPaper">
+            <span class="or-base"></span>
+            <span class="or-flap or-bl"></span>
+            <span class="or-flap or-br"></span>
+            <span class="or-flap or-al"></span>
+            <span class="or-flap or-ar"></span>
+            <span class="or-seam"></span>
           </div>
         </div>
         <div class="paper-plane" id="paperPlane" aria-hidden="true">
-          <img src="assets/origami-plane-cobalt.jpg?v=13" alt="" width="958" height="1056" decoding="async" draggable="false">
+          <img src="assets/origami-plane-cobalt.jpg?v=14" alt="" width="958" height="1056" decoding="async" draggable="false">
         </div>
         <div class="env-scene" id="envScene" hidden>
           <div class="envelope" id="envelope" role="img" aria-label="Sent to Cleo">
@@ -970,9 +1034,18 @@ function showEnvelope(){
     setTimeout(function(){ envScene.scrollIntoView({block:"nearest",behavior:"smooth"}); }, 140);
   }
 }
-/* 3-phase slow origami sequence (~2.15s):
-   phase 1 (0–750ms) fold the entire sheet · phase 2 (750–1250ms) tuck into paper airplane
-   phase 3 (1250–2150ms) glide off-screen → sent card lands */
+/* 4-stage full physical origami sequence (~3.2s, no skipping):
+   Stage A (0–700ms)    sheet clears · top-left / top-right triangular corner flaps fold inward
+   Stage B (700–1450ms) pointed house → narrow wing flaps fold along the centre ridge → slim dart
+   Stage C (1450–2050ms) dart tilts ~36° up-right & contracts · real photo match-cut crossfades in
+   Stage D (2050–3200ms) real cotton-paper plane glides off-screen → Sent to Cleo card lands */
+const FOLD_STAGES=[
+  {t:0,    phase:"foldA", cls:"is-folding"},
+  {t:700,  phase:"foldB", cls:"is-wing"},
+  {t:1450, phase:"foldC", cls:"is-tuck"},
+  {t:2050, phase:"foldD", cls:"is-flight"}
+];
+const FOLD_SENT_MS=2920;
 function foldToEnvelope(){
   if(contactState==="sent") return;
   contactState="sent";
@@ -980,24 +1053,24 @@ function foldToEnvelope(){
   setSheetInert(true);
   clearFold();
   if(reduceMQ.matches){ showEnvelope(); return; }
-  stage.classList.remove("is-folding","is-plane","is-flight");
+  stage.classList.remove("is-folding","is-wing","is-tuck","is-flight");
   stage.dataset.state="fold";
-  stage.dataset.phase="fold";
+  stage.dataset.phase="foldA";
   void sheetCard.offsetWidth;
   stage.classList.add("is-folding");
+  FOLD_STAGES.forEach(function(st, i){
+    if(i===0) return;
+    foldTimers.push(setTimeout(function(){
+      stage.dataset.state=st.phase;
+      stage.dataset.phase=st.phase;
+      stage.classList.add(st.cls);
+    }, st.t));
+  });
   foldTimers.push(setTimeout(function(){
-    stage.dataset.state="plane";
-    stage.dataset.phase="plane";
-    stage.classList.add("is-plane");
-  }, 750));
-  foldTimers.push(setTimeout(function(){
-    stage.dataset.state="flight";
-    stage.dataset.phase="flight";
-    stage.classList.add("is-flight");
-  }, 1250));
-  foldTimers.push(setTimeout(function(){
+    stage.dataset.state="sent";
+    stage.dataset.phase="sent";
     showEnvelope();
-  }, 2150));
+  }, FOLD_SENT_MS));
 }
 function rewriteSheet(){
   if(contactState!=="sent") return;
@@ -1005,7 +1078,7 @@ function rewriteSheet(){
   clearFold();
   stage.dataset.state="form";
   stage.dataset.phase="form";
-  stage.classList.remove("is-folding","is-plane","is-flight");
+  stage.classList.remove("is-folding","is-wing","is-tuck","is-flight");
   envScene.hidden=true; envActions.hidden=true;
   setSheetInert(false);
   sheetCard.classList.remove("unfold"); void sheetCard.offsetWidth; sheetCard.classList.add("unfold");
@@ -1122,7 +1195,7 @@ chNext.addEventListener("click", function(){
 const film = (function(){
   const cv = $("filmCanvas");
   if(!cv || !cv.getContext) return {start:function(){}, stop:function(){}, unspool:function(){}, resize:function(){}};
-  const ctx = cv.getContext("2d", {alpha:false});
+  const ctx = cv.getContext("2d");          /* v14 · real alpha canvas — clear celluloid, page white shows through */
   const TAU = Math.PI*2;
   const clamp = function(x,a,b){ return x<a?a:(x>b?b:x); };
   const sstep = function(x){ x=clamp(x,0,1); return x*x*(3-2*x); };
@@ -1145,6 +1218,13 @@ const film = (function(){
   let yaw=0, pitch=0, yawT=0, pitchT=0;
   let running=false, rafId=0, lastTs=0, frameCount=0;
   let unspooling=false, unspoolStart=0, unspoolP=0;
+  /* v14 · direct rub/drag interaction state */
+  let velAng=0, velTravel=0;              /* momentum after release (rad/s, world/s) */
+  let curPX=0, curPY=0, targPX=0, targPY=0;  /* pointer position −1..1 (smoothed / raw) */
+  let ripX=0, ripY=0;                     /* pointer px — centre of the local wave */
+  let waveAmp=0, waveVel=0, waveDir=1;    /* elastic local ripple spring */
+  let lastPtrT=-1e9, opSuppressUntil=0;
+  let pDown=false, pId=null, downX=0, downY=0, downT=0, lastX=0, lastY=0, lastMoveT=0, maxDist=0, dragged=false;
   let qx=0, qy=0, qz=0, qwx=0, qwy=0, qwz=0;
 
   /* soft sprites: diffused ground shadow + cobalt glint bloom */
@@ -1209,6 +1289,18 @@ const film = (function(){
     const th=TAU*cfg.turns*s+ang;
     const cs=Math.cos(th), sn=Math.sin(th), rad=cfg.R+v;
     projectL((s-0.5)*cfg.L, rad*cs, rad*sn);
+    /* v14 · subtle local elastic wave/tilt around the finger/cursor */
+    if(waveAmp>0.0006){
+      const dx=qx-ripX, dy=qy-ripY;
+      const sig=Math.max(90, Math.min(W,H)*0.22);
+      const d2=(dx*dx+dy*dy)/(sig*sig);
+      if(d2<7){
+        const g=Math.exp(-d2*0.9);
+        const sa=Math.sin(waveAmp*g*0.085*waveDir);
+        qx=ripX+dx-sa*dy;
+        qy=ripY+dy+sa*dx;
+      }
+    }
   }
   function pushHole(uc, vc, arr){
     const hw=HOLE_HW, hh=HOLE_HH, ch=0.013;
@@ -1255,10 +1347,9 @@ const film = (function(){
   const cells=[];
   function render(){
     ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation="source-over";
-    ctx.fillStyle="#ffffff";
-    ctx.fillRect(0,0,W,H);
     if(!cfg || W<2 || H<2) return;
 
     let fade=1;
@@ -1277,13 +1368,15 @@ const film = (function(){
     const NM=Math.sqrt(R*k*R*k + L*L);
     const n0x=-R*k/NM, nL=L/NM;
 
-    /* key light + sweeping cobalt light */
+    /* key light + sweeping cobalt light — v14 · glint follows the finger/cursor in real time */
     const l1=Math.sqrt(0.42*0.42+0.80*0.80+0.56*0.56);
     const lx=-0.42/l1, ly=0.80/l1, lz=0.56/l1;
     const cs1=Math.sin(time*0.55), cc1=Math.cos(time*0.41);
-    let Lcx=-0.18+0.62*cs1, Lcy=0.62, Lcz=0.42+0.34*cc1;
+    let Lcx=-0.18+0.62*cs1*0.35 + curPX*0.98;
+    let Lcy=0.62 - curPY*0.46 + 0.10*cc1;
+    let Lcz=0.42+0.34*cc1 + 0.36 - curPY*0.08;
     const lc=Math.sqrt(Lcx*Lcx+Lcy*Lcy+Lcz*Lcz); Lcx/=lc; Lcy/=lc; Lcz/=lc;
-    const bandPos=0.5+0.42*Math.sin(time*0.30+0.6);
+    const bandPos=clamp(0.5+0.40*curPX+0.06*Math.sin(time*0.30+0.6), 0.04, 0.96);
 
     /* ---- ultra-soft diffused ground shadow ---- */
     const yG=-(R+0.62);
@@ -1327,17 +1420,16 @@ const film = (function(){
       let hcx=Lcx+vx, hcy=Lcy+vy, hcz=Lcz+vz; const hcl=Math.sqrt(hcx*hcx+hcy*hcy+hcz*hcz)||1; hcx/=hcl; hcy/=hcl; hcz/=hcl;
       const nch=Math.max(0, nwx*hcx+nwy*hcy+nwz*hcz);
       const bd=(s-bandPos)/0.13;
-      const glint=Math.pow(nch, 6)*(0.20+0.80*Math.exp(-bd*bd));
+      const glint=Math.pow(nch, 6)*(0.16+0.84*Math.exp(-bd*bd*0.82));
 
       const zc=(az0+az1+bz1+bz0)*0.25;
       const fog=clamp((zc-zNear)/zSpan, 0, 1);
       const fd=1-0.45*fog;
       const kpx=fl/Math.max(zc,0.1);
-      /* frosted-glass tone from surface normal: grazing cobalt-grey → lit glass white */
+      /* v14 · clear acetate tone: almost transparent, cool tint only where light grazes (rgba 220,232,255,.06 ~ 186,203,236,.13) */
       const dsh=Math.pow(clamp(dif,0,1), 1.15);
-      let r0=156+66*dsh, g0=171+58*dsh, b0=198+38*dsh;
-      r0+=(255-r0)*0.26*fog; g0+=(255-g0)*0.26*fog; b0+=(255-b0)*0.26*fog;
-      const a0=(0.47+0.15*dsh)*uf*fd;
+      const r0=186+38*dsh, g0=203+32*dsh, b0=236+19*dsh;
+      const a0=(0.13-0.072*dsh)*uf*fd;      /* 0.058 (lit) → 0.13 (grazing), then fade with fog/ends */
 
       const holes=[];
       pushHole(u0+PITCH*0.5,  HOLE_V, holes);
@@ -1354,7 +1446,7 @@ const film = (function(){
       }
       cells.push({z:zc, ax0:ax0,ay0:ay0,ax1:ax1,ay1:ay1,bx0:bx0,by0:by0,bx1:bx1,by1:by1,
         fill:"rgba("+(r0|0)+","+(g0|0)+","+(b0|0)+","+a0.toFixed(3)+")",
-        glint:glint, spec:spec, fd:fd, uf:uf, lw:clamp(1.3*kpx/kRef,0.7,2.1),
+        glint:glint, spec:spec, fd:fd, uf:uf, lw:clamp(1.2*kpx/kRef,0.7,2.0),
         holes:holes, div:div, gate:gate, mx:mx, my:my, kpx:kpx});
     }
     cells.sort(function(a,b){ return b.z-a.z; });
@@ -1370,14 +1462,15 @@ const film = (function(){
         ctx.closePath();
       }
       ctx.fillStyle=q.fill; ctx.fill("evenodd");
-      if(q.glint>0.02){ ctx.fillStyle="rgba(0,71,255,"+(0.50*q.glint*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
-      if(q.spec>0.03){ ctx.fillStyle="rgba(255,255,255,"+(0.62*q.spec*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
-      ctx.strokeStyle="rgba(15,20,30,"+(0.34*q.fd*uf).toFixed(3)+")";
+      if(q.glint>0.015){ ctx.fillStyle="rgba(0,71,255,"+(0.62*q.glint*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
+      if(q.spec>0.03){ ctx.fillStyle="rgba(255,255,255,"+(0.80*q.spec*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
+      /* silver-grey thin outlines + crisp cut perforations */
+      ctx.strokeStyle="rgba(118,128,148,"+(0.66*q.fd*uf).toFixed(3)+")";
       ctx.lineWidth=q.lw;
       ctx.beginPath(); ctx.moveTo(q.ax0,q.ay0); ctx.lineTo(q.ax1,q.ay1); ctx.moveTo(q.bx0,q.by0); ctx.lineTo(q.bx1,q.by1); ctx.stroke();
       if(h.length){
-        ctx.strokeStyle="rgba(15,20,30,"+(0.27*q.fd*uf).toFixed(3)+")";
-        ctx.lineWidth=Math.max(0.5,q.lw*0.8);
+        ctx.strokeStyle="rgba(88,100,124,"+(0.62*q.fd*uf).toFixed(3)+")";
+        ctx.lineWidth=Math.max(0.6,q.lw*0.9);
         ctx.beginPath();
         for(let j=0;j<h.length;j+=16){
           ctx.moveTo(h[j],h[j+1]);
@@ -1387,11 +1480,11 @@ const film = (function(){
         ctx.stroke();
       }
       if(q.div){
-        ctx.strokeStyle="rgba(15,20,30,"+(0.22*q.fd*uf).toFixed(3)+")";
-        ctx.lineWidth=Math.max(0.5,q.lw*0.85);
+        ctx.strokeStyle="rgba(104,114,136,"+(0.56*q.fd*uf).toFixed(3)+")";
+        ctx.lineWidth=Math.max(0.55,q.lw*0.9);
         ctx.beginPath(); ctx.moveTo(q.div[0],q.div[1]); ctx.lineTo(q.div[2],q.div[3]); ctx.stroke();
         const gt=q.gate;
-        ctx.strokeStyle="rgba(15,20,30,"+(0.10*q.fd*uf).toFixed(3)+")";
+        ctx.strokeStyle="rgba(104,114,136,"+(0.24*q.fd*uf).toFixed(3)+")";
         ctx.beginPath(); ctx.moveTo(gt[0],gt[1]); ctx.lineTo(gt[2],gt[3]); ctx.lineTo(gt[4],gt[5]); ctx.lineTo(gt[6],gt[7]); ctx.closePath(); ctx.stroke();
       }
     }
@@ -1401,7 +1494,7 @@ const film = (function(){
       const q=cells[i];
       if(q.glint<=0.45) continue;
       const r=1.65*q.kpx;
-      ctx.globalAlpha=fade*clamp(0.24*q.glint*q.uf,0,0.32);
+      ctx.globalAlpha=fade*clamp(0.26*q.glint*q.uf,0,0.34);
       ctx.drawImage(GLOW, q.mx-r, q.my-r, r*2, r*2);
     }
     ctx.globalAlpha=1;
@@ -1433,8 +1526,28 @@ const film = (function(){
       if(up>=1) unspooling=false;
     }
     time+=dt;
-    ang+=OMEGA*mul*dt;
-    travel+=TRAVEL*mul*dt;
+    const now=performance.now();
+    /* smoothed pointer → light/glint target (idle: slow ambient sweep) */
+    const active=clamp(1-(now-lastPtrT)/1800, 0, 1);
+    const idleX=0.42*Math.sin(time*0.30+0.6), idleY=0.16*Math.sin(time*0.41);
+    const kp=1-Math.exp(-10*dt);
+    curPX+=((targPX*active+idleX*(1-active))-curPX)*kp;
+    curPY+=((targPY*active+idleY*(1-active))-curPY)*kp;
+    /* momentum after release (smooth damping spin + frame travel) */
+    if(!pDown && !unspooling){
+      ang+=velAng*dt; travel+=velTravel*dt;
+      velAng*=Math.exp(-2.6*dt); velTravel*=Math.exp(-3.4*dt);
+      if(Math.abs(velAng)<0.002) velAng=0;
+      if(Math.abs(velTravel)<0.002) velTravel=0;
+    }
+    /* elastic local ripple spring */
+    waveVel+=(-70*waveAmp-8.5*waveVel)*dt;
+    waveAmp+=waveVel*dt;
+    if(waveAmp<0) waveAmp=0;
+    /* ambient drift — gentler while the hand is on the film */
+    const amb=pDown?0.2:1;
+    ang+=OMEGA*amb*mul*dt;
+    travel+=TRAVEL*amb*mul*dt;
     const kk=1-Math.exp(-7*dt);
     yaw+=(yawT-yaw)*kk; pitch+=(pitchT-pitch)*kk;
     render();
@@ -1444,6 +1557,8 @@ const film = (function(){
   function start(){
     if(running) return;
     unspooling=false; unspoolP=0; yawT=0; pitchT=0;
+    velAng=0; velTravel=0; waveAmp=0; waveVel=0; pDown=false; pId=null; dragged=false;
+    views.opening.classList.remove("op-rubbing");
     resize();
     if(reduceMQ.matches) return;              /* one crisp static frame */
     lastTs=0; running=true;
@@ -1458,22 +1573,67 @@ const film = (function(){
   function unspool(){
     if(reduceMQ.matches) return;
     if(!running){ lastTs=0; running=true; rafId=requestAnimationFrame(step); }
-    unspooling=true; unspoolStart=performance.now(); unspoolP=0;
+    unspooling=true; unspoolStart=performance.now(); unspoolP=0; velAng=0; velTravel=0;
   }
 
-  /* gentle pointer / touch camera tilt */
-  window.addEventListener("pointermove", function(e){
-    if(state.view!=="opening" || !running || reduceMQ.matches) return;
-    const nx=clamp(((e.clientX||0)/Math.max(1,W)-0.5)*2,-1,1);
-    const ny=clamp(((e.clientY||0)/Math.max(1,H)-0.5)*2,-1,1);
-    yawT=nx*0.24; pitchT=-ny*0.10;
-  }, {passive:true});
-  window.addEventListener("pointerdown", function(e){
-    if(state.view!=="opening" || !running || reduceMQ.matches) return;
-    const nx=clamp(((e.clientX||0)/Math.max(1,W)-0.5)*2,-1,1);
-    const ny=clamp(((e.clientY||0)/Math.max(1,H)-0.5)*2,-1,1);
-    yawT=nx*0.24; pitchT=-ny*0.10;
-  }, {passive:true});
+  /* v14 · direct rub/drag interaction on the film:
+     pointerdown → pointermove spins the helix (dx→ang) and rolls the frames (dy→travel) instantly,
+     releases with momentum; the cobalt glint follows the pointer; a local elastic wave bends the film near the touch.
+     Only a short tap (moved < 14px, < 350ms) enters Screen 2 — rubs/drags suppress the click. */
+  function onDown(e){
+    if(state.view!=="opening" || reduceMQ.matches) return;
+    if(e.button!=null && e.button!==0) return;
+    pDown=true; pId=e.pointerId; opSuppressUntil=0;   /* a fresh gesture clears any pending click-suppression */
+    downX=lastX=e.clientX||0; downY=lastY=e.clientY||0; downT=lastMoveT=performance.now();
+    maxDist=0; dragged=false;
+    targPX=clamp(((downX/Math.max(1,W))-0.5)*2,-1,1); targPY=clamp(((downY/Math.max(1,H))-0.5)*2,-1,1);
+    ripX=downX; ripY=downY; lastPtrT=performance.now();
+    velAng=0; velTravel=0;
+  }
+  function onMove(e){
+    if(state.view!=="opening" || reduceMQ.matches) return;
+    const cx=e.clientX||0, cy=e.clientY||0, now=performance.now();
+    targPX=clamp(((cx/Math.max(1,W))-0.5)*2,-1,1); targPY=clamp(((cy/Math.max(1,H))-0.5)*2,-1,1);
+    lastPtrT=now;
+    if(!running || !pDown || (pId!=null && e.pointerId!==pId)){
+      if(!pDown){ yawT=targPX*0.24; pitchT=-targPY*0.10; }
+      return;
+    }
+    const dx=cx-lastX, dy=cy-lastY;
+    const dtm=Math.max(0.004,(now-lastMoveT)/1000);
+    lastX=cx; lastY=cy; lastMoveT=now; ripX=cx; ripY=cy;
+    const d=Math.sqrt(dx*dx+dy*dy);
+    maxDist=Math.max(maxDist, Math.sqrt((cx-downX)*(cx-downX)+(cy-downY)*(cy-downY)));
+    if(maxDist>=6 && !dragged){ dragged=true; views.opening.classList.add("op-rubbing"); }
+    if(d>0){
+      const dAng=dx*0.0135, dTrv=dy*0.017;   /* horizontal rub → spin, vertical drag → frame travel */
+      ang+=dAng; travel+=dTrv;
+      velAng=clamp(velAng*0.55+(dAng/dtm)*0.45,-16,16);
+      velTravel=clamp(velTravel*0.55+(dTrv/dtm)*0.45,-14,14);
+      waveVel+=Math.min(d,60)*0.011; waveDir=dx>=0?1:-1;
+      waveVel=Math.min(waveVel,7);
+    }
+    yawT=targPX*0.10; pitchT=-targPY*0.05;
+  }
+  function onUp(e){
+    if(!pDown || (pId!=null && e.pointerId!==pId)) return;
+    const now=performance.now(), dur=now-downT;
+    pDown=false; pId=null;
+    views.opening.classList.remove("op-rubbing");
+    const isTap = !dragged && maxDist<14 && dur<350;
+    if(isTap){ velAng*=0.25; velTravel*=0.25; }
+    else { opSuppressUntil=now+520; if(!dragged){ velAng=0; velTravel=0; } }
+    lastPtrT=now;
+  }
+  function onCancel(){
+    if(!pDown) return;
+    pDown=false; pId=null; views.opening.classList.remove("op-rubbing");
+    opSuppressUntil=performance.now()+420;
+  }
+  window.addEventListener("pointerdown", onDown, {passive:true});
+  window.addEventListener("pointermove", onMove, {passive:true});
+  window.addEventListener("pointerup", onUp, {passive:true});
+  window.addEventListener("pointercancel", onCancel, {passive:true});
   window.addEventListener("blur", function(){ yawT=0; pitchT=0; });
   let rzT=0;
   window.addEventListener("resize", function(){
@@ -1488,7 +1648,10 @@ const film = (function(){
   }
 
   return {start:start, stop:stop, unspool:unspool, resize:resize,
-    info:function(){ return {running:running, frames:frameCount, ang:ang, travel:travel, unspoolP:unspoolP}; }};
+    shouldSuppressEnter:function(){ return performance.now() < opSuppressUntil; },
+    info:function(){ return {running:running, frames:frameCount, ang:ang, travel:travel, unspoolP:unspoolP,
+      vx:curPX, vy:curPY, velAng:velAng, wave:waveAmp, dragging:pDown, rub:views.opening.classList.contains("op-rubbing"),
+      suppressing:performance.now() < opSuppressUntil}; }};
 })();
 try{ window.__film = film; }catch(_){}
 
@@ -1672,6 +1835,8 @@ $("chContact").addEventListener("click", function(){ applyRoute({view:"contact"}
 $("chFootContact").addEventListener("click", function(){ applyRoute({view:"contact"}, {push:true}); });
 views.opening.addEventListener("click", function(){
   if(switching || views.opening.classList.contains("unspool")) return;
+  /* v14 · only a short tap/click enters — a rub/drag (or long press) never jumps to Screen 2 */
+  if(film.shouldSuppressEnter && film.shouldSuppressEnter()) return;
   applyRoute({view:"home"}, {push:true});
 });
 
