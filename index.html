@@ -72,6 +72,20 @@ h1,h2,h3,h4,p{margin:0}
 .gate-card:hover .gate-arrow{transform:translateX(4px)}
 .stage1-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(34px,5vw,56px);font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#7a7a7a;opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 .stage1.is-live .stage1-foot{opacity:1;transform:none}
+/* hero film ribbon + contact paper relief */
+.hero-art{position:relative;width:min(86%,420px);margin:0 auto 4px;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
+.stage1.is-live .hero-art{opacity:.92}
+.hero-art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 46%,rgba(0,0,0,.55) 68%,transparent 86%);mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 46%,rgba(0,0,0,.55) 68%,transparent 86%);transform:translate3d(calc(var(--hx,0)*9px),calc(var(--hy,0)*7px),0);transition:transform .7s cubic-bezier(.22,1,.36,1);animation:artDrift 11s ease-in-out infinite;will-change:transform}
+.contact-art{width:min(46%,190px);margin:0 auto 6px;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:.5}
+.contact-art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 48%,rgba(0,0,0,.55) 70%,transparent 88%);mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 48%,rgba(0,0,0,.55) 70%,transparent 88%);animation:artDrift 13s ease-in-out infinite}
+@keyframes artDrift{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media (min-width:820px){
+  .hero-art{position:absolute;left:auto;right:0;top:1%;width:min(40%,440px);margin:0;z-index:0}
+  .stage1-statement{max-width:min(58%,620px)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:clamp(24px,4vw,56px);align-items:center}
+  .contact-art{order:2;justify-self:end;width:300px;margin:0;opacity:1}
+  .contact-grid>.stage{order:1}
+}
 .stage1-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .stage1-links a{color:#5a5a5a;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
 .stage1-links a:hover{color:var(--accent);border-color:var(--accent)}
@@ -186,6 +200,12 @@ html.lb-open, html.lb-open body{overflow:hidden}
 /* ============ education / skills strip ============ */
 .v3-strip{margin-top:clamp(48px,8vw,88px);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);padding:15px 0;display:grid;gap:9px 24px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#333}
 .v3-strip span{display:block;min-width:0}
+
+/* ============ paper airplane micro-interaction ============ */
+.plane-fly{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
+.plane-fly svg{position:absolute;left:6%;bottom:8%;width:56px;height:56px;opacity:0;transform:translate(0,0) rotate(-16deg) scale(.7)}
+.plane-fly.fly svg{animation:planeFly .65s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes planeFly{0%{opacity:0;transform:translate(0,0) rotate(-16deg) scale(.7)}15%{opacity:1;transform:translate(calc(var(--px,320px)*.18),calc(var(--py,-160px)*.05 - 16px)) rotate(-4deg) scale(.86)}55%{opacity:1;transform:translate(calc(var(--px,320px)*.62),calc(var(--py,-160px)*.58)) rotate(12deg) scale(1)}100%{opacity:0;transform:translate(var(--px,320px),var(--py,-160px)) rotate(26deg) scale(1.08)}}
 
 /* ============ Gestalt sentence sheet → envelope fold ============ */
 .v3-contact{margin-top:clamp(48px,8vw,88px)}
@@ -310,6 +330,7 @@ body.bp-on .blueprint{opacity:1}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   .stage1-statement,.gate-card,.stage1-foot,.rv{opacity:1 !important;transform:none !important;filter:none !important}
+  .hero-art{opacity:.92 !important}
 }
 .noscript{border:1px solid var(--ink);padding:16px;margin:24px 0;font-size:13px;line-height:1.7}
 </style>
@@ -330,6 +351,7 @@ body.bp-on .blueprint{opacity:1}
 
     <!-- Stage 1 · statement / chapter deck -->
     <section class="stage1" id="stage1" aria-label="Introduction">
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero-film-ribbon.jpg" alt="" width="1152" height="864" loading="eager" decoding="async"></div>
       <h2 class="stage1-statement" id="heroSub"></h2>
       <div class="stage1-gates" id="heroPills" role="group" aria-label="Jump to chapter"></div>
       <div class="stage1-foot">
@@ -360,6 +382,8 @@ body.bp-on .blueprint{opacity:1}
           <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
+      <div class="contact-grid">
+      <div class="contact-art" aria-hidden="true"><img src="assets/contact-paper-relief.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async"></div>
       <div class="stage" id="stage" data-state="form">
         <div class="sheet" id="sheetCard">
           <p class="sheetline" id="sheetLine"></p>
@@ -372,6 +396,14 @@ body.bp-on .blueprint{opacity:1}
             </div>
           </div>
         </div>
+        <div class="plane-fly" id="planeFly" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M58 6 L4 28 L26 36 Z" fill="#FFFFFF" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M58 6 L26 36 L34 56 Z" fill="#E8F0FF" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M58 6 L26 36" stroke="#0047FF" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
       </div>
       <div class="env-actions" id="envActions" hidden>
         <a id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail</a>
@@ -549,7 +581,7 @@ const V3LIST=$("v3List"), heroSub=$("heroSub"),
       envScene=$("envScene"), envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"),
       envCopy=$("envCopy"), envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
       rulerNum=$("rulerNum"), rulerTrack=$("rulerTrack"),
-      heroPills=$("heroPills"), stage1El=$("stage1"), brandTop=$("brandTop"), scrollProgress=$("scrollProgress"),
+      heroPills=$("heroPills"), stage1El=$("stage1"), brandTop=$("brandTop"), scrollProgress=$("scrollProgress"), planeFly=$("planeFly"),
       lightbox=$("lightbox"), lbImg=$("lbImg"), lbCap=$("lbCap"),
       lbCount=$("lbCount"), lbClose=$("lbClose");
 
@@ -766,7 +798,7 @@ function buildDraft(){
   const body="Hi Cleo,\n\n"+sentence+"\n\n— "+form.name.trim()+", "+form.company.trim()+"\n"+form.email.trim();
   return {subject:subject, body:body, sentence:sentence};
 }
-let checkBtn=null, copyPayload="";
+let checkBtn=null, copyPayload="", foldTimer=0;
 function makeSlot(key){
   const f=FIELDS[key];
   const wrap=document.createElement("span");
@@ -845,12 +877,15 @@ function setSheetInert(on){
     try{ sheetCard.inert = false; }catch(_){}
   }
 }
-function foldToEnvelope(){
-  if(contactState==="sent") return;
-  contactState="sent";
-  updateEnvelope();
+function launchPlane(){
+  if(!planeFly || reduceMQ.matches) return;
+  const sr=stage.getBoundingClientRect();
+  planeFly.style.setProperty("--px", Math.round(sr.width*0.82)+"px");
+  planeFly.style.setProperty("--py", Math.round(-sr.height*0.55)+"px");
+  planeFly.classList.remove("fly"); void planeFly.offsetWidth; planeFly.classList.add("fly");
+}
+function showEnvelope(){
   stage.dataset.state="sent";
-  setSheetInert(true);
   envScene.hidden=false; envActions.hidden=false;
   const env=envScene.querySelector(".envelope");
   env.style.animation="none"; void env.offsetWidth; env.style.animation="";
@@ -858,9 +893,21 @@ function foldToEnvelope(){
     setTimeout(function(){ envScene.scrollIntoView({block:"nearest",behavior:"smooth"}); }, 140);
   }
 }
+function foldToEnvelope(){
+  if(contactState==="sent") return;
+  contactState="sent";
+  updateEnvelope();
+  setSheetInert(true);
+  clearTimeout(foldTimer);
+  if(reduceMQ.matches){ showEnvelope(); return; }
+  launchPlane();
+  foldTimer=setTimeout(showEnvelope, 420);
+}
 function rewriteSheet(){
   if(contactState!=="sent") return;
   contactState="form";
+  clearTimeout(foldTimer); foldTimer=0;
+  if(planeFly) planeFly.classList.remove("fly");
   stage.dataset.state="form";
   envScene.hidden=true; envActions.hidden=true;
   setSheetInert(false);
@@ -947,6 +994,11 @@ window.addEventListener("pointermove", e=>{
   blueprint.style.setProperty("--mx", e.clientX+"px");
   blueprint.style.setProperty("--my", e.clientY+"px");
   bpCoord.textContent="X "+String(Math.round(e.clientX)).padStart(3,"0")+" · Y "+String(Math.round(e.clientY)).padStart(3,"0");
+  if(stage1El){
+    const nx=(e.clientX/(window.innerWidth||1)-.5)*2, ny=(e.clientY/(window.innerHeight||1)-.5)*2;
+    stage1El.style.setProperty("--hx", nx.toFixed(3));
+    stage1El.style.setProperty("--hy", ny.toFixed(3));
+  }
 }, {passive:true});
 
 /* ================= RENDER ================= */
