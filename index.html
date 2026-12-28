@@ -72,6 +72,12 @@ h1,h2,h3,h4,p{margin:0}
 .v3-num{grid-area:num;align-self:start;padding-top:5px;font-family:var(--mono);font-size:10.5px;color:#6b6b6b;transition:color .3s}
 .v3-rtitle{grid-area:title;font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.25;color:var(--ink);transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .v3-meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b}
+.v3-group{list-style:none;padding:34px 0 8px;display:flex;align-items:baseline;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7a7a7a;border-top:0}
+.v3-group:first-child{padding-top:6px}
+.v3-group b{font-weight:600;color:var(--ink)}
+.v3-group i{font-style:normal;color:var(--accent)}
+.v3-group::after{content:"";flex:1;height:1px;background:#e4e4e4}
+.v3-list.has-open .v3-group{opacity:.25;transition:opacity .45s ease}
 .v3-cat{color:var(--ink)}
 .v3-my{color:#8a8a8a}
 .v3-period{display:none}
@@ -290,8 +296,8 @@ body.bp-on .blueprint{opacity:1}
 </div>
 
 <div class="ruler" aria-hidden="true">
-  <span class="ruler-num" id="rulerNum">00 / 08</span>
-  <span class="ruler-track" id="rulerTrack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="ruler-num" id="rulerNum">00 / 09</span>
+  <span class="ruler-track" id="rulerTrack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 </div>
 
 <div class="blueprint" id="blueprint" aria-hidden="true">
@@ -310,61 +316,68 @@ body.bp-on .blueprint{opacity:1}
 
 /* ================= DATA ================= */
 const WORKS = [
-  {id:"alien", no:"01", code:"CP–01", cat:"Film",
-   title:"Dead Aliens Talk Too Much", tag:"Producer", year:"2026",
-   lead:"Produced a 35-crew short film, cutting a five-day shoot to three and finishing on budget.",
-   sub:"제작진 35명, 예산 1,600만 원. 5일 촬영을 3일로 줄여 예산 안에 완성했습니다.",
-   stats:[["35","Crew"],["₩16M","Budget"],["5 → 3","Days"]],
-   tags:["Producing","Scheduling","Budget"]},
-
-  {id:"riiff", no:"02", code:"CP–02", cat:"Film",
+  {id:"riiff", no:"01", code:"CP–01", cat:"Film & Festival",
    title:"Rhode Island International Film Festival", tag:"Print / Traffic", year:"2025",
-   lead:"Screened 20+ shorts weekly and chased DCPs, subtitles and press kits in English.",
-   sub:"매주 단편 20편 이상을 심사하고, DCP·자막·프레스킷을 영문으로 챙겼습니다.",
+   lead:"Screened 20+ shorts weekly and managed DCPs, subtitles, press kits and video interviews in English.",
+   sub:"매주 단편 20편 이상을 심사하고 DCP·자막·프레스킷 수급과 감독 화상 인터뷰를 영문으로 진행했습니다.",
    stats:[["20+","Shorts / week"],["5 mo","Duration"],["EN","Coordination"]],
-   tags:["Print Traffic","DCP","Interview"]},
+   tags:["Print Traffic","DCP","Interviews"]},
 
-  {id:"gujiff", no:"03", code:"CP–03", cat:"Film",
+  {id:"gujiff", no:"02", code:"CP–02", cat:"Film & Festival",
    title:"GUJIff (Film Culture Collective)", tag:"Marketing", year:"2024–25",
-   lead:"Ran marketing for two indie screenings — 180+ paid guests, Q&As and live bands.",
-   sub:"독립영화 상영회 2회 마케팅. 유료 관객 180명+, 감독 대화와 밴드 공연까지.",
+   lead:"Curated two paid indie screenings — Lucky Process & C and D Chord — with 180+ guests, Q&As and live music.",
+   sub:"배급사 협업으로 비극장 유료 상영회 2회를 열고(180명+) GV·인디 밴드 공연·구지피디아를 기획했습니다.",
    stats:[["2","Screenings"],["180+","Paid guests"],["17 mo","Run"]],
-   tags:["Curation","Marketing","Design"]},
+   tags:["Curation","Marketing","GV"]},
 
-  {id:"kakao", no:"04", code:"CP–04", cat:"Marketing",
-   title:"Kakao Style — Global Beauty", tag:"Growth", year:"2025–26",
-   lead:"Grew European affiliate partners from zero to 7,000, then automated the operations.",
-   sub:"유럽 어필리에이트를 0명에서 7,000명으로, 그리고 운영은 자동화했습니다.",
-   stats:[["7,000","Partners"],["4.9M","Views"],["15","Campaigns"],["26","Countries"]],
-   tags:["Affiliate","Automation","Data"]},
+  {id:"alien", no:"03", code:"CP–03", cat:"Film & Festival",
+   title:"Dead Aliens Talk Too Much", tag:"Producer", year:"2026",
+   lead:"Produced a 35-crew short film on ₩16M, reshaping a five-day shoot into three to finish on budget.",
+   sub:"제작진 35명, 예산 약 1,600만 원. 5일 촬영을 3일로 조정해 예산 안에 완성했습니다.",
+   stats:[["35","Crew"],["₩16M","Budget"],["5 → 3","Days"]],
+   tags:["Producing","Scheduling","Locations"]},
 
-  {id:"witu", no:"05", code:"CP–05", cat:"Marketing",
-   title:"witU", tag:"Brand AE", year:"2025",
-   lead:"Wrote global TikTok proposals for three K-beauty brands and sourced overseas creators.",
-   sub:"K-뷰티 3개 브랜드의 글로벌 TikTok 제안서와 해외 크리에이터 섭외.",
-   stats:[["3","Brands"],["TikTok","Campaigns"],["CPA","Settlement"]],
-   tags:["TikTok","Creators","AE"]},
+  {id:"horizon", no:"04", code:"CP–04", cat:"Production & Content",
+   title:"Horizon of Thought", tag:"Line Producer", year:"2025",
+   lead:"Line produced Horizon of Thought; also credited on Exchange 9 and Xdinary Heroes “Obsessed with Youth” live clip.",
+   sub:"「생각의 지평」 라인 프로듀서. 그 외 「9 교환」 제작부, 엑디즈 라이브 클립 라인PD 참여.",
+   stats:[["Line PD","Role"],["3","Credits"],["2025","Year"]],
+   tags:["Line Producing","Exchange 9","Live Clip"]},
 
-  {id:"galaxy", no:"06", code:"CP–06", cat:"Marketing",
+  {id:"irumi", no:"05", code:"CP–05", cat:"Production & Content",
+   title:"Irumi — Univ. of Seoul PR", tag:"Content Lead", year:"2023–24",
+   lead:"Led video planning, shooting and editing for official campus channels, passing 300K cumulative views.",
+   sub:"서울시립대 홍보대사 이루미 콘텐츠제작팀장으로 홍보 영상을 기획·촬영·편집해 누적 30만 회를 기록했습니다.",
+   stats:[["300K+","Views"],["Lead","Role"],["Video","End-to-End"]],
+   tags:["Directing","Editing","PR"]},
+
+  {id:"galaxy", no:"06", code:"CP–06", cat:"Global & Growth",
    title:"Galaxy Corporation", tag:"China BD", year:"Now",
-   lead:"Reviews English contracts and researches artists' Greater China activity and advertising.",
-   sub:"영문 계약서를 검토하고 아티스트의 중화권 활동·광고를 조사합니다.",
+   lead:"Reviews English contracts and tracks artists' Greater China campaigns and brand partnerships.",
+   sub:"영문 계약서를 검토하고 아티스트의 중화권 활동·광고 현황을 조사합니다.",
    stats:[["EN","Contracts"],["GCN","Research"],["Now","2026.11–"]],
    tags:["Contracts","Research","CN Market"]},
 
-  {id:"fault", no:"07", code:"CP–07", cat:"Projects",
+  {id:"kakao", no:"07", code:"CP–07", cat:"Global & Growth",
+   title:"Kakao Style — Global Beauty", tag:"Growth", year:"2025–26",
+   lead:"Recruited 7,000 European affiliates in English, ran 15 campaigns and unified 26-country sheets.",
+   sub:"유럽 어필리에이트 약 7,000명을 영어로 모집·응대하고 15회 캠페인과 26개국 우편번호 시트를 운영했습니다.",
+   stats:[["7,000","Partners"],["15","Campaigns"],["26","Countries"]],
+   tags:["Affiliate","Operations","Automation"]},
+
+  {id:"witu", no:"08", code:"CP–08", cat:"Global & Growth",
+   title:"witU", tag:"Brand AE", year:"2025",
+   lead:"Wrote global TikTok proposals, sourced overseas creators and managed CPA settlements.",
+   sub:"K-뷰티 글로벌 TikTok 제안서 작성, 해외 크리에이터 섭외·검수, CPA 정산과 성과 리포트를 맡았습니다.",
+   stats:[["3","Brands"],["TikTok","Campaigns"],["CPA","Settlement"]],
+   tags:["TikTok","Creators","AE"]},
+
+  {id:"fault", no:"09", code:"CP–09", cat:"Games",
    title:"FAULT", tag:"Director", year:"Now",
    lead:"Directing a choice-driven story game built on decisions and emotion math.",
    sub:"선택과 감정 계산으로 굴러가는 스토리 게임. 디렉터로 기획·대본·아트를 맡고 있습니다.",
    stats:[["Director","Role"],["4","Team"],["2027.04","EP1"]],
-   tags:["Game Design","Narrative","Directing"]},
-
-  {id:"jjongal", no:"08", code:"CP–08", cat:"Projects",
-   title:"Jjongal", tag:"Maker", year:"2026",
-   lead:"Built and shipped a three-language speaking app for Korean, English and Chinese.",
-   sub:"한국어·영어·중국어 스피킹 웹앱을 기획부터 배포까지 직접 만들었습니다.",
-   stats:[["3","Languages"],["301","Grammar patterns"],["12","Scenes"]],
-   tags:["Product","PWA","Web App"]}
+   tags:["Game Design","Narrative","Directing"]}
 ];
 
 const MOODS = [
@@ -372,11 +385,10 @@ const MOODS = [
   {name:"INK", hex:"#0D0D0D", rgb:"13,13,13"},
   {name:"ICE GRID", hex:"#1D4ED8", rgb:"29,78,216"}
 ];
-const STAMPS = {alien:"FILM · 2026", riiff:"FILM · 2025", gujiff:"FILM · 2025", kakao:"GLOBAL · 2026", witu:"GLOBAL · 2025", galaxy:"GLOBAL · NOW", fault:"GAME · NOW", jjongal:"APP · 2026"};
 const PERSPECTIVES = [
-  {ids:["alien","riiff","gujiff"], label:"film"},
-  {ids:["kakao","witu","galaxy"], label:"growth"},
-  {ids:["fault","jjongal"], label:"games"}
+  {ids:["riiff","gujiff","alien","horizon","irumi"], label:"film"},
+  {ids:["galaxy","kakao","witu"], label:"growth"},
+  {ids:["fault"], label:"games"}
 ];
 
 /* ================= STATE ================= */
@@ -422,9 +434,14 @@ function renderHero(){
 /* ================= INDEX LIST ================= */
 function renderList(){
   const ids=PERSPECTIVES[persp].ids;
-  V3LIST.innerHTML=WORKS.map(w=>{
+  let lastCat="", chap=0, html="";
+  WORKS.forEach(w=>{
+    if(w.cat!==lastCat){
+      lastCat=w.cat; chap++;
+      html+='<li class="v3-group" aria-hidden="true"><i>'+String(chap).padStart(2,"0")+'</i><b>'+esc(w.cat)+'</b></li>';
+    }
     const isOpen=state.open===w.id, isHl=ids.indexOf(w.id)>=0, kr=!!krOn[w.id];
-    return '<li class="v3-item'+(isOpen?' open':'')+(isHl?' hl':'')+'" data-id="'+w.id+'">'
+    html+='<li class="v3-item'+(isOpen?' open':'')+(isHl?' hl':'')+'" data-id="'+w.id+'">'
       +'<button class="v3-row" type="button" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="v3p-'+w.id+'">'
       +'<span class="v3-num">'+w.no+'</span>'
       +'<span class="v3-rtitle">'+esc(w.title)+'<i class="hl-dot" aria-hidden="true"></i></span>'
@@ -442,7 +459,8 @@ function renderList(){
       +  '</div>'
       +  '<div class="spec-receipt">'+w.stats.map((s,i)=>'<button type="button" class="ticket" aria-pressed="false"><i>№ '+w.no+'-'+(i+1)+'</i><span>'+esc(s[1])+'</span><strong>'+esc(s[0])+'</strong></button>').join('')+'</div>'
       +'</div></div></div></div></li>';
-  }).join('');
+  });
+  V3LIST.innerHTML=html;
   V3LIST.classList.toggle('has-open', !!state.open);
 }
 
@@ -724,8 +742,8 @@ function updateRuler(){
   const doc=document.documentElement;
   const max=Math.max(1, doc.scrollHeight - window.innerHeight);
   const p=Math.max(0, Math.min(1, (window.scrollY||doc.scrollTop||0) / max));
-  const frame=Math.min(8, Math.round(p*8));
-  rulerNum.textContent=String(frame).padStart(2,"0")+" / 08";
+  const frame=Math.min(9, Math.round(p*9));
+  rulerNum.textContent=String(frame).padStart(2,"0")+" / 09";
   const ticks=rulerTrack.children;
   for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle("on", i<frame);
 }
