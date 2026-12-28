@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>박채은 · Cleo Park — Portfolio</title>
-<meta name="description" content="박채은(Cleo Park) 포트폴리오 — 영화 프로듀싱, 영화제 Print/Traffic, 글로벌 마케팅, 스토리 프로젝트. Film · Global · Growth.">
+<title>Cleo Park — Portfolio</title>
+<meta name="description" content="Cleo Park — film, growth and games, between Seoul and everywhere.">
 <link rel="canonical" href="https://bluuhiiver.github.io/cleo-park/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bluuhiiver.github.io/cleo-park/">
-<meta property="og:title" content="박채은 · Cleo Park — Portfolio">
-<meta property="og:description" content="Film · Global · Growth — 영화에서 시작해 글로벌 비즈니스와 이야기의 교차점에서 일합니다. KO / EN.">
+<meta property="og:title" content="Cleo Park — Portfolio">
+<meta property="og:description" content="Film · Global · Growth — between Seoul and everywhere.">
 <meta property="og:site_name" content="Cleo Park — Portfolio">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%231d4ed8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%230047ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{
-  --accent:#ff4545; --accent-rgb:255,69,69;
+  --accent:#0047ff; --accent-rgb:0,71,255; --accent-deep:#1d4ed8; --accent-soft:#e8f0ff; --accent-soft-2:#d9e6ff;
   --ink:#0d0d0d; --paper:#ffffff; --muted:#6b6b6b; --line:#dcdcdc;
-  --sans:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --sans:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
   --cond:'Barlow Condensed','Pretendard Variable','Pretendard',var(--sans);
 }
@@ -49,37 +48,32 @@ h1,h2,h3,h4,p{margin:0}
 .v3-topbar b{color:var(--ink);font-weight:600}
 .v3-topright{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
 .v3-topmeta{white-space:nowrap}
-.langtog{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.13em}
-.langtog button{padding:0 2px;min-height:32px;border-bottom:1.5px solid transparent;color:#9a9a9a;transition:color .25s,border-color .25s}
-.langtog button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.langtog span{color:#c2c2c2}
 
 /* ============ hero ============ */
-.v3-hero{padding-top:clamp(32px,6vw,64px)}
-.v3-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--accent);transition:color .45s}
-.v3-title{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .26em;font-weight:800;font-size:clamp(46px,7.4vw,104px);line-height:.96;letter-spacing:-.055em}
+.v3-hero{padding-top:clamp(36px,7vw,72px)}
+.v3-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .26em;font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.96;letter-spacing:-.055em}
 .v3-title em{font-style:normal;letter-spacing:-.05em}
 .v3-title .dotbtn{font:inherit;letter-spacing:inherit;line-height:inherit;color:var(--accent);padding:0 .05em;margin-left:-.03em;position:relative;display:inline-block;transition:color .45s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .v3-title .dotbtn:hover{transform:scale(1.08)}
 .v3-title .dotbtn:active{transform:scale(.88)}
 .v3-title .dotbtn::after{content:"";position:absolute;left:50%;top:56%;width:.86em;height:.86em;border-radius:50%;border:1.5px solid var(--accent);transform:translate(-50%,-50%) scale(.35);opacity:0;transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .v3-title .dotbtn:hover::after{opacity:.28;transform:translate(-50%,-50%) scale(.58)}
-.v3-sub{margin-top:18px;max-width:560px;font-size:14px;line-height:1.72;color:#4a4a4a;word-break:keep-all}
-.v3-sub b{color:var(--ink);font-weight:600}
-.v3-hint{margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#8e8e8e;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.mood-toast{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.35);border-radius:3px;padding:2px 6px;opacity:0;transform:translateY(-2px);transition:opacity .3s,transform .3s;pointer-events:none}
+.v3-sub{margin-top:22px;max-width:560px;font-size:clamp(15px,1.8vw,19px);line-height:1.65;color:#4a4a4a}
+.v3-toastwrap{margin-top:10px;min-height:16px}
+.mood-toast{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:2px 6px;opacity:0;transform:translateY(-2px);transition:opacity .3s,transform .3s;pointer-events:none}
 .mood-toast.show{opacity:1;transform:none}
 
 /* ============ index list ============ */
-.v3-list{margin-top:clamp(32px,5vw,54px);border-top:1.5px solid var(--ink)}
+.v3-list{margin-top:clamp(36px,6vw,64px);border-top:1.5px solid var(--ink)}
 .v3-item{border-bottom:1px solid var(--line);transition:opacity .5s ease,filter .5s ease}
 .v3-list.has-open .v3-item:not(.open){opacity:.16;filter:blur(1px)}
 .v3-list.has-open .v3-item:not(.open):hover,.v3-list.has-open .v3-item:not(.open):focus-within{opacity:.55;filter:blur(0)}
-.v3-row{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) 36px;grid-template-areas:"num title arrow" "num meta arrow";column-gap:10px;align-items:center;text-align:left;padding:15px 0;min-height:56px}
+.v3-row{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) 36px;grid-template-areas:"num title arrow" "num meta arrow";column-gap:10px;align-items:center;text-align:left;padding:18px 0;min-height:60px}
 .v3-num{grid-area:num;align-self:start;padding-top:5px;font-family:var(--mono);font-size:10.5px;color:#6b6b6b;transition:color .3s}
-.v3-rtitle{grid-area:title;font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.25;color:var(--ink);transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1);word-break:keep-all}
+.v3-rtitle{grid-area:title;font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1.25;color:var(--ink);transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .v3-meta{grid-area:meta;display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin-top:4px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b6b}
 .v3-cat{color:var(--ink)}
+.v3-my{color:#8a8a8a}
 .v3-period{display:none}
 .v3-arrow{grid-area:arrow;justify-self:end;width:32px;height:32px;border-radius:50%;border:1px solid #cfcfcf;display:grid;place-items:center;font-family:var(--mono);font-size:16px;line-height:1;color:var(--ink);transition:background .35s,color .35s,border-color .35s,transform .35s}
 .v3-row:hover .v3-rtitle{transform:translateX(4px)}
@@ -100,29 +94,29 @@ h1,h2,h3,h4,p{margin:0}
 @keyframes numIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 .spec-code{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#767676;text-transform:uppercase;white-space:nowrap}
 .spec-main{min-width:0}
-.spec-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a5a}
-.spec-lead{margin-top:10px;font-size:14.5px;line-height:1.7;color:#262626;max-width:680px;word-break:keep-all}
-.spec-tear{position:relative;height:18px;margin-top:18px;border-top:1px dashed #c7c7c7}
+.spec-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.spec-lead{margin-top:8px;font-size:15px;line-height:1.65;color:#262626;max-width:620px;cursor:pointer;transition:color .3s}
+.spec-lead.is-kr{word-break:keep-all}
+.ccbtn{margin-top:8px;font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;padding:4px 7px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);background:#fff;transition:background .25s,color .25s,transform .15s;white-space:nowrap}
+.ccbtn:hover{background:var(--accent-soft)}
+.ccbtn:active{transform:scale(.95)}
+.ccbtn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.spec-tear{position:relative;height:18px;margin-top:16px;border-top:1px dashed #c7c7c7}
 .spec-tear::before,.spec-tear::after{content:"";position:absolute;top:-6.5px;width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #cfcfcf}
 .spec-tear::before{left:-6px}
 .spec-tear::after{right:-6px}
-.spec-tear span{position:absolute;right:4px;top:-7px;background:#fff;padding:0 0 0 9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;color:#a3a3a3}
-.spec-bullets{margin-top:6px}
-.spec-bullets li{position:relative;padding:9px 0 9px 18px;border-bottom:1px solid #ececec;font-size:12.5px;line-height:1.6;color:#333;word-break:keep-all}
-.spec-bullets li::before{content:"→";position:absolute;left:0;top:9px;font-family:var(--mono);font-size:10.5px;color:var(--accent)}
-.spec-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.spec-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .spec-tags span{font-family:var(--mono);font-size:9px;letter-spacing:.03em;padding:4px 7px;border:1px solid #d4d4d4;border-radius:4px;color:#3d3d3d}
-.spec-receipt{margin-top:18px;padding-top:14px;border-top:1px dashed #cfcfcf;display:flex;flex-wrap:wrap;gap:10px}
+.spec-receipt{margin-top:16px;padding-top:12px;border-top:1px dashed #cfcfcf;display:flex;flex-wrap:wrap;gap:10px}
 .ticket{position:relative;display:inline-flex;flex-direction:column-reverse;gap:3px;padding:12px 16px 10px 20px;border:1px dashed #b9b9b9;border-radius:5px;background:#fff;min-width:104px}
 .ticket::before{content:"";position:absolute;left:8px;top:5px;bottom:5px;border-left:1px dashed #c9c9c9}
 .ticket i{position:absolute;right:7px;top:5px;font-style:normal;font-family:var(--mono);font-size:7px;letter-spacing:.08em;color:#b3b3b3}
 .ticket span{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:#6b6b6b}
 .ticket strong{font-family:var(--cond),var(--sans);font-weight:600;font-size:32px;line-height:.9;letter-spacing:.005em;color:var(--ink);white-space:nowrap}
 /* ============ tactile touches ============ */
-.hero-pill{display:inline-flex;align-items:center;gap:.24em;padding:.05em .4em .05em .12em;margin:0 .05em;border-radius:.34em;background:rgba(var(--accent-rgb),.12);border-bottom:2px solid var(--accent);color:var(--accent);font-weight:700;letter-spacing:-.025em;font-size:.94em;line-height:1.3;vertical-align:baseline;transition:background .25s,transform .15s,color .4s,border-color .4s}
-.hero-pill:hover{background:rgba(var(--accent-rgb),.2)}
+.hero-pill{display:inline-flex;align-items:center;gap:.22em;padding:.05em .4em .05em .18em;margin:0 .05em;border-radius:.34em;background:var(--accent-soft);border-bottom:2px solid var(--accent);color:var(--accent);font-weight:700;letter-spacing:-.025em;font-size:.94em;line-height:1.3;vertical-align:baseline;transition:background .25s,transform .15s,color .4s,border-color .4s}
+.hero-pill:hover{background:var(--accent-soft-2)}
 .hero-pill:active{transform:scale(.96)}
-.hero-pnum{font-family:var(--mono);font-size:.55em;font-weight:500;opacity:.85}
 .hero-ptext{display:inline-block;will-change:transform,opacity}
 .hero-pcycle{font-family:var(--mono);font-size:.44em;font-weight:400;opacity:.62}
 .hl-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:middle;transform:scale(0);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,background .4s}
@@ -138,7 +132,7 @@ h1,h2,h3,h4,p{margin:0}
 .ticket{cursor:pointer;text-align:left;transition:transform .2s,background .25s,border-color .25s,box-shadow .25s}
 .ticket:hover{border-color:var(--accent)}
 .ticket:active{transform:scale(.94) rotate(-1deg)}
-.ticket.punched{border-style:solid;border-color:var(--accent);background:rgba(var(--accent-rgb),.06);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}
+.ticket.punched{border-style:solid;border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}
 .ticket.punched strong,.ticket.punched span{color:var(--accent)}
 .ticket.punched::after{content:"✓";position:absolute;right:7px;bottom:7px;font-family:var(--mono);font-size:9px;color:var(--accent)}
 .ruler{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:700;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 9px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(13,13,13,.14);border-radius:999px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#3a3a3a;pointer-events:none;box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}
@@ -146,32 +140,27 @@ h1,h2,h3,h4,p{margin:0}
 .ruler-track i{display:block;width:2px;height:5px;background:#c9c9c9;border-radius:1px;transition:background .3s,height .3s}
 .ruler-track i.on{background:var(--accent);height:10px}
 
-
-/* ============ about strip ============ */
-.v3-about{margin-top:clamp(44px,7vw,80px);display:grid;gap:26px;border-top:1.5px solid var(--ink);padding-top:22px}
-.v3-about h4{margin-bottom:10px;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.16em;color:var(--accent)}
-.v3-about li{padding:3px 0;font-size:13px;line-height:1.6;color:#222;word-break:keep-all}
-.v3-about li span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:#6b6b6b}
-.v3-about .v3-tool{font-family:var(--mono);font-size:11px;line-height:1.9;letter-spacing:.01em;color:#262626}
+/* ============ education / skills strip ============ */
+.v3-strip{margin-top:clamp(48px,8vw,88px);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);padding:15px 0;display:grid;gap:9px 24px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#333}
+.v3-strip span{display:block;min-width:0}
 
 /* ============ Gestalt sentence sheet → envelope fold ============ */
-.v3-contact{margin-top:clamp(44px,7vw,72px)}
-.v3-contactmicro{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:#5a5a5a}
-.stage{position:relative;margin-top:14px;perspective:1600px}
+.v3-contact{margin-top:clamp(48px,8vw,88px)}
+.stage{position:relative;perspective:1600px}
 .sheet{position:relative;background:#fff;border:5px solid var(--accent);border-top-width:12px;border-radius:22px;padding:clamp(18px,2.8vw,30px) clamp(16px,2.6vw,28px) clamp(22px,3vw,34px);min-height:clamp(210px,28vw,300px);transform-origin:50% 0%;backface-visibility:hidden;transition:transform .62s cubic-bezier(.55,.06,.35,1),opacity .46s ease;will-change:transform;box-shadow:0 26px 42px -30px rgba(var(--accent-rgb),.45)}
 .stage[data-state="sent"] .sheet{position:absolute;inset:0;transform:rotateX(-86deg) translateY(-12px);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.55,.06,.35,1),opacity .42s ease}
 .sheet.unfold{animation:sheetIn .62s cubic-bezier(.2,.85,.2,1) both}
 @keyframes sheetIn{from{opacity:0;transform:rotateX(-78deg) translateY(-10px)}to{opacity:1;transform:none}}
-.sheetline{margin:0;font-size:clamp(21px,3.05vw,40px);font-weight:600;line-height:1.72;letter-spacing:-.028em;color:var(--accent);word-break:keep-all;transition:color .4s}
-.slot{display:inline-flex;align-items:center;gap:.26em;background:rgba(var(--accent-rgb),.12);border-radius:.24em;padding:.05em .24em .05em .1em;margin:0 .04em;vertical-align:baseline;line-height:1.2;max-width:100%;transition:background .25s,box-shadow .25s}
-.slot:focus-within{background:rgba(var(--accent-rgb),.2);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4)}
-.slot.filled{background:rgba(var(--accent-rgb),.17)}
+.sheetline{margin:0;font-size:clamp(21px,3.05vw,40px);font-weight:600;line-height:1.72;letter-spacing:-.028em;color:var(--accent);transition:color .4s}
+.slot{display:inline-flex;align-items:center;gap:.26em;background:var(--accent-soft);border-radius:.24em;padding:.05em .24em .05em .1em;margin:0 .04em;vertical-align:baseline;line-height:1.2;max-width:100%;transition:background .25s,box-shadow .25s}
+.slot:focus-within{background:var(--accent-soft-2);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4)}
+.slot.filled{background:var(--accent-soft-2)}
 .badge{flex:none;width:1.72em;height:1.72em;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.46em;font-weight:600;display:grid;place-items:center;line-height:1;transition:background .4s}
 .slot-in{font:inherit;letter-spacing:inherit;color:#141414;background:transparent;border:0;outline:0;padding:0;margin:0;min-width:0;line-height:1.18;caret-color:var(--accent)}
-.slot-in::placeholder{color:rgba(var(--accent-rgb),.72);opacity:1}
-.checkbtn{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.18em;padding:0 .55em;border-radius:999px;background:rgba(var(--accent-rgb),.24);color:#fff;vertical-align:baseline;transition:background .3s,box-shadow .3s,transform .15s;transform:translateY(-.1em)}
-.checkbtn svg{width:.62em;height:.62em;display:block;opacity:.88}
-.checkbtn.ready{background:var(--accent);box-shadow:0 8px 18px -8px rgba(var(--accent-rgb),.8)}
+.slot-in::placeholder{color:var(--accent);opacity:.55}
+.checkbtn{display:inline-flex;align-items:center;justify-content:center;min-width:2.15em;height:1.18em;padding:0 .55em;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:baseline;transition:background .3s,box-shadow .3s,transform .15s,color .3s;transform:translateY(-.1em)}
+.checkbtn svg{width:.62em;height:.62em;display:block;opacity:.92}
+.checkbtn.ready{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(var(--accent-rgb),.8)}
 .checkbtn.ready svg{opacity:1}
 .checkbtn:active{transform:translateY(-.1em) scale(.94)}
 .checkbtn.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
@@ -201,7 +190,7 @@ body.bp-on .blueprint{opacity:1}
 .bp-grid::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(var(--accent-rgb),.2) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.2) 1px,transparent 1px);background-size:200px 200px}
 .bp-x{position:absolute;left:0;right:0;top:var(--my);height:1px;background:rgba(var(--accent-rgb),.45)}
 .bp-y{position:absolute;top:0;bottom:0;left:var(--mx);width:1px;background:rgba(var(--accent-rgb),.45)}
-.bp-coord{position:absolute;left:var(--mx);top:var(--my);margin:8px 0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--accent);background:#fff;padding:2px 6px;border:1px solid rgba(var(--accent-rgb),.35);border-radius:3px;white-space:nowrap}
+.bp-coord{position:absolute;left:var(--mx);top:var(--my);margin:8px 0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--accent);background:#fff;padding:2px 6px;border:1px solid var(--accent);border-radius:3px;white-space:nowrap}
 .bp-label{position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;background:#fff;padding:2px 5px}
 .bp-corner{position:absolute;width:16px;height:16px;border:0 solid var(--accent);opacity:.75}
 .bp-corner.tl{left:10px;top:10px;border-left-width:1.5px;border-top-width:1.5px}
@@ -213,16 +202,17 @@ body.bp-on .blueprint{opacity:1}
 .bp-regmark::before{left:50%;top:0;bottom:0;width:1px}
 .bp-regmark::after{top:50%;left:0;right:0;height:1px}
 
-.foot{margin-top:48px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+.foot{margin-top:44px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
 .foot a{text-decoration:none;border-bottom:1px solid #d0d0d0}
 
 @media (min-width:820px){
   .wrap{padding:0 56px}
   .v3-topbar{padding-top:calc(26px + env(safe-area-inset-top))}
-  .v3-row{grid-template-columns:56px minmax(0,1fr) 230px 176px 40px;grid-template-areas:"num title meta period arrow";column-gap:18px;padding:20px 0}
-  .v3-num{padding-top:9px;font-size:11.5px}
+  .v3-row{grid-template-columns:56px minmax(0,1fr) 190px 120px 40px;grid-template-areas:"num title meta period arrow";column-gap:18px;padding:22px 0}
+  .v3-num{padding-top:10px;font-size:11.5px}
   .v3-rtitle{font-size:clamp(22px,2.5vw,33px)}
   .v3-meta{margin-top:0;font-size:10px}
+  .v3-my{display:none}
   .v3-period{display:block;grid-area:period;text-align:right;font-family:var(--mono);font-size:10.5px;color:#5a5a5a;letter-spacing:.02em;white-space:nowrap}
   .v3-arrow{width:38px;height:38px}
   .v3-panelbody{padding:6px 0 40px 74px}
@@ -231,11 +221,12 @@ body.bp-on .blueprint{opacity:1}
   .spec-bignum{font-size:clamp(96px,11vw,150px)}
   .spec-code{display:block;margin-top:10px}
   .spec-main{grid-column:2;grid-row:1}
-  .spec-lead{font-size:15.5px}
-  .spec-bullets{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+  .spec-lead{font-size:17px;margin-top:0}
+  .ccbtn{margin-top:0}
   .spec-receipt{grid-column:1 / -1;grid-row:2}
-  .v3-about{grid-template-columns:1.35fr 1fr 1fr;gap:40px}
-  .v3-contact{border-radius:6px}
+  .v3-strip{grid-template-columns:1.5fr 1fr 1.5fr;gap:0;align-items:center}
+  .v3-strip span+span{padding-left:24px;border-left:1px solid var(--line)}
+  .v3-strip span:last-child{text-align:right}
 }
 @media (max-width:420px){
   .v3-topmeta{display:none}
@@ -252,31 +243,28 @@ body.bp-on .blueprint{opacity:1}
 <div class="page">
   <div class="wrap">
     <header class="v3-topbar">
-      <span class="v3-brand"><b>CLEO PARK</b> — 박채은</span>
+      <span class="v3-brand"><b>CLEO PARK</b></span>
       <div class="v3-topright">
-        <div class="langtog" role="group" aria-label="Language">
-          <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        </div>
         <span class="v3-topmeta">FILM · GLOBAL · GROWTH</span>
       </div>
     </header>
 
     <div class="v3-hero">
-      <p class="v3-kicker">( Portfolio — 2024 → 2026 )</p>
       <h1 class="v3-title" id="masthead"></h1>
       <p class="v3-sub" id="heroSub"></p>
-      <p class="v3-hint"><span id="dotHint"></span><span class="mood-toast" id="moodToast" aria-live="polite"></span></p>
+      <p class="v3-toastwrap"><span class="mood-toast" id="moodToast" aria-live="polite"></span></p>
     </div>
 
     <ol class="v3-list" id="v3List"></ol>
-    <noscript><div class="noscript">이 페이지의 인터랙션은 JavaScript가 필요합니다. 연락처: <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a></div></noscript>
+    <noscript><div class="noscript">This page needs JavaScript. Contact: <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a></div></noscript>
 
-    <section class="v3-about" aria-label="학력·언어·도구" id="v3About"></section>
+    <section class="v3-strip" aria-label="Education, languages and tools">
+      <span>Univ. of Seoul · NEIU · LFS ’27</span>
+      <span>EN · ZH · FR</span>
+      <span>Figma · Premiere · Sheets</span>
+    </section>
 
-    <section class="v3-contact" aria-label="연락하기" id="v3Contact">
-      <p class="v3-contactmicro" id="contactMicro"></p>
+    <section class="v3-contact" aria-label="Contact" id="v3Contact">
       <div class="stage" id="stage" data-state="form">
         <div class="sheet" id="sheetCard">
           <p class="sheetline" id="sheetLine"></p>
@@ -291,14 +279,14 @@ body.bp-on .blueprint{opacity:1}
         </div>
       </div>
       <div class="env-actions" id="envActions" hidden>
-        <a id="envMailto" href="mailto:bluuhiiver@gmail.com">메일 앱으로 실제 발송 (mailto:) ↗</a>
-        <button type="button" id="envCopy">내용 복사</button>
-        <button type="button" id="envRewrite">다시 쓰기</button>
+        <a id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail</a>
+        <button type="button" id="envCopy">Copy</button>
+        <button type="button" id="envRewrite">Write again</button>
       </div>
     </section>
 
     <footer class="foot">
-      <span>© 2026 CLEO PARK — 박채은</span>
+      <span>© 2026 CLEO PARK</span>
       <span><a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a></span>
     </footer>
   </div>
@@ -326,137 +314,77 @@ body.bp-on .blueprint{opacity:1}
 /* ================= DATA ================= */
 const WORKS = [
   {id:"alien", no:"01", code:"CP–01", cat:"Film",
-   ko:{listTitle:"죽은 외계인은 말이 많다", role:"프로듀서", roleLong:"단편영화 프로듀서", org:"독립 단편영화", period:"2025.05 — 2026.10",
-     lead:"제작진 35명과 예산 약 1,600만 원을 관리했습니다. 촬영을 5일에서 3일로 조정해 예산 안에서 완성했습니다.",
-     bullets:["제작진 35명 · 예산 약 1,600만 원 관리","촬영 일정 5일 → 3일 조정, 예산 내 완성","함께한 작품 — 「생각의 지평」 라인 프로듀서, 「9 교환」 제작부, 엑디즈 라이브 클립 라인PD"],
-     stats:[["35명","제작진"],["1,600만","예산 (원)"],["5→3일","촬영 일정"]],
-     tags:["Producing","Scheduling","Budget"]},
-   en:{listTitle:"Dead Aliens Talk Too Much", role:"Producer", roleLong:"Producer — Short Film", org:"Independent Short Film", period:"2025.05 — 2026.10",
-     lead:"Managed a crew of 35 and a budget of about KRW 16M. Trimmed the shoot from five days to three and finished on budget.",
-     bullets:["Managed 35 crew members and a ~KRW 16M budget","Shoot schedule 5 days → 3 days; completed on budget","Other credits — Line Producer, 「생각의 지평」 (Horizon of Thought); Production Team, 「9 교환」; Line PD, 엑디즈 live clip"],
-     stats:[["35","Crew"],["₩16M","Budget"],["5→3d","Shoot days"]],
-     tags:["Producing","Scheduling","Budget"]}},
+   title:"Dead Aliens Talk Too Much", tag:"Producer", year:"2026",
+   lead:"Produced a 35-crew short film, cutting a five-day shoot to three and finishing on budget.",
+   sub:"제작진 35명, 예산 1,600만 원. 5일 촬영을 3일로 줄여 예산 안에 완성했습니다.",
+   stats:[["35","Crew"],["₩16M","Budget"],["5 → 3","Days"]],
+   tags:["Producing","Scheduling","Budget"]},
 
   {id:"riiff", no:"02", code:"CP–02", cat:"Film",
-   ko:{listTitle:"Rhode Island International Film Festival", role:"Print/Traffic 인턴 (원격)", roleLong:"Print/Traffic 인턴 · 원격", org:"Rhode Island International Film Festival", period:"2025.04 — 2025.08",
-     lead:"매주 단편 20편 이상을 심사하고, 상영본과 자막·프레스킷·스틸컷 수급, 감독·프로듀서와의 영문 조율을 맡았습니다.",
-     bullets:["작품별 상영본(DCP)·자막·프레스킷·크레딧·스틸컷 제출 확인 및 팀 시트 갱신","감독·프로듀서와 영문 이메일로 빠진 자료와 일정 조율","영화제에 오지 못한 감독·프로듀서와 화상 인터뷰 진행","매주 단편 20편 이상 심사"],
-     stats:[["20편+","매주 심사"],["EN","영문 조율"],["5개월","2025.04–08"]],
-     tags:["Print Traffic","DCP","Interview","English"]},
-   en:{listTitle:"Rhode Island International Film Festival", role:"Print/Traffic Intern (Remote)", roleLong:"Print/Traffic Intern · Remote", org:"Rhode Island International Film Festival", period:"2025.04 — 2025.08",
-     lead:"Screened 20+ short films every week and handled DCP, subtitle, press-kit and still delivery, coordinating with directors and producers in English.",
-     bullets:["Tracked DCP, subtitles, press kits, credits and stills per film; kept the team sheet current","Chased missing materials and schedules with directors and producers by English email","Held video interviews with directors and producers who could not travel to the festival","Screened 20+ short films every week"],
-     stats:[["20+","Shorts / week"],["EN","Coordination"],["5 mo","2025.04–08"]],
-     tags:["Print Traffic","DCP","Interview","English"]}},
+   title:"Rhode Island International Film Festival", tag:"Print / Traffic", year:"2025",
+   lead:"Screened 20+ shorts weekly and chased DCPs, subtitles and press kits in English.",
+   sub:"매주 단편 20편 이상을 심사하고, DCP·자막·프레스킷을 영문으로 챙겼습니다.",
+   stats:[["20+","Shorts / week"],["5 mo","Duration"],["EN","Coordination"]],
+   tags:["Print Traffic","DCP","Interview"]},
 
   {id:"gujiff", no:"03", code:"CP–03", cat:"Film",
-   ko:{listTitle:"GUJIff — 우연히 필름 클럽", role:"마케팅팀장", roleLong:"마케팅팀장", org:"대학생 영화문화기획단체 GUJIff", period:"2024.04 — 2025.08",
-     lead:"배급사에서 독립영화를 받아 상영회 2회를 열었습니다. 좋은 영화라는 말 대신, 그날 그 자리에 올 이유를 먼저 건넸습니다.",
-     bullets:["센트럴파크·필름다빈 등 배급사 협업 독립영화 상영회 2회 개최 — 유료 관객 180명 이상","대학내일·매거진 협업 콘텐츠와 협찬사 이벤트로 홍보","감독과의 대화·인디 밴드 공연을 결합한 상영 기획","인스타그램 영화 리뷰 시리즈 ‘구지피디아’와 카드뉴스 기획·디자인"],
-     stats:[["2회","상영회"],["180명+","유료 관객"],["17개월","2024.04–25.08"]],
-     tags:["Curation","Marketing","Design","Event"]},
-   en:{listTitle:"GUJIff — Film Club, by Chance", role:"Marketing Lead", roleLong:"Marketing Lead", org:"Student film culture collective GUJIff", period:"2024.04 — 2025.08",
-     lead:"Sourced independent films from distributors and held two screenings. Instead of “it's a good film,” we led with a reason to be in that seat that night.",
-     bullets:["Two independent film screenings with distributors Central Park and Filmdabin — 180+ paid admissions","Promoted through collaborations with Daehag Naeil and magazines, plus sponsor events","Programmed screenings pairing director Q&As with indie band performances","Planned and designed the Instagram review series ‘Gujipedia’ and card news"],
-     stats:[["2","Screenings"],["180+","Paid guests"],["17 mo","2024.04–25.08"]],
-     tags:["Curation","Marketing","Design","Event"]}},
+   title:"GUJIff (Film Culture Collective)", tag:"Marketing", year:"2024–25",
+   lead:"Ran marketing for two indie screenings — 180+ paid guests, Q&As and live bands.",
+   sub:"독립영화 상영회 2회 마케팅. 유료 관객 180명+, 감독 대화와 밴드 공연까지.",
+   stats:[["2","Screenings"],["180+","Paid guests"],["17 mo","Run"]],
+   tags:["Curation","Marketing","Design"]},
 
   {id:"kakao", no:"04", code:"CP–04", cat:"Marketing",
-   ko:{listTitle:"카카오스타일 — 글로벌뷰티", role:"그로스해킹파트 인턴", roleLong:"글로벌뷰티 제품팀 · 그로스해킹파트 인턴", org:"카카오스타일", period:"2025.10 — 2026.08",
-     lead:"유럽 어필리에이트 파트너를 0명에서 약 7,000명까지 모았습니다. 프로그램 운영부터 영어 응대, 운영 자동화까지 맡았습니다.",
-     bullets:["유럽 어필리에이트 약 7,000명 모집, 안내와 문의를 영어로 응대","제품을 보내고 영상을 받는 캠페인 15회 운영","안내 메일과 26개국 우편번호 확인을 시트 하나로 정리","콘텐츠 챌린지 운영(208명 · 조회 약 490만 회)과 운영 봇·표준 시트·대시보드 제작"],
-     stats:[["7,000명","파트너"],["490만","콘텐츠 조회"],["15회","캠페인"],["26개국","우편번호"]],
-     tags:["Affiliate","English","Automation","Data"]},
-   en:{listTitle:"Kakao Style — Global Beauty", role:"Growth Hacking Intern", roleLong:"Global Beauty Product Team · Growth Hacking Intern", org:"Kakao Style", period:"2025.10 — 2026.08",
-     lead:"Grew European affiliate partners from zero to about 7,000. Handled program operations, English-language support and ops automation.",
-     bullets:["Recruited ~7,000 European affiliates; answered guidance and inquiries in English","Ran 15 product-seeding campaigns (send product, receive video)","Consolidated guidance emails and postal-code checks for 26 countries into one sheet","Ran a content challenge (208 creators · ~4.9M views); built an ops bot, standard sheets and dashboards"],
-     stats:[["7,000","Partners"],["4.9M","Content views"],["15","Campaigns"],["26","Countries"]],
-     tags:["Affiliate","English","Automation","Data"]}},
+   title:"Kakao Style — Global Beauty", tag:"Growth", year:"2025–26",
+   lead:"Grew European affiliate partners from zero to 7,000, then automated the operations.",
+   sub:"유럽 어필리에이트를 0명에서 7,000명으로, 그리고 운영은 자동화했습니다.",
+   stats:[["7,000","Partners"],["4.9M","Views"],["15","Campaigns"],["26","Countries"]],
+   tags:["Affiliate","Automation","Data"]},
 
   {id:"witu", no:"05", code:"CP–05", cat:"Marketing",
-   ko:{listTitle:"witU", role:"AE 인턴", roleLong:"글로벌브랜드전략팀 AE 인턴", org:"witU", period:"2025.06 — 2025.08",
-     lead:"K-뷰티 브랜드 3곳의 글로벌 TikTok 캠페인 제안서를 쓰고, 해외 크리에이터 섭외와 정산까지 맡았습니다.",
-     bullets:["글로벌 TikTok 캠페인 제안서 작성 — 크리에이터 선정 근거와 성과 리포트","해외 크리에이터 섭외·콘텐츠 검수","CPA 정산과 성과 리포트 작성"],
-     stats:[["3곳","K-뷰티 브랜드"],["TikTok","글로벌 캠페인"],["CPA","정산·리포트"]],
-     tags:["TikTok","AE","Creators"]},
-   en:{listTitle:"witU", role:"AE Intern", roleLong:"Global Brand Strategy Team · AE Intern", org:"witU", period:"2025.06 — 2025.08",
-     lead:"Wrote global TikTok campaign proposals for three K-beauty brands and handled overseas creator sourcing through to settlement.",
-     bullets:["Wrote global TikTok campaign proposals — creator selection rationale and performance reports","Sourced overseas creators and reviewed content","Handled CPA settlement and performance reports"],
-     stats:[["3","K-beauty brands"],["TikTok","Global campaigns"],["CPA","Settlement & reports"]],
-     tags:["TikTok","AE","Creators"]}},
+   title:"witU", tag:"Brand AE", year:"2025",
+   lead:"Wrote global TikTok proposals for three K-beauty brands and sourced overseas creators.",
+   sub:"K-뷰티 3개 브랜드의 글로벌 TikTok 제안서와 해외 크리에이터 섭외.",
+   stats:[["3","Brands"],["TikTok","Campaigns"],["CPA","Settlement"]],
+   tags:["TikTok","Creators","AE"]},
 
   {id:"galaxy", no:"06", code:"CP–06", cat:"Marketing",
-   ko:{listTitle:"갤럭시코퍼레이션", role:"중화권사업개발팀 인턴", roleLong:"중화권사업개발팀 인턴", org:"갤럭시코퍼레이션", period:"2026.11 — 재직 중",
-     lead:"영문 계약서를 검토하고, 아티스트의 중화권 활동과 광고 현황을 조사합니다.",
-     bullets:["영문 계약서 검토","아티스트 중화권 활동·광고 현황 조사","K-POP 중화권 리서치"],
-     stats:[["EN","계약서 검토"],["중화권","활동·광고 리서치"],["재직 중","2026.11–"]],
-     tags:["Contracts","Research","CN Market"]},
-   en:{listTitle:"Galaxy Corporation", role:"Greater China BD Intern", roleLong:"Greater China Business Development Intern", org:"Galaxy Corporation", period:"2026.11 — Present",
-     lead:"Reviews English-language contracts and researches artists' Greater China activities and advertising landscape.",
-     bullets:["Review English-language contracts","Research artists' Greater China activities and advertising","K-POP Greater China market research"],
-     stats:[["EN","Contract review"],["GCN","Market research"],["Now","2026.11–"]],
-     tags:["Contracts","Research","CN Market"]}},
+   title:"Galaxy Corporation", tag:"China BD", year:"Now",
+   lead:"Reviews English contracts and researches artists' Greater China activity and advertising.",
+   sub:"영문 계약서를 검토하고 아티스트의 중화권 활동·광고를 조사합니다.",
+   stats:[["EN","Contracts"],["GCN","Research"],["Now","2026.11–"]],
+   tags:["Contracts","Research","CN Market"]},
 
   {id:"fault", no:"07", code:"CP–07", cat:"Projects",
-   ko:{listTitle:"FAULT", role:"디렉터", roleLong:"선택형 스토리 인디 게임 · 디렉터", org:"4인 팀 인디 게임 프로젝트", period:"2026 — 진행 중",
-     lead:"선택과 감정 계산으로 굴러가는 선택형 스토리 게임. 디렉터로 기획·대본·아트 방향을 잡고 있습니다.",
-     bullets:["선택지·감정 계산·에피소드 구조 설계","캐릭터 시안·사운드·아트 방향 디렉션","Godot·Ink 기반 구현 검토와 내부 플레이테스트 준비"],
-     stats:[["디렉터","역할"],["4인","팀"],["2027.04","EP1 목표"]],
-     tags:["Game Design","Narrative","Directing"]},
-   en:{listTitle:"FAULT", role:"Director", roleLong:"Choice-driven story indie game · Director", org:"4-person indie game team", period:"2026 — Ongoing",
-     lead:"A choice-driven story game built on decisions and emotion math. As director, I lead design, script and art direction.",
-     bullets:["Designed choices, emotion math and episode structure","Directed character concepts, sound and art direction","Reviewing Godot/Ink implementation and preparing internal playtests"],
-     stats:[["Director","Role"],["4","Team"],["2027.04","EP1 target"]],
-     tags:["Game Design","Narrative","Directing"]}},
+   title:"FAULT", tag:"Director", year:"Now",
+   lead:"Directing a choice-driven story game built on decisions and emotion math.",
+   sub:"선택과 감정 계산으로 굴러가는 스토리 게임. 디렉터로 기획·대본·아트를 맡고 있습니다.",
+   stats:[["Director","Role"],["4","Team"],["2027.04","EP1"]],
+   tags:["Game Design","Narrative","Directing"]},
 
   {id:"jjongal", no:"08", code:"CP–08", cat:"Projects",
-   ko:{listTitle:"쫑알쫑알", role:"제작 · 배포", roleLong:"3개 국어 스피킹 웹앱 · 제작·배포", org:"사이드 프로젝트", period:"2026 —",
-     lead:"한국어·영어·중국어를 말하며 익히는 스피킹 웹앱을 기획부터 배포까지 직접 만들었습니다.",
-     bullets:["3개 국어 스피킹 학습 웹앱 기획·교재·프론트엔드·배포","단어 400+ · 문법 301패턴 · 회화 12장면 · 슬랭 20주제 40카드 수록","Preply 학생과 지인 피드백으로 다듬고 PWA 설치 지원"],
-     stats:[["3개 국어","KO·EN·ZH"],["301","문법 패턴"],["12장면","회화"]],
-     tags:["Product","Web App","PWA"]},
-   en:{listTitle:"Jjongal", role:"Maker · Shipped", roleLong:"3-language speaking web app · Built & shipped", org:"Side project", period:"2026 —",
-     lead:"Built a speaking practice web app for Korean, English and Chinese — from concept to deployment.",
-     bullets:["Planned, wrote lessons, built the front-end and deployed a 3-language speaking app","400+ words · 301 grammar patterns · 12 conversation scenes · 40 slang cards across 20 topics","Refined with feedback from Preply students and friends; supports PWA install"],
-     stats:[["3","Languages"],["301","Grammar patterns"],["12","Scenes"]],
-     tags:["Product","Web App","PWA"]}}
+   title:"Jjongal", tag:"Maker", year:"2026",
+   lead:"Built and shipped a three-language speaking app for Korean, English and Chinese.",
+   sub:"한국어·영어·중국어 스피킹 웹앱을 기획부터 배포까지 직접 만들었습니다.",
+   stats:[["3","Languages"],["301","Grammar patterns"],["12","Scenes"]],
+   tags:["Product","PWA","Web App"]}
 ];
 
-const ABOUT = {
-  ko:{
-    edu:["EDUCATION",[["서울시립대학교 경영학부 졸업","2022.03 — 2026.02"],["Northeastern Illinois University 교환학생 — Communication &amp; Media","2024.08 — 2025.01"],["London Film School — 입학 유예","2027.09"]]],
-    lang:["LANGUAGES",[["영어 — 업무 소통 (OPIc IH)",""],["중국어 — 일상 소통",""],["프랑스어 — 기본 소통",""]]],
-    tools:["TOOLS","Photoshop · Illustrator · Figma · Premiere Pro · Excel · PowerPoint · Google Sheets"]
-  },
-  en:{
-    edu:["EDUCATION",[["University of Seoul — BBA, Business Administration","2022.03 — 2026.02"],["Northeastern Illinois University — Exchange, Communication &amp; Media","2024.08 — 2025.01"],["London Film School — Deferred Entry","2027.09"]]],
-    lang:["LANGUAGES",[["English — Professional (OPIc IH)",""],["Chinese — Conversational",""],["French — Basic",""]]],
-    tools:["TOOLS","Photoshop · Illustrator · Figma · Premiere Pro · Excel · PowerPoint · Google Sheets"]
-  }
-};
-
-const TOPICS = {
-  ko:["영화·배급","글로벌 마케팅","크리에이티브 협업","프리랜서 리서치"],
-  en:["film distribution","global marketing","creative collab","freelance research"]
-};
-const CHANNELS = {
-  ko:["이메일","커피챗","화상 미팅"],
-  en:["email","coffee chat","video call"]
-};
 const MOODS = [
-  {name:"CORAL", hex:"#FF4545", rgb:"255,69,69"},
-  {name:"COBALT", hex:"#1D4ED8", rgb:"29,78,216"},
-  {name:"INK NOIR", hex:"#0D0D0D", rgb:"13,13,13"}
+  {name:"COBALT", hex:"#0047FF", rgb:"0,71,255"},
+  {name:"INK", hex:"#0D0D0D", rgb:"13,13,13"},
+  {name:"ICE GRID", hex:"#1D4ED8", rgb:"29,78,216"}
 ];
 const STAMPS = {alien:"FILM · 2026", riiff:"FILM · 2025", gujiff:"FILM · 2025", kakao:"GLOBAL · 2026", witu:"GLOBAL · 2025", galaxy:"GLOBAL · NOW", fault:"GAME · NOW", jjongal:"APP · 2026"};
 const PERSPECTIVES = [
-  {ids:["alien","riiff","gujiff"], ko:"영화를 만드는", en:"film producer"},
-  {ids:["kakao","witu","galaxy"], ko:"캠페인을 굴리는", en:"global marketer"},
-  {ids:["fault","jjongal"], ko:"게임을 디렉팅하는", en:"game director"}
+  {ids:["alien","riiff","gujiff"], label:"film"},
+  {ids:["kakao","witu","galaxy"], label:"growth"},
+  {ids:["fault","jjongal"], label:"games"}
 ];
 
 /* ================= STATE ================= */
-const state = {lang:"ko", open:null};
+const state = {open:null};
+const krOn = {};
 let persp=0, mood=0, bpLocked=false, bpTimer=0, copyTimer=0;
 let contactState="form";
 const form={name:"",company:"",email:"",reason:""};
@@ -464,11 +392,10 @@ const form={name:"",company:"",email:"",reason:""};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 
-const V3LIST=$("v3List"), masthead=$("masthead"), heroSub=$("heroSub"), dotHint=$("dotHint"),
-      moodToast=$("moodToast"), aboutEl=$("v3About"), contactMicro=$("contactMicro"),
-      stage=$("stage"), sheetCard=$("sheetCard"), sheetLine=$("sheetLine"), envScene=$("envScene"),
-      envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"), envCopy=$("envCopy"),
-      envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
+const V3LIST=$("v3List"), masthead=$("masthead"), heroSub=$("heroSub"),
+      moodToast=$("moodToast"), stage=$("stage"), sheetCard=$("sheetCard"), sheetLine=$("sheetLine"),
+      envScene=$("envScene"), envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"),
+      envCopy=$("envCopy"), envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
       rulerNum=$("rulerNum"), rulerTrack=$("rulerTrack");
 function swapText(el, text){
   el.textContent=text;
@@ -481,60 +408,72 @@ function swapText(el, text){
 }
 
 try{
-  const s=localStorage.getItem("cleo-lang"); if(s==="ko"||s==="en") state.lang=s;
   const m=localStorage.getItem("cleo-mood"); if(m!==null && MOODS[+m]) mood=+m;
 }catch(_){}
 
 /* ================= MASTHEAD / HERO ================= */
 function renderHero(){
-  const L=state.lang;
-  const hp='<button type="button" class="hero-pill" id="heroPersp"><span class="hero-pnum">①</span><span class="hero-ptext" id="heroPerspText"></span><span class="hero-pcycle" aria-hidden="true">⇄</span></button>';
-  if(L==="ko"){
-    masthead.innerHTML='<span>박채은</span><em>Cleo Park<button class="dotbtn" id="accentDot" type="button" aria-label="강조 점 — 색조와 등록 그리드 바꾸기">.</button></em>';
-    heroSub.innerHTML='저는 '+hp+' 사람입니다. 글로벌 비즈니스와 이야기의 교차점에서 일합니다. 아래 항목을 누르면 <b>다른 줄은 흐려지고, 고른 줄이 제자리에서 펼쳐집니다.</b>';
-    dotHint.textContent="( 점을 눌러 보세요 — 코랄 → 코발트 → 잉크, 등록 그리드 · Shift+클릭·G = 고정 )";
-  }else{
-    masthead.innerHTML='<em>Cleo Park<button class="dotbtn" id="accentDot" type="button" aria-label="Accent dot — cycle palette and registration grid">.</button></em>';
-    heroSub.innerHTML="I'm a "+hp+" working where global business meets storytelling. Tap any row — <b>the others recede and the chosen line unfolds in place.</b>";
-    dotHint.textContent="( try tapping the dot — coral → cobalt → ink & a registration grid · Shift-click or G locks it )";
-  }
+  const hp='<button type="button" class="hero-pill" id="heroPersp"><span class="hero-ptext" id="heroPerspText"></span><span class="hero-pcycle" aria-hidden="true">⇄</span></button>';
+  masthead.innerHTML='<em>Cleo Park<button class="dotbtn" id="accentDot" type="button" aria-label="Accent dot — cycle cobalt, ink and ice grid">.</button></em>';
+  heroSub.innerHTML="I work across "+hp+", between Seoul and everywhere.";
   const pt=$("heroPerspText");
-  if(pt) pt.textContent=PERSPECTIVES[persp][L];
+  if(pt) pt.textContent=PERSPECTIVES[persp].label;
   const hpEl=$("heroPersp");
-  if(hpEl) hpEl.setAttribute("aria-label", L==="ko" ? "시점 바꾸기 — 지금: "+PERSPECTIVES[persp].ko : "Cycle perspective — now: "+PERSPECTIVES[persp].en);
+  if(hpEl) hpEl.setAttribute("aria-label", "Cycle perspective — now: "+PERSPECTIVES[persp].label);
 }
 
 /* ================= INDEX LIST ================= */
 function renderList(){
-  const L=state.lang;
   const ids=PERSPECTIVES[persp].ids;
   V3LIST.innerHTML=WORKS.map(w=>{
-    const l=w[L], isOpen=state.open===w.id, isHl=ids.indexOf(w.id)>=0;
+    const isOpen=state.open===w.id, isHl=ids.indexOf(w.id)>=0, kr=!!krOn[w.id];
     return '<li class="v3-item'+(isOpen?' open':'')+(isHl?' hl':'')+'" data-id="'+w.id+'">'
       +'<button class="v3-row" type="button" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="v3p-'+w.id+'">'
       +'<span class="v3-num">'+w.no+'</span>'
-      +'<span class="v3-rtitle">'+esc(l.listTitle)+'<i class="hl-dot" aria-hidden="true"></i></span>'
-      +'<span class="v3-meta"><span class="v3-cat">'+w.cat.toUpperCase()+'</span><span aria-hidden="true">·</span><span>'+esc(l.role)+'</span></span>'
-      +'<span class="v3-period">'+esc(l.period)+'</span>'
+      +'<span class="v3-rtitle">'+esc(w.title)+'<i class="hl-dot" aria-hidden="true"></i></span>'
+      +'<span class="v3-meta"><span class="v3-cat">'+esc(w.tag)+'</span><span class="v3-my" aria-hidden="true">· '+esc(w.year)+'</span></span>'
+      +'<span class="v3-period">'+esc(w.year)+'</span>'
       +'<span class="v3-arrow" aria-hidden="true">+</span>'
       +'</button>'
       +'<div class="v3-panel" id="v3p-'+w.id+'"><div class="v3-panelin"><div class="v3-panelbody"><div class="spec">'
       +  '<span class="stamp" aria-hidden="true">'+esc(STAMPS[w.id]||"")+'</span>'
       +  '<div class="spec-rail"><span class="spec-bignum" aria-hidden="true">'+w.no+'</span><span class="spec-code">'+w.code+' · '+w.cat.toUpperCase()+'</span></div>'
       +  '<div class="spec-main">'
-      +    '<p class="spec-meta">'+esc(l.roleLong)+' — '+esc(l.org)+'</p>'
-      +    '<p class="spec-lead">'+esc(l.lead)+'</p>'
-      +    '<div class="spec-tear" aria-hidden="true"><span>TEAR HERE</span></div>'
-      +    '<ul class="spec-bullets">'+l.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>'
-      +    '<div class="spec-tags">'+l.tags.map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>'
+      +    '<div class="spec-cap"><p class="spec-lead'+(kr?' is-kr':'')+'">'+esc(kr?w.sub:w.lead)+'</p>'
+      +    '<button type="button" class="ccbtn" aria-pressed="'+(kr?'true':'false')+'" aria-label="Toggle Korean subtitle">CC / KR</button></div>'
+      +    '<div class="spec-tear" aria-hidden="true"></div>'
+      +    '<div class="spec-tags">'+w.tags.map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>'
       +  '</div>'
-      +  '<div class="spec-receipt">'+l.stats.map((s,i)=>'<button type="button" class="ticket" aria-pressed="false"><i>№ '+w.no+'-'+(i+1)+'</i><span>'+esc(s[1])+'</span><strong>'+esc(s[0])+'</strong></button>').join('')+'</div>'
+      +  '<div class="spec-receipt">'+w.stats.map((s,i)=>'<button type="button" class="ticket" aria-pressed="false"><i>№ '+w.no+'-'+(i+1)+'</i><span>'+esc(s[1])+'</span><strong>'+esc(s[0])+'</strong></button>').join('')+'</div>'
       +'</div></div></div></div></li>';
   }).join('');
   V3LIST.classList.toggle('has-open', !!state.open);
 }
 
+function toggleKr(li){
+  const id=li.dataset.id, w=WORKS.find(x=>x.id===id); if(!w) return;
+  const on=!krOn[id]; krOn[id]=on;
+  const lead=li.querySelector(".spec-lead"), btn=li.querySelector(".ccbtn");
+  if(!lead||!btn) return;
+  btn.setAttribute("aria-pressed", on?"true":"false");
+  lead.classList.toggle("is-kr", on);
+  const text = on ? w.sub : w.lead;
+  lead.textContent = text;
+  if(lead.animate){
+    lead.animate(
+      [{opacity:0, transform:"translateY(38%)", filter:"blur(2px)"},{opacity:1, transform:"translateY(0)", filter:"blur(0)"}],
+      {duration:280, easing:"cubic-bezier(.2,.85,.2,1)"}
+    );
+  }
+}
+
 V3LIST.addEventListener("click", e=>{
+  const cc=e.target.closest(".ccbtn");
+  const leadEl=e.target.closest(".spec-lead");
+  if(cc||leadEl){
+    const li=(cc||leadEl).closest(".v3-item"); if(li) toggleKr(li);
+    return;
+  }
   const tk=e.target.closest(".ticket");
   if(tk){
     const on=tk.getAttribute("aria-pressed")!=="true";
@@ -557,21 +496,12 @@ V3LIST.addEventListener("click", e=>{
   }
 });
 
-/* ================= ABOUT ================= */
-function renderAbout(){
-  const a=ABOUT[state.lang];
-  aboutEl.innerHTML =
-    '<div><h4>'+a.edu[0]+'</h4><ul>'+a.edu[1].map(x=>'<li>'+x[0]+(x[1]?'<span>'+x[1]+'</span>':'')+'</li>').join('')+'</ul></div>'
-   +'<div><h4>'+a.lang[0]+'</h4><ul>'+a.lang[1].map(x=>'<li>'+x[0]+(x[1]?'<span>'+x[1]+'</span>':'')+'</li>').join('')+'</ul></div>'
-   +'<div><h4>'+a.tools[0]+'</h4><p class="v3-tool">'+a.tools[1]+'</p></div>';
-}
-
 /* ================= GESTALT CONTACT: SENTENCE SHEET → ENVELOPE ================= */
 const FIELDS={
-  name:{num:"1", ko:"이름", en:"Full Name", type:"text", ac:"name"},
-  company:{num:"2", ko:"소속", en:"Company", type:"text", ac:"organization"},
-  email:{num:"3", ko:"회신 이메일", en:"Work Email", type:"email", ac:"email"},
-  reason:{num:"4", ko:"문의 내용", en:"Reason", type:"text", ac:"off"}
+  name:{num:"❶", label:"Name", type:"text", ac:"name"},
+  company:{num:"❷", label:"Company", type:"text", ac:"organization"},
+  email:{num:"❸", label:"Email", type:"email", ac:"email"},
+  reason:{num:"❹", label:"What", type:"text", ac:"off"}
 };
 const measurer=document.createElement("span");
 measurer.setAttribute("aria-hidden","true");
@@ -589,16 +519,9 @@ function readyToSend(){
   return !!(form.name.trim() && form.company.trim() && form.email.trim() && form.reason.trim());
 }
 function buildDraft(){
-  const L=state.lang;
-  if(L==="en"){
-    const sentence="I'm "+form.name.trim()+" from "+form.company.trim()+", reach me at "+form.email.trim()+", I'd love to talk about "+form.reason.trim()+".";
-    const subject="Hello Cleo — "+form.reason.trim();
-    const body="Hi Cleo,\n\n"+sentence+"\n\n— "+form.name.trim()+", "+form.company.trim()+"\n"+form.email.trim();
-    return {subject:subject, body:body, sentence:sentence};
-  }
-  const sentence="저는 "+form.company.trim()+"의 "+form.name.trim()+"입니다. "+form.email.trim()+"로 연락 주세요. "+form.reason.trim()+" 이야기 나누고 싶어요.";
-  const subject="채은님께 — "+form.reason.trim();
-  const body="채은님, 안녕하세요.\n\n"+sentence+"\n\n— "+form.name.trim()+", "+form.company.trim()+"\n"+form.email.trim();
+  const sentence="I'm "+form.name.trim()+" from "+form.company.trim()+", reach me at "+form.email.trim()+", let's talk about "+form.reason.trim()+".";
+  const subject="Hello Cleo — "+form.reason.trim();
+  const body="Hi Cleo,\n\n"+sentence+"\n\n— "+form.name.trim()+", "+form.company.trim()+"\n"+form.email.trim();
   return {subject:subject, body:body, sentence:sentence};
 }
 let checkBtn=null, copyPayload="";
@@ -611,8 +534,8 @@ function makeSlot(key){
   badge.className="badge"; badge.setAttribute("aria-hidden","true"); badge.textContent=f.num;
   const inp=document.createElement("input");
   inp.className="slot-in"; inp.type=f.type; inp.id="slotIn-"+key;
-  inp.placeholder = state.lang==="ko" ? f.ko : f.en;
-  inp.setAttribute("aria-label", state.lang==="ko" ? f.ko+" ("+f.en+")" : f.en);
+  inp.placeholder = f.label;
+  inp.setAttribute("aria-label", f.label);
   inp.autocomplete=f.ac; inp.spellcheck=false;
   if(f.type==="email"){ inp.inputMode="email"; inp.autocapitalize="off"; }
   else { inp.autocapitalize="words"; }
@@ -632,7 +555,7 @@ function makeSlot(key){
 function makeCheck(){
   const b=document.createElement("button");
   b.type="button"; b.className="checkbtn"; b.id="checkBtn";
-  b.setAttribute("aria-label", state.lang==="ko" ? "문장 보내기" : "Send the sentence");
+  b.setAttribute("aria-label", "Send the sentence");
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.6l5.2 5.2L20 6.6"/></svg>';
   b.addEventListener("click", ()=>{
     if(!readyToSend()){
@@ -651,14 +574,9 @@ function updateReady(){
 }
 function renderSheet(){
   sheetLine.textContent="";
-  const L=state.lang;
   const addT=function(t){ sheetLine.appendChild(document.createTextNode(t)); };
   const addF=function(k){ sheetLine.appendChild(makeSlot(k)); };
-  if(L==="en"){
-    addT("I'm "); addF("name"); addT(" from "); addF("company"); addT(", reach me at "); addF("email"); addT(", I'd love to talk about "); addF("reason"); addT(" ");
-  }else{
-    addT("저는 "); addF("company"); addT("의 "); addF("name"); addT("입니다. "); addF("email"); addT("로 연락 주세요. "); addF("reason"); addT(" 이야기 나누고 싶어요. ");
-  }
+  addT("I'm "); addF("name"); addT(" from "); addF("company"); addT(", reach me at "); addF("email"); addT(", let's talk about "); addF("reason"); addT(" ");
   checkBtn=makeCheck();
   sheetLine.appendChild(checkBtn);
   requestAnimationFrame(function(){
@@ -666,28 +584,31 @@ function renderSheet(){
     updateReady();
   });
 }
-function updateMicro(){
-  const L=state.lang;
-  if(contactState==="sent"){
-    contactMicro.textContent = L==="ko" ? "봉투에 담았어요 — 메일로도 보내 보세요" : "Folded and addressed — send it by mail too";
-  }else{
-    contactMicro.textContent = L==="ko" ? "한 문장으로 인사해 주세요 — 빈칸을 채우고 ✓" : "Say hello in one sentence — fill the blanks, then tap ✓";
-  }
-}
 function updateEnvelope(){
-  const L=state.lang, d=buildDraft();
-  envTitle.textContent = L==="ko" ? "채은님께 보냈어요" : "Sent to Cleo";
-  envMailto.textContent = L==="ko" ? "메일 앱으로 실제 발송 (mailto:) ↗" : "Open in mail app (mailto:) ↗";
-  envCopy.textContent = L==="ko" ? "내용 복사" : "Copy note";
-  envRewrite.textContent = L==="ko" ? "다시 쓰기" : "Write again";
+  const d=buildDraft();
+  envTitle.textContent = "Sent to Cleo";
+  envMailto.textContent = "Open in Mail";
+  envCopy.textContent = "Copy";
+  envRewrite.textContent = "Write again";
   envMailto.href="mailto:bluuhiiver@gmail.com?subject="+encodeURIComponent(d.subject)+"&body="+encodeURIComponent(d.body);
   copyPayload="Subject: "+d.subject+"\n\n"+d.body;
+}
+function setSheetInert(on){
+  if(on){
+    if(document.activeElement && sheetCard.contains(document.activeElement)) document.activeElement.blur();
+    sheetCard.setAttribute("aria-hidden","true");
+    try{ sheetCard.inert = true; }catch(_){}
+  }else{
+    sheetCard.removeAttribute("aria-hidden");
+    try{ sheetCard.inert = false; }catch(_){}
+  }
 }
 function foldToEnvelope(){
   if(contactState==="sent") return;
   contactState="sent";
-  updateEnvelope(); updateMicro();
+  updateEnvelope();
   stage.dataset.state="sent";
+  setSheetInert(true);
   envScene.hidden=false; envActions.hidden=false;
   const env=envScene.querySelector(".envelope");
   env.style.animation="none"; void env.offsetWidth; env.style.animation="";
@@ -700,14 +621,14 @@ function rewriteSheet(){
   contactState="form";
   stage.dataset.state="form";
   envScene.hidden=true; envActions.hidden=true;
-  updateMicro();
+  setSheetInert(false);
   sheetCard.classList.remove("unfold"); void sheetCard.offsetWidth; sheetCard.classList.add("unfold");
   requestAnimationFrame(function(){ [].forEach.call(sheetLine.querySelectorAll("input"), fitInput); });
   sheetCard.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 sheetCard.addEventListener("animationend", function(){ sheetCard.classList.remove("unfold"); });
 envCopy.addEventListener("click", async function(){
-  const L=state.lang; let ok=false;
+  let ok=false;
   try{ await navigator.clipboard.writeText(copyPayload); ok=true; }catch(_){
     try{
       const ta=document.createElement("textarea");
@@ -715,7 +636,7 @@ envCopy.addEventListener("click", async function(){
       document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); ta.remove();
     }catch(__){}
   }
-  envCopy.textContent = ok ? (L==="ko" ? "복사됨 ✓" : "Copied ✓") : (L==="ko" ? "복사 실패 — 길게 눌러 복사" : "Copy failed — select & copy");
+  envCopy.textContent = ok ? "Copied ✓" : "Copy failed — select & copy";
   clearTimeout(copyTimer);
   copyTimer=setTimeout(updateEnvelope, 1800);
 });
@@ -723,7 +644,6 @@ envRewrite.addEventListener("click", rewriteSheet);
 function renderContact(){
   renderSheet();
   updateEnvelope();
-  updateMicro();
 }
 window.addEventListener("resize", function(){
   clearTimeout(renderContact._r);
@@ -783,21 +703,18 @@ window.addEventListener("pointermove", e=>{
   bpCoord.textContent="X "+String(Math.round(e.clientX)).padStart(3,"0")+" · Y "+String(Math.round(e.clientY)).padStart(3,"0");
 }, {passive:true});
 
-/* ================= LANGUAGE TOGGLE ================= */
+/* ================= RENDER ================= */
 function renderAll(){
-  document.documentElement.lang = state.lang;
-  document.querySelectorAll(".langtog button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===state.lang ? "true" : "false"));
   renderHero();
   renderList();
-  renderAbout();
   renderContact();
 }
 function applyPersp(animate){
-  const L=state.lang, p=PERSPECTIVES[persp];
+  const p=PERSPECTIVES[persp];
   const pt=$("heroPerspText");
-  if(pt){ if(animate) swapText(pt, p[L]); else pt.textContent=p[L]; }
+  if(pt){ if(animate) swapText(pt, p.label); else pt.textContent=p.label; }
   const hp=$("heroPersp");
-  if(hp) hp.setAttribute("aria-label", L==="ko" ? "시점 바꾸기 — 지금: "+p.ko : "Cycle perspective — now: "+p.en);
+  if(hp) hp.setAttribute("aria-label", "Cycle perspective — now: "+p.label);
   [].forEach.call(V3LIST.querySelectorAll(".v3-item"), function(it){
     it.classList.toggle("hl", p.ids.indexOf(it.dataset.id)>=0);
   });
@@ -816,14 +733,6 @@ function updateRuler(){
   const ticks=rulerTrack.children;
   for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle("on", i<frame);
 }
-document.querySelectorAll(".langtog button").forEach(b=>{
-  b.addEventListener("click", ()=>{
-    if(b.dataset.lang===state.lang) return;
-    state.lang=b.dataset.lang;
-    try{ localStorage.setItem("cleo-lang", state.lang); }catch(_){}
-    renderAll();
-  });
-});
 
 /* ================= INIT ================= */
 applyMood(false);
