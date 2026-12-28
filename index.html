@@ -79,6 +79,8 @@ html.view-locked,html.view-locked body{overflow:hidden}
 .home-navlink .ar,.home-foot .ar{color:var(--accent)}
 .home-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(16px,4vh,52px) 0}
 .home-statement{max-width:min(100%,1040px);font-family:var(--sans);font-size:clamp(30px,4.6vw,64px);font-weight:600;line-height:1.14;letter-spacing:-.035em;color:var(--ink);text-align:center}
+.home-statement .hl-line{display:block;white-space:nowrap}
+.home-statement .hl-tail{display:inline}
 .stage1-gates{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(10px,1.2vw,14px);margin-top:clamp(30px,3.4vw,44px)}
 .gate-pill{display:inline-flex;align-items:baseline;gap:8px;padding:10px 20px;border:1px solid rgba(15,20,30,.16);border-radius:999px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:clamp(13px,1.1vw,15px);font-weight:500;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;transition:border-color .3s ease,color .3s ease,background .3s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
 .gate-pill .gate-num{font-family:var(--mono);font-size:.8em;font-weight:600;letter-spacing:.06em;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -135,6 +137,7 @@ html.view-locked,html.view-locked body{overflow:hidden}
   .tn-brand{font-size:9px}
   .home-foot{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
   .home-statement{font-size:clamp(27px,7.6vw,34px);line-height:1.16}
+  .home-statement .hl-tail{display:block}
   .stage1-gates{gap:9px;margin-top:clamp(26px,5vh,36px)}
   .gate-pill{padding:9px 16px;font-size:13px}
   .ch-head{flex-direction:column;align-items:flex-start;gap:10px;padding:26px 0 18px}
@@ -145,7 +148,6 @@ html.view-locked,html.view-locked body{overflow:hidden}
   .sheet{min-height:250px;padding:22px 18px 26px}
   .sheetline{font-size:22px;line-height:1.7}
   .envelope{min-height:260px;padding:22px 20px 22px}
-  .paper-plane img{width:min(86%,320px)}
   .env-actions{gap:8px 20px}
 }
 @media (min-width:820px){
@@ -239,7 +241,7 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .lb-close:active{transform:scale(.92)}
 
 /* ============ tactile touches ============ */
-.hero-pill{display:inline-flex;align-items:center;gap:.26em;padding:.02em .4em .04em .14em;margin:0 .05em;border-radius:.26em;background:var(--accent-soft);border-bottom:2px solid var(--accent);color:var(--accent);font-family:var(--sans);font-weight:600;font-size:1em;letter-spacing:-.02em;line-height:1.12;vertical-align:baseline;transition:background .25s,transform .15s,color .4s,border-color .4s}
+.hero-pill{display:inline-flex;align-items:center;justify-content:center;gap:.24em;width:4.7em;padding:.02em 0 .04em;margin:0 .05em;border-radius:.26em;background:var(--accent-soft);border-bottom:2px solid var(--accent);color:var(--accent);font-family:var(--sans);font-weight:600;font-size:1em;letter-spacing:-.02em;line-height:1.12;vertical-align:baseline;transition:background .25s,transform .15s,color .4s,border-color .4s}
 .hero-pill:hover{background:var(--accent-soft-2)}
 .hero-pill:active{transform:scale(.96)}
 .hero-ptext{display:inline-block;will-change:transform,opacity}
@@ -286,89 +288,12 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .checkbtn.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translate(-2px,-.1em)}20%,80%{transform:translate(4px,-.1em)}30%,50%,70%{transform:translate(-6px,-.1em)}40%,60%{transform:translate(6px,-.1em)}}
 
-/* ============ v14 · physical 4-stage origami fold rig (A corners → B wings → C match-cut → D glide) ============ */
+/* ============ v15 · single continuous 3D origami mesh canvas (no CSS flaps, no crossfade, no photo swap) ============ */
 .stage.is-folding .sheetline{opacity:0;filter:blur(2px);transform:translateY(-4px)}
 .stage.is-folding .sheet{animation:sheetOut .42s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes sheetOut{0%{opacity:1;transform:scale(1) rotate(0deg)}100%{opacity:0;transform:scale(.86) rotate(-1.2deg)}}
-.origami{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;opacity:0;perspective:1100px;perspective-origin:50% 42%}
-.stage.is-folding .origami{animation:orIn .2s linear forwards}
-@keyframes orIn{from{opacity:0}to{opacity:1}}
-.or-paper{position:relative;width:clamp(205px,24vw,270px);aspect-ratio:100/130;transform-style:preserve-3d;transform-origin:50% 50%;filter:contrast(1.07) drop-shadow(0 20px 22px rgba(18,20,28,.16));will-change:transform,opacity}
-.or-base,.or-flap{position:absolute;inset:0;background-color:#FAFAF7;background-image:linear-gradient(rgba(255,255,255,.0),rgba(255,255,255,.0)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%;background-position:50% 50%,50% 50%;background-repeat:no-repeat;-webkit-backface-visibility:visible;backface-visibility:visible}
-.or-base{clip-path:polygon(50% 0%,50% 0%,100% 0%,100% 100%,0% 100%,0% 0%)}
-.or-flap{opacity:0;will-change:transform,opacity}
-/* Stage A · top-left / top-right triangular corner flaps (creases: apex 50% 0 → 0%/100% 38.5%) */
-.or-al{clip-path:polygon(50% 0%,0% 0%,0% 38.5%);transform-origin:25% 19.25%;background-image:radial-gradient(105% 105% at 0% 0%,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 30%,rgba(52,56,66,0) 62%),linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.34)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
-.or-ar{clip-path:polygon(50% 0%,100% 0%,100% 38.5%);transform-origin:75% 19.25%;background-image:radial-gradient(105% 105% at 100% 0%,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 30%,rgba(52,56,66,0) 62%),linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.24)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:100% 0%,50% 50%,50% 50%}
-/* Stage B · narrow wing flaps folded to the centre line (creases: apex 50% 0 → 0%/100% 100%) */
-.or-bl{clip-path:polygon(50% 0%,0% 38.5%,0% 100%);transform-origin:25% 50%;background-image:linear-gradient(to right,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 32%,rgba(52,56,66,0) 60%),linear-gradient(rgba(255,255,255,.32),rgba(255,255,255,.32)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
-.or-br{clip-path:polygon(50% 0%,100% 38.5%,100% 100%);transform-origin:75% 50%;background-image:linear-gradient(to left,rgba(52,56,66,.26) 0%,rgba(52,56,66,.10) 32%,rgba(52,56,66,0) 60%),linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),url("assets/contact-paper-cotton.jpg?v=14");background-size:100% 100%,100% 100%,100% 100%;background-position:0% 0%,50% 50%,50% 50%}
-.or-seam{position:absolute;left:50%;top:1.5%;height:54%;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(to bottom,rgba(0,71,255,0),#0047ff 16%,#0047ff 84%,rgba(0,71,255,0));box-shadow:0 0 12px rgba(0,71,255,.55);opacity:0;transform:scaleY(.2);transform-origin:50% 0}
-/* Stage A (0–700ms) · sheet clears, corners fold inward over the centre line */
-.stage.is-folding .or-base{animation:orBaseA .7s cubic-bezier(.45,.05,.2,1) forwards}
-@keyframes orBaseA{
-  0%{clip-path:polygon(50% 0%,50% 0%,100% 0%,100% 100%,0% 100%,0% 0%)}
-  100%{clip-path:polygon(50% 0%,50% 0%,100% 38.5%,100% 100%,0% 100%,0% 38.5%)}
-}
-.stage.is-folding .or-al{animation:orFoldAL .7s cubic-bezier(.5,.02,.18,1) forwards}
-@keyframes orFoldAL{
-  0%{opacity:0;transform:translateZ(.5px) rotate3d(-.706,.708,0,0deg);filter:brightness(1)}
-  10%{opacity:1}
-  55%{filter:brightness(1.06) drop-shadow(0 6px 7px rgba(18,20,28,.30))}
-  100%{opacity:1;transform:translateZ(1.6px) rotate3d(-.706,.708,0,180deg);filter:brightness(.985) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
-}
-.stage.is-folding .or-ar{animation:orFoldAR .7s cubic-bezier(.5,.02,.18,1) forwards}
-@keyframes orFoldAR{
-  0%{opacity:0;transform:translateZ(.5px) rotate3d(.706,.708,0,0deg);filter:brightness(1)}
-  10%{opacity:1}
-  55%{filter:brightness(1.04) drop-shadow(0 6px 7px rgba(18,20,28,.30))}
-  100%{opacity:1;transform:translateZ(1.6px) rotate3d(.706,.708,0,-180deg);filter:brightness(.97) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
-}
-/* Stage B (700–1450ms) · pointed house/arrow → narrow wings folded to the centre ridge → slim dart */
-/* Stage B · the folded corners are now part of the wings being folded → they lift away with them */
-.stage.is-folding.is-wing .or-al,.stage.is-folding.is-wing .or-ar{animation:cornerHide .5s ease forwards}
-@keyframes cornerHide{0%{opacity:1}100%{opacity:0}}
-.stage.is-folding.is-wing .or-base{animation:orBaseB .74s cubic-bezier(.45,.05,.2,1) forwards}
-@keyframes orBaseB{
-  0%{clip-path:polygon(50% 0%,50% 0%,100% 38.5%,100% 100%,0% 100%,0% 38.5%)}
-  100%{clip-path:polygon(50% 0%,50% 0%,100% 100%,100% 100%,0% 100%,0% 100%)}
-}
-.stage.is-folding.is-wing .or-bl{animation:orFoldBL .74s cubic-bezier(.5,.02,.18,1) forwards}
-@keyframes orFoldBL{
-  0%{opacity:0;transform:translateZ(2px) rotate3d(-.3587,.9334,0,0deg);filter:brightness(1)}
-  10%{opacity:1}
-  55%{filter:brightness(1.06) drop-shadow(0 7px 8px rgba(18,20,28,.30))}
-  100%{opacity:1;transform:translateZ(3px) rotate3d(-.3587,.9334,0,180deg);filter:brightness(.985) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
-}
-.stage.is-folding.is-wing .or-br{animation:orFoldBR .74s cubic-bezier(.5,.02,.18,1) forwards}
-@keyframes orFoldBR{
-  0%{opacity:0;transform:translateZ(2px) rotate3d(.3587,.9334,0,0deg);filter:brightness(1)}
-  10%{opacity:1}
-  55%{filter:brightness(1.04) drop-shadow(0 7px 8px rgba(18,20,28,.30))}
-  100%{opacity:1;transform:translateZ(3px) rotate3d(.3587,.9334,0,-180deg);filter:brightness(.97) drop-shadow(0 1px 1px rgba(18,20,28,.22))}
-}
-.stage.is-folding.is-wing .or-seam{animation:seamIn .6s ease forwards}
-@keyframes seamIn{0%{opacity:0;transform:scaleY(.15)}70%{opacity:.95;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1)}}
-
-/* (kept from v13) real cotton-paper origami airplane photo, multiply blend on pure white */
-.paper-plane{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0;mix-blend-mode:multiply}
-.paper-plane img{display:block;width:min(72%,400px);height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;filter:saturate(1.02) contrast(1.02);transform-origin:50% 50%}
-
-/* Stage C (1450–2050ms) · folded dart tilts ~36° up-right & contracts while the real photo match-cut crossfades in at the same spot/angle */
-.stage.is-folding.is-tuck .or-paper{animation:orTuck .62s cubic-bezier(.42,.05,.25,1) forwards}
-@keyframes orTuck{
-  0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}
-  50%{opacity:1}
-  100%{transform:translate(2%,-11%) rotate(36deg) scale(.98);opacity:0}
-}
-.stage.is-folding.is-tuck .or-seam{animation:seamFade .45s ease forwards}
-@keyframes seamFade{from{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(1)}}
-.stage.is-folding.is-tuck .paper-plane{animation:planeMatch .56s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes planeMatch{0%{opacity:0;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
-
-/* Stage D (2050–3200ms) · glide off along the nose angle → Sent to Cleo cotton card lands */
-.stage.is-folding.is-flight .paper-plane{animation:planeGlide .95s cubic-bezier(.42,.05,.25,1) forwards}
-@keyframes planeGlide{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}14%{opacity:1;transform:translate(3.4vw,-2.8svh) rotate(2deg) scale(1.04)}100%{opacity:0;transform:translate(74vw,-78svh) rotate(5deg) scale(1.5)}}
+.origami-mesh{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:60;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.origami-mesh[hidden]{display:none!important}
 
 .env-scene{position:absolute;inset:0;z-index:5;display:flex;align-items:stretch;justify-content:center}
 .envelope{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(22px,3.2vw,40px) clamp(20px,2.8vw,32px);transform:rotate(-1.5deg);animation:sentIn .72s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
@@ -444,6 +369,9 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
   .stage1-foot{flex-direction:column;gap:8px}
   .stage1-note{display:none}
 }
+@media (max-width:380px){
+  .home-statement{font-size:clamp(22px,7.0vw,27px)}
+}
 @media (max-width:420px){
   .v3-topmeta{display:none}
   .v3-rtitle{font-size:18px}
@@ -459,7 +387,6 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
   .sheet{min-height:260px;padding:22px 18px 26px}
   .sheetline{font-size:22px;line-height:1.7}
   .envelope{min-height:260px;padding:22px 20px 22px}
-  .paper-plane img{width:min(86%,320px)}
   .env-actions{gap:8px 24px}
   .env-actions a,.env-actions button{font-size:10px;padding:9px 0;min-height:40px}
   .v3-row{padding:16px 0}
@@ -481,6 +408,7 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<canvas class="origami-mesh" id="origamiCanvas" aria-hidden="true" hidden></canvas>
 
 <!-- ===== Screen 1 · Opening · pure-white living film ribbon ===== -->
 <section class="view view-opening" id="viewOpening" data-view="opening" aria-label="Opening — click to enter">
@@ -570,19 +498,6 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
       <div class="paper-wrap" id="paperWrap">
         <div class="sheet" id="sheetCard">
           <p class="sheetline" id="sheetLine"></p>
-        </div>
-        <div class="origami" id="origami" aria-hidden="true">
-          <div class="or-paper" id="orPaper">
-            <span class="or-base"></span>
-            <span class="or-flap or-bl"></span>
-            <span class="or-flap or-br"></span>
-            <span class="or-flap or-al"></span>
-            <span class="or-flap or-ar"></span>
-            <span class="or-seam"></span>
-          </div>
-        </div>
-        <div class="paper-plane" id="paperPlane" aria-hidden="true">
-          <img src="assets/origami-plane-cobalt.jpg?v=14" alt="" width="958" height="1056" decoding="async" draggable="false">
         </div>
         <div class="env-scene" id="envScene" hidden>
           <div class="envelope" id="envelope" role="img" aria-label="Sent to Cleo">
@@ -771,7 +686,7 @@ function swapText(el, text){
 /* ================= MASTHEAD / HERO ================= */
 function renderHero(){
   const hp='<button type="button" class="hero-pill" id="heroPersp"><span class="hero-ptext" id="heroPerspText"></span><span class="hero-pcycle" aria-hidden="true">⇄</span></button>';
-  heroSub.innerHTML="I work across "+hp+", between Seoul and everywhere.";
+  heroSub.innerHTML='<span class="hl-line">I work across '+hp+',</span><span class="hl-line">between Seoul and<span class="hl-tail"> everywhere.</span></span>';
   const pt=$("heroPerspText");
   if(pt) pt.textContent=PERSPECTIVES[persp].label;
   const hpEl=$("heroPersp");
@@ -1034,18 +949,283 @@ function showEnvelope(){
     setTimeout(function(){ envScene.scrollIntoView({block:"nearest",behavior:"smooth"}); }, 140);
   }
 }
-/* 4-stage full physical origami sequence (~3.2s, no skipping):
-   Stage A (0–700ms)    sheet clears · top-left / top-right triangular corner flaps fold inward
-   Stage B (700–1450ms) pointed house → narrow wing flaps fold along the centre ridge → slim dart
-   Stage C (1450–2050ms) dart tilts ~36° up-right & contracts · real photo match-cut crossfades in
-   Stage D (2050–3200ms) real cotton-paper plane glides off-screen → Sent to Cleo card lands */
-const FOLD_STAGES=[
-  {t:0,    phase:"foldA", cls:"is-folding"},
-  {t:700,  phase:"foldB", cls:"is-wing"},
-  {t:1450, phase:"foldC", cls:"is-tuck"},
-  {t:2050, phase:"foldD", cls:"is-flight"}
-];
-const FOLD_SENT_MS=2920;
+/* ================= v15 · SCREEN 4 · 60fps SINGLE-MESH 3D ORIGAMI ENGINE =================
+   One triangulated cotton sheet. Every step is a continuous hinge rotation of the SAME vertices
+   (no element swap, no opacity crossfade, no photo match-cut).
+   Step 1 (t 0.00–0.28) top-left / top-right corner triangles fold 0→180° about their diagonal hinges · sheet tilts to 3/4 view
+   Step 2 (t 0.28–0.56) left/right wing triangles fold 0→176° about the nose→tail-corner hinges · corners ride their parent wing
+   Step 3 (t 0.56–0.76) centre valley fold along spine x=0 (+8° / −8°), wings open 16° → 3D dart airplane
+   Step 4 (t 0.76–1.00) nose lifts ~30° to the upper right, banks ~24°, shadow recedes + fades, glides off-screen */
+const origami = (function(){
+  const cv = $("origamiCanvas");
+  if(!cv || !cv.getContext) return {play:function(){}, stop:function(){}, setT:function(){}, resize:function(){}, info:function(){ return {}; }};
+  const ctx = cv.getContext("2d");
+  const DUR = 3000;
+  const PI = Math.PI, D2R = PI/180;
+  const clamp = function(x,a,b){ return x<a?a:(x>b?b:x); };
+  const ss = function(x){ x=clamp(x,0,1); return x*x*(3-2*x); };
+  const eio = function(x){ x=clamp(x,0,1); return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
+  const ph = function(t,a,b){ return clamp((t-a)/(b-a),0,1); };
+  const nrm = function(v){ const l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; };
+
+  let W=0, H=0, DPR=1, cx=0, cy=0, pxW=270, pxH=338, camZ=7.2, focal=800;
+  let playing=false, hasFrame=false, rafId=0, startTs=0, tNow=0, sentCb=null, sentFired=false;
+
+  /* cotton-paper texture, triangle-mapped across the whole sheet */
+  const TEX = new Image();
+  let texReady = false, TW = 396, TH = 512;
+  TEX.onload = function(){ texReady = true; try{ TW = TEX.naturalWidth; TH = TEX.naturalHeight; }catch(_){} if(hasFrame && !cv.hidden) render(); };
+  TEX.src = "assets/contact-paper-cotton.jpg?v=15";
+
+  /* paper coordinates: x ∈ [-1,1], y ∈ [-1.25,1.25] (nose A at the top, tail bottom) */
+  const A=[0,-1.25,0];
+  const dCL=nrm([-1,1,0]);      /* hinge A→L1 (-1,-0.25) · top-left corner */
+  const dCR=nrm([ 1,1,0]);      /* hinge A→R1 ( 1,-0.25) · top-right corner */
+  const dWL=nrm([-1,2.5,0]);    /* hinge A→L2 (-1, 1.25) · left wing */
+  const dWR=nrm([ 1,2.5,0]);    /* hinge A→R2 ( 1, 1.25) · right wing */
+  const dSP=[0,1,0];            /* spine A→M (0, 1.25) */
+
+  function rot(p, d, ang){
+    const vx=p[0]-A[0], vy=p[1]-A[1], vz=p[2]-A[2];
+    const c=Math.cos(ang), s=Math.sin(ang), t=1-c;
+    const dp=vx*d[0]+vy*d[1]+vz*d[2];
+    const cx_=d[1]*vz-d[2]*vy, cy_=d[2]*vx-d[0]*vz, cz_=d[0]*vy-d[1]*vx;
+    return [A[0]+vx*c+cx_*s+d[0]*dp*t, A[1]+vy*c+cy_*s+d[1]*dp*t, A[2]+vz*c+cz_*s+d[2]*dp*t];
+  }
+  /* kinematic tree — each part has its own hinge; parents carry children rigidly */
+  function kin(group, p, a1, a2, dv){
+    let q=p;
+    /* the folded corner is split along the wing crease A→L2 (point PL/PR) so the inner half stays on the base
+       and the outer half rides the parent wing — no vertex ever leaves the dart silhouette */
+    if(group==="cOutL"){ q=rot(q,dCL,a1); q=rot(q,dWL,a2); q=rot(q,dSP,dv); }
+    else if(group==="cOutR"){ q=rot(q,dCR,-a1); q=rot(q,dWR,-a2); q=rot(q,dSP,-dv); }
+    else if(group==="cInL"){ q=rot(q,dCL,a1); q=rot(q,dSP,dv); }
+    else if(group==="cInR"){ q=rot(q,dCR,-a1); q=rot(q,dSP,-dv); }
+    else if(group==="wingL"){ q=rot(q,dWL,a2); q=rot(q,dSP,dv); }
+    else if(group==="wingR"){ q=rot(q,dWR,-a2); q=rot(q,dSP,-dv); }
+    else if(group==="baseL"){ q=rot(q,dSP,dv); }
+    else if(group==="baseR"){ q=rot(q,dSP,-dv); }
+    return q;
+  }
+  /* one triangulated sheet: 6 rigid triangles sharing the same paper vertices.
+     e[k] = edge k→k+1 kind: 0 hairline crease, 1 razor-thin cobalt inner ridge (#0047FF) */
+  const TRIS = [
+    {g:"baseL",   v:[[0,-1.25],[-1,1.25],[0,1.25]],    e:[0,0,1], layer:0},
+    {g:"baseR",   v:[[0,-1.25],[0,1.25],[1,1.25]],     e:[1,0,0], layer:0},
+    {g:"cInL",    v:[[0,-1.25],[-1,-1.25],[-1,-0.85]], e:[0,0,0], layer:1},
+    {g:"cInR",    v:[[0,-1.25],[1,-1.25],[1,-0.85]],   e:[0,0,0], layer:1},
+    {g:"wingL",   v:[[0,-1.25],[-1,-0.25],[-1,1.25]],  e:[1,0,0], layer:2},
+    {g:"wingR",   v:[[0,-1.25],[1,-0.25],[1,1.25]],    e:[1,0,0], layer:2},
+    {g:"cOutL",   v:[[0,-1.25],[-1,-0.85],[-1,-0.25]], e:[0,0,1], layer:3},
+    {g:"cOutR",   v:[[0,-1.25],[1,-0.85],[1,-0.25]],   e:[0,0,1], layer:3}
+  ];
+  const SHADOW = (function(){
+    const s=document.createElement("canvas"); s.width=s.height=128;
+    const c=s.getContext("2d"); const g=c.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,"rgba(20,32,58,0.52)"); g.addColorStop(0.46,"rgba(20,32,58,0.22)");
+    g.addColorStop(0.78,"rgba(20,32,58,0.05)"); g.addColorStop(1,"rgba(20,32,58,0)");
+    c.fillStyle=g; c.fillRect(0,0,128,128); return s;
+  })();
+  const LIGHT = nrm([-0.60,-0.38,0.70]);
+  const LX=LIGHT[0], LY=LIGHT[1], LZ=LIGHT[2];
+
+  function layout(){
+    const vw=Math.max(1, window.innerWidth||1), vh=Math.max(1, window.innerHeight||1);
+    DPR=Math.min(window.devicePixelRatio||1, 2);
+    const pw=Math.round(vw*DPR), phh=Math.round(vh*DPR);
+    if(cv.width!==pw || cv.height!==phh){ cv.width=pw; cv.height=phh; }
+    W=vw; H=vh;
+    pxW=clamp(vw*0.24, 205, 270);
+    pxH=pxW*1.25;
+    let r=null;
+    try{ r=sheetCard.getBoundingClientRect(); }catch(_){}
+    if(r && r.width>10 && r.height>10 && r.bottom>0 && r.top<vh){ cx=r.left+r.width*0.5; cy=r.top+r.height*0.5; }
+    else { cx=vw*0.5; cy=vh*0.5; }
+    camZ=7.2; focal=camZ*pxW/2;
+  }
+
+  function render(){
+    if(W<2 || H<2) return;
+    hasFrame=true;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    const t=clamp(tNow,0,1);
+
+    const p1=eio(ph(t,0.00,0.28));
+    const p2=eio(ph(t,0.28,0.56));
+    const p3=eio(ph(t,0.56,0.76));
+    const x4=ph(t,0.76,1.00);
+    const a1=p1*179*D2R;                       /* corner hinges 0 → 179° */
+    const a2=p2*176*D2R - p3*16*D2R;           /* wing hinges 0 → 176°, then open 16° into the 3-D dart */
+    const dv=p3*8*D2R;                         /* centre valley fold: ±8° per half (16° dihedral) */
+    const appear=ss(ph(t,0.00,0.09));
+
+    /* 3/4 camera tilt (lifts off the page during step 1 and drifts gently after) */
+    const tilt=(p1*52 + p2*4 + p3*4)*D2R;
+    const yaw=(-12*p1 - 6*p2 - 4*p3)*D2R;
+    /* flight (step 4): bank about the spine, nose up-right ~30°, accelerate off the top-right edge */
+    const bank=ss(ph(x4,0.00,0.42))*24*D2R;
+    const nose=ss(ph(x4,0.00,0.34))*30*D2R;
+    const fl=Math.pow(x4,1.55);
+    const zoom=1+0.15*Math.pow(x4,1.6);
+    const fdx=W*0.60*fl, fdy=-H*0.84*fl;
+
+    const ct=Math.cos(tilt), st=Math.sin(tilt), cyw=Math.cos(yaw), syw=Math.sin(yaw);
+    const cn=Math.cos(nose), sn=Math.sin(nose), cb=Math.cos(bank), sb=Math.sin(bank);
+
+    /* ---- soft ground shadow (recedes + fades as the plane climbs away) ---- */
+    if(appear>0.01){
+      const sf=clamp(1-x4,0,1);
+      const shA=0.15*appear*Math.pow(sf,1.5);
+      if(shA>0.004){
+        const sw=pxW*1.08*(1+0.40*x4), sh=pxW*0.30*(1+0.40*x4);
+        const scx=cx+W*0.06*fl, scy=cy+pxH*0.62+H*0.10*fl;
+        ctx.globalAlpha=shA;
+        ctx.drawImage(SHADOW, scx-sw, scy-sh, sw*2, sh*2);
+        ctx.globalAlpha=1;
+      }
+    }
+
+    /* ---- project the six triangles ---- */
+    const list=[];
+    for(let i=0;i<TRIS.length;i++){
+      const tri=TRIS[i];
+      const pts=[], cam=[];
+      for(let k=0;k<3;k++){
+        const pv=tri.v[k];
+        const q=kin(tri.g, [pv[0],pv[1],0], a1, a2, dv);
+        /* bank about the paper's own spine (local y) */
+        let x=q[0]*cb + q[2]*sb, y=q[1], z=-q[0]*sb + q[2]*cb;
+        /* tilt about X (top away from the viewer) */
+        let y1=y*ct - z*st, z1=y*st + z*ct;
+        /* yaw about Y */
+        let x2=x*cyw + z1*syw, z2=-x*syw + z1*cyw;
+        /* in-plane nose-up rotation in view space */
+        let x3=x2*cn - y1*sn, y3=x2*sn + y1*cn;
+        cam.push([x3,y3,z2]);
+        const dz=camZ - z2;
+        const kk=focal*zoom/Math.max(dz,0.6);
+        pts.push({x:cx + x3*kk + fdx, y:cy + y3*kk + fdy});
+      }
+      const ux=cam[1][0]-cam[0][0], uy=cam[1][1]-cam[0][1], uz=cam[1][2]-cam[0][2];
+      const vx2=cam[2][0]-cam[0][0], vy2=cam[2][1]-cam[0][1], vz2=cam[2][2]-cam[0][2];
+      let nx=uy*vz2-uz*vy2, ny=uz*vx2-ux*vz2, nz=ux*vy2-uy*vx2;
+      const nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1; nx/=nl; ny/=nl; nz/=nl;
+      if(nz<0){ nx=-nx; ny=-ny; nz=-nz; }
+      const lam=Math.max(0.05, nx*LX + ny*LY + nz*LZ);
+      const area=(pts[1].x-pts[0].x)*(pts[2].y-pts[0].y)-(pts[1].y-pts[0].y)*(pts[2].x-pts[0].x);
+      const back=area>0;                          /* back side of the cotton sheet */
+      /* affine map paper(x,y) → screen for the texture */
+      const va=tri.v[0], vb=tri.v[1], vc=tri.v[2];
+      const u1=vb[0]-va[0], w1=vb[1]-va[1], u2=vc[0]-va[0], w2=vc[1]-va[1];
+      const X1=pts[1].x-pts[0].x, Y1=pts[1].y-pts[0].y, X2=pts[2].x-pts[0].x, Y2=pts[2].y-pts[0].y;
+      const det=(u1*w2-u2*w1)||1e-6;
+      const m00=(X1*w2-X2*w1)/det, m01=(u1*X2-u2*X1)/det;
+      const m10=(Y1*w2-Y2*w1)/det, m11=(u1*Y2-u2*Y1)/det;
+      const m02=pts[0].x - m00*va[0] - m01*va[1];
+      const m12=pts[0].y - m10*va[0] - m11*va[1];
+      const shade=0.62 + 0.38*Math.pow(lam,1.05);           /* Lambertian diffuse */
+      const da=clamp((1-shade)*1.02 + (back?0.05:0), 0, 0.55);
+      const depth=(cam[0][2]+cam[1][2]+cam[2][2])/3 - tri.layer*0.03;
+      /* how far this flap stands off the sheet → soft cast shadow below it */
+      let lift=0;
+      if(tri.layer===1) lift=Math.abs(Math.sin(a1));
+      else if(tri.layer===2) lift=Math.abs(Math.sin(a2));
+      else if(tri.layer===3) lift=Math.max(Math.abs(Math.sin(a1)), Math.abs(Math.sin(a2)));
+      list.push({pts:pts, e:tri.e, m00:m00, m01:m01, m10:m10, m11:m11, m02:m02, m12:m12,
+        depth:depth, da:da, lift:lift,
+        seal:"rgb("+Math.round(252*(1-da))+","+Math.round(252*(1-da))+","+Math.round(249*(1-da))+")"});
+    }
+    list.sort(function(p,q){ return p.depth - q.depth; });
+
+    const accent=ss(ph(t,0.22,0.42));
+    const glow=ss(ph(t,0.52,0.66));
+
+    ctx.lineJoin="round"; ctx.lineCap="round";
+    ctx.globalAlpha=appear;
+    for(let i=0;i<list.length;i++){
+      const q=list[i], P=q.pts;
+      /* seam-sealing base tone under the texture (+ soft cast shadow when the flap lifts) */
+      ctx.beginPath(); ctx.moveTo(P[0].x,P[0].y); ctx.lineTo(P[1].x,P[1].y); ctx.lineTo(P[2].x,P[2].y); ctx.closePath();
+      const sl=clamp(q.lift*1.35,0,1);
+      if(sl>0.03){
+        ctx.shadowColor="rgba(12,20,40,"+(0.34*sl*appear).toFixed(3)+")";
+        ctx.shadowBlur=7*sl; ctx.shadowOffsetX=2.2*sl; ctx.shadowOffsetY=3.0*sl;
+      }
+      ctx.fillStyle=q.seal; ctx.fill();
+      ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(P[0].x,P[0].y); ctx.lineTo(P[1].x,P[1].y); ctx.lineTo(P[2].x,P[2].y); ctx.closePath(); ctx.clip();
+      if(texReady){
+        const tx=2/TW, ty=2.5/TH;
+        const a=q.m00*tx, b=q.m10*tx, c=q.m01*ty, d=q.m11*ty;
+        const e=q.m00*(-1)+q.m01*(-1.25)+q.m02, f=q.m10*(-1)+q.m11*(-1.25)+q.m12;
+        ctx.setTransform(DPR*a, DPR*b, DPR*c, DPR*d, DPR*e, DPR*f);
+        ctx.drawImage(TEX,0,0);
+        ctx.fillStyle="rgba(14,22,46,"+q.da.toFixed(3)+")";
+        ctx.fillRect(0,0,TW,TH);
+      }else{
+        ctx.fillStyle="rgba(14,22,46,"+q.da.toFixed(3)+")";
+        ctx.fillRect(0,0,W,H);
+      }
+      ctx.restore();
+      /* crisp crease hairlines + razor-thin cobalt inner ridge */
+      for(let k=0;k<3;k++){
+        const p0=P[k], p1=P[(k+1)%3];
+        if(q.e[k]===1 && accent>0.01){
+          ctx.strokeStyle="rgba(0,71,255,"+(0.95*accent).toFixed(3)+")";
+          ctx.lineWidth=1.05;
+          if(glow>0.01){ ctx.shadowColor="rgba(0,71,255,"+(0.55*glow).toFixed(3)+")"; ctx.shadowBlur=5*glow; }
+          ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+          ctx.shadowBlur=0; ctx.shadowColor="transparent";
+        }else{
+          ctx.strokeStyle="rgba(15,20,30,0.14)";
+          ctx.lineWidth=0.8;
+          ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function step(ts){
+    if(!playing) return;
+    rafId=requestAnimationFrame(step);
+    tNow=clamp((ts-startTs)/DUR, 0, 1);
+    if(!sentFired && tNow>=0.855){ sentFired=true; if(sentCb) sentCb(); }
+    render();
+    if(tNow>=1){ playing=false; rafId=0; cv.hidden=true; }
+  }
+  function stop(){
+    playing=false;
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId=0; cv.hidden=true; hasFrame=false; tNow=0; sentFired=false;
+  }
+  function play(opts){
+    opts=opts||{};
+    stop();
+    sentCb=opts.onSent||null; sentFired=false;
+    layout();
+    cv.hidden=false;
+    playing=true; hasFrame=false;
+    startTs=performance.now(); tNow=0;
+    rafId=requestAnimationFrame(step);
+  }
+  /* deterministic frame for verification: forces progress t∈[0,1] and pauses playback */
+  function setT(t){
+    if(rafId) cancelAnimationFrame(rafId); rafId=0; playing=false;
+    layout(); cv.hidden=false; hasFrame=true;
+    tNow=clamp(+t||0,0,1); render(); return tNow;
+  }
+  function resize(){ layout(); if(hasFrame && !cv.hidden) render(); }
+  function info(){ return {playing:playing, t:+tNow.toFixed(3), hidden:cv.hidden, w:W, h:H, dpr:DPR}; }
+
+  window.addEventListener("resize", function(){ if(!cv.hidden) resize(); });
+  return {play:play, stop:stop, setT:setT, resize:resize, info:info};
+})();
+try{ window.__origami = origami; }catch(_){}
+
+const FOLD_TOTAL_MS=3000;
 function foldToEnvelope(){
   if(contactState==="sent") return;
   contactState="sent";
@@ -1058,24 +1238,21 @@ function foldToEnvelope(){
   stage.dataset.phase="foldA";
   void sheetCard.offsetWidth;
   stage.classList.add("is-folding");
-  FOLD_STAGES.forEach(function(st, i){
-    if(i===0) return;
-    foldTimers.push(setTimeout(function(){
-      stage.dataset.state=st.phase;
-      stage.dataset.phase=st.phase;
-      stage.classList.add(st.cls);
-    }, st.t));
-  });
-  foldTimers.push(setTimeout(function(){
+  origami.play({onSent:function(){
     stage.dataset.state="sent";
     stage.dataset.phase="sent";
     showEnvelope();
-  }, FOLD_SENT_MS));
+  }});
+  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldB"; stage.dataset.phase="foldB"; }, 840));
+  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldC"; stage.dataset.phase="foldC"; }, 1680));
+  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldD"; stage.dataset.phase="foldD"; }, 2280));
+  foldTimers.push(setTimeout(function(){ stage.dataset.phase="done"; }, FOLD_TOTAL_MS));
 }
 function rewriteSheet(){
   if(contactState!=="sent") return;
   contactState="form";
   clearFold();
+  origami.stop();
   stage.dataset.state="form";
   stage.dataset.phase="form";
   stage.classList.remove("is-folding","is-wing","is-tuck","is-flight");
@@ -1236,7 +1413,7 @@ const film = (function(){
     c.fillStyle=g; c.fillRect(0,0,128,128);
     return s;
   }
-  const SHADOW = makeSprite([[0,"rgba(24,36,62,0.55)"],[0.42,"rgba(24,36,62,0.24)"],[0.74,"rgba(24,36,62,0.06)"],[1,"rgba(24,36,62,0)"]]);
+  const SHADOW = makeSprite([[0,"rgba(30,78,150,0.42)"],[0.42,"rgba(30,78,150,0.17)"],[0.74,"rgba(30,78,150,0.045)"],[1,"rgba(30,78,150,0)"]]);
   const GLOW   = makeSprite([[0,"rgba(0,71,255,0.55)"],[0.32,"rgba(0,71,255,0.24)"],[0.68,"rgba(60,120,255,0.06)"],[1,"rgba(60,120,255,0)"]]);
 
   function pickConfig(){
@@ -1382,7 +1559,7 @@ const film = (function(){
     const yG=-(R+0.62);
     projectL(0,yG,0);
     const gsc=fl/Math.max(qz,0.1);
-    ctx.globalAlpha=fade*0.11;
+    ctx.globalAlpha=fade*0.085;
     ctx.drawImage(SHADOW, qx-L*0.55*gsc, qy-L*0.17*gsc, L*1.10*gsc, L*0.34*gsc);
     const NB=18;
     for(let i=0;i<NB;i++){
@@ -1390,7 +1567,7 @@ const film = (function(){
       const uf=sstep(s*L/END_FADE)*sstep((L-s*L)/END_FADE);
       projectL((s-0.5)*L, yG, R*Math.sin(th));
       const r=1.25*fl/Math.max(qz,0.1);
-      ctx.globalAlpha=fade*uf*0.085;
+      ctx.globalAlpha=fade*uf*0.062;
       ctx.drawImage(SHADOW, qx-r, qy-r*0.52, r*2, r*1.04);
     }
     ctx.globalAlpha=fade;
@@ -1420,16 +1597,19 @@ const film = (function(){
       let hcx=Lcx+vx, hcy=Lcy+vy, hcz=Lcz+vz; const hcl=Math.sqrt(hcx*hcx+hcy*hcy+hcz*hcz)||1; hcx/=hcl; hcy/=hcl; hcz/=hcl;
       const nch=Math.max(0, nwx*hcx+nwy*hcy+nwz*hcz);
       const bd=(s-bandPos)/0.13;
-      const glint=Math.pow(nch, 6)*(0.16+0.84*Math.exp(-bd*bd*0.82));
+      const bandW=Math.exp(-bd*bd*0.95);
+      const glint=Math.pow(nch, 6)*(0.16+0.84*bandW);
+      const specB=spec*bandW;
 
       const zc=(az0+az1+bz1+bz0)*0.25;
       const fog=clamp((zc-zNear)/zSpan, 0, 1);
       const fd=1-0.45*fog;
       const kpx=fl/Math.max(zc,0.1);
-      /* v14 · clear acetate tone: almost transparent, cool tint only where light grazes (rgba 220,232,255,.06 ~ 186,203,236,.13) */
+      /* v15 · truly transparent sky-lit acetate: face fill alpha only 0.014–0.035 (white page reads ~98% through);
+         form is carried by the glass rim, cut-out hairlines and the crease glint band alone */
       const dsh=Math.pow(clamp(dif,0,1), 1.15);
-      const r0=186+38*dsh, g0=203+32*dsh, b0=236+19*dsh;
-      const a0=(0.13-0.072*dsh)*uf*fd;      /* 0.058 (lit) → 0.13 (grazing), then fade with fog/ends */
+      const r0=175-40*dsh, g0=220-20*dsh, b0=255;
+      const a0=(0.035-0.021*dsh)*uf*fd;     /* 0.035 (grazing) → 0.014 (lit), then fade with fog/ends */
 
       const holes=[];
       pushHole(u0+PITCH*0.5,  HOLE_V, holes);
@@ -1446,7 +1626,8 @@ const film = (function(){
       }
       cells.push({z:zc, ax0:ax0,ay0:ay0,ax1:ax1,ay1:ay1,bx0:bx0,by0:by0,bx1:bx1,by1:by1,
         fill:"rgba("+(r0|0)+","+(g0|0)+","+(b0|0)+","+a0.toFixed(3)+")",
-        glint:glint, spec:spec, fd:fd, uf:uf, lw:clamp(1.2*kpx/kRef,0.7,2.0),
+        glint:glint, spec:specB, fd:fd, uf:uf, lw:clamp(1.05*kpx/kRef,0.62,1.8),
+        rimMix:clamp(0.32*dsh+0.78*glint,0,1),
         holes:holes, div:div, gate:gate, mx:mx, my:my, kpx:kpx});
     }
     cells.sort(function(a,b){ return b.z-a.z; });
@@ -1462,15 +1643,24 @@ const film = (function(){
         ctx.closePath();
       }
       ctx.fillStyle=q.fill; ctx.fill("evenodd");
-      if(q.glint>0.015){ ctx.fillStyle="rgba(0,71,255,"+(0.62*q.glint*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
-      if(q.spec>0.03){ ctx.fillStyle="rgba(255,255,255,"+(0.80*q.spec*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
-      /* silver-grey thin outlines + crisp cut perforations */
-      ctx.strokeStyle="rgba(118,128,148,"+(0.66*q.fd*uf).toFixed(3)+")";
+      /* v15 · specular glint only on the crease highlight band: sky-blue rgba(95,185,255,.28) → cobalt #0047FF */
+      if(q.glint>0.02){
+        const gg=clamp(q.glint,0,1);
+        const gm=clamp((gg-0.16)/0.60,0,1);
+        const gr=Math.round(95-95*gm), ggc=Math.round(185-114*gm), gb=255;
+        const ga=(0.10+0.32*gg)*uf;
+        ctx.fillStyle="rgba("+gr+","+ggc+","+gb+","+ga.toFixed(3)+")"; ctx.fill("evenodd");
+      }
+      if(q.spec>0.03){ ctx.fillStyle="rgba(255,255,255,"+(0.85*q.spec*uf).toFixed(3)+")"; ctx.fill("evenodd"); }
+      /* sky-blue glass rim: thin, clear, grows gently at creases/overlaps */
+      const rm=q.rimMix;
+      const rr=Math.round(110-110*rm), rg2=Math.round(180-70*rm);
+      ctx.strokeStyle="rgba("+rr+","+rg2+",255,"+((0.42+0.16*rm)*q.fd*uf).toFixed(3)+")";
       ctx.lineWidth=q.lw;
       ctx.beginPath(); ctx.moveTo(q.ax0,q.ay0); ctx.lineTo(q.ax1,q.ay1); ctx.moveTo(q.bx0,q.by0); ctx.lineTo(q.bx1,q.by1); ctx.stroke();
       if(h.length){
-        ctx.strokeStyle="rgba(88,100,124,"+(0.62*q.fd*uf).toFixed(3)+")";
-        ctx.lineWidth=Math.max(0.6,q.lw*0.9);
+        ctx.strokeStyle="rgba(84,146,226,"+(0.60*q.fd*uf).toFixed(3)+")";
+        ctx.lineWidth=Math.max(0.55,q.lw*0.9);
         ctx.beginPath();
         for(let j=0;j<h.length;j+=16){
           ctx.moveTo(h[j],h[j+1]);
@@ -1480,11 +1670,11 @@ const film = (function(){
         ctx.stroke();
       }
       if(q.div){
-        ctx.strokeStyle="rgba(104,114,136,"+(0.56*q.fd*uf).toFixed(3)+")";
+        ctx.strokeStyle="rgba(80,150,232,"+(0.52*q.fd*uf).toFixed(3)+")";
         ctx.lineWidth=Math.max(0.55,q.lw*0.9);
         ctx.beginPath(); ctx.moveTo(q.div[0],q.div[1]); ctx.lineTo(q.div[2],q.div[3]); ctx.stroke();
         const gt=q.gate;
-        ctx.strokeStyle="rgba(104,114,136,"+(0.24*q.fd*uf).toFixed(3)+")";
+        ctx.strokeStyle="rgba(80,150,232,"+(0.22*q.fd*uf).toFixed(3)+")";
         ctx.beginPath(); ctx.moveTo(gt[0],gt[1]); ctx.lineTo(gt[2],gt[3]); ctx.lineTo(gt[4],gt[5]); ctx.lineTo(gt[6],gt[7]); ctx.closePath(); ctx.stroke();
       }
     }
@@ -1492,9 +1682,9 @@ const film = (function(){
     /* ---- cobalt glint bloom ---- */
     for(let i=0;i<cells.length;i++){
       const q=cells[i];
-      if(q.glint<=0.45) continue;
+      if(q.glint<=0.32) continue;
       const r=1.65*q.kpx;
-      ctx.globalAlpha=fade*clamp(0.26*q.glint*q.uf,0,0.34);
+      ctx.globalAlpha=fade*clamp(0.24*q.glint*q.uf,0,0.30);
       ctx.drawImage(GLOW, q.mx-r, q.my-r, r*2, r*2);
     }
     ctx.globalAlpha=1;
@@ -1695,6 +1885,7 @@ function revealView(name){
   if(name!=="chapter") document.title="Cleo Park — Portfolio";
   updateProgress();
   if(name==="opening") film.start(); else film.stop();
+  try{ if(name!=="contact") origami.stop(); }catch(_){}
 }
 function enterAnim(el){
   if(reduceMQ.matches || !el.animate) return;
