@@ -207,13 +207,9 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .v3-item.open .v3-arrow{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
 .v3-item.open .v3-row:hover .v3-arrow{transform:rotate(135deg)}
 .spec{position:relative}
-.ticket{cursor:pointer;text-align:left;transition:transform .2s,background .25s,border-color .25s,box-shadow .25s}
-.ticket:hover{border-color:var(--accent)}
-.ticket:active{transform:scale(.94) rotate(-1deg)}
-.ticket.punched{border-style:solid;border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.18)}
-.ticket.punched strong,.ticket.punched span{color:var(--accent)}
-.ticket.punched::after{content:"✓";position:absolute;right:7px;bottom:7px;font-family:var(--mono);font-size:9px;color:var(--accent)}
+.ticket{text-align:left}
 .ruler{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:700;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 9px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(13,13,13,.14);border-radius:999px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#3a3a3a;pointer-events:none;box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}
+@media (max-width:640px){.ruler{display:none}}
 .ruler-track{display:inline-flex;gap:3px;align-items:flex-end;height:10px}
 .ruler-track i{display:block;width:2px;height:5px;background:#c9c9c9;border-radius:1px;transition:background .3s,height .3s}
 .ruler-track i.on{background:var(--accent);height:10px}
@@ -621,7 +617,7 @@ function renderList(){
       +    '<div class="spec-tear" aria-hidden="true"></div>'
       +    '<div class="spec-tags">'+w.tags.map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>'
       +  '</div>'
-      +  '<div class="spec-receipt">'+w.stats.map((s,i)=>'<button type="button" class="ticket" aria-pressed="false"><i>№ '+w.no+'-'+(i+1)+'</i><span>'+esc(s[1])+'</span><strong>'+esc(s[0])+'</strong></button>').join('')+'</div>'
+      +  '<div class="spec-receipt">'+w.stats.map((s,i)=>'<div class="ticket"><i>№ '+w.no+'-'+(i+1)+'</i><span>'+esc(s[1])+'</span><strong>'+esc(s[0])+'</strong></div>').join('')+'</div>'
       +  galleryHtml(w)
       +'</div></div></div></div></li>';
   });
@@ -651,13 +647,6 @@ V3LIST.addEventListener("click", e=>{
   const leadEl=e.target.closest(".spec-lead");
   if(cc||leadEl){
     const li=(cc||leadEl).closest(".v3-item"); if(li) toggleKr(li);
-    return;
-  }
-  const tk=e.target.closest(".ticket");
-  if(tk){
-    const on=tk.getAttribute("aria-pressed")!=="true";
-    tk.setAttribute("aria-pressed", on?"true":"false");
-    tk.classList.toggle("punched", on);
     return;
   }
   const shot=e.target.closest(".shot");
