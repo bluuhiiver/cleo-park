@@ -41,27 +41,52 @@ h1,h2,h3,h4,p{margin:0}
 ::selection{background:var(--accent);color:#fff}
 
 /* ============ page shell ============ */
-.page{position:relative;color:var(--ink);background:var(--paper);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.page{position:relative;color:var(--ink);background:var(--paper)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 
-/* ============ top bar ============ */
-.v3-topbar{display:flex;justify-content:space-between;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:12px;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#5a5a5a}
-.v3-topbar b{color:var(--ink);font-weight:600}
-.v3-topright{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
-.v3-topmeta{white-space:nowrap}
-.v3-brand{display:inline-flex;align-items:baseline;gap:8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
-.v3-brand b{transition:color .25s ease}
-.v3-brand:hover b,.v3-brand:focus-visible b{color:var(--accent)}
+/* ============ 4-screen view system ============ */
+html.view-locked,html.view-locked body{overflow:hidden}
+.view{position:relative;width:100%;background:var(--paper);color:var(--ink)}
+.view[hidden]{display:none}
 
-/* ============ stage 1 · statement / chapter deck ============ */
-.stage1{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:92svh;padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,56px)}
-.stage1-statement{max-width:1040px;font-family:var(--sans);font-size:clamp(28px,4.4vw,60px);font-weight:600;line-height:1.16;letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.stage1.is-live .stage1-statement{opacity:1;transform:none}
-.stage1-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(34px,5vw,64px)}
-.gate-card{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,30px);min-height:clamp(112px,12vw,148px);padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) clamp(14px,1.8vw,20px);text-align:left;border:1px solid rgba(13,13,13,.16);border-radius:10px;background:#fff;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),border-color .3s ease,background .3s ease}
-.gate-card.in{opacity:1;transform:none}
-.gate-card:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.035)}
-.gate-card:active{transform:scale(.994);transition-duration:.15s}
+/* --- screen 1 · opening · pure-white living film ribbon --- */
+.view-opening{position:fixed;inset:0;z-index:50;height:100svh;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column;--hx:0;--hy:0}
+.op-bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top)) clamp(18px,4vw,48px) 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:#8e8e8e}
+.op-brand{color:var(--ink);font-weight:600}
+.op-stage{flex:1;display:grid;place-items:center;min-height:0;padding:0 clamp(6px,2vw,36px)}
+.op-parallax{width:min(90vw,1040px);display:grid;place-items:center;transform:translate3d(calc(var(--hx)*16px),calc(var(--hy)*10px),0);transition:transform 1.1s cubic-bezier(.22,1,.36,1);will-change:transform}
+.op-enter{width:100%;display:grid;place-items:center}
+.view-opening.entering .op-enter{animation:ribbonIn .72s cubic-bezier(.22,1,.36,1) both}
+@keyframes ribbonIn{from{opacity:0;filter:blur(10px);transform:translate3d(40%,0,0) scale(1.12) rotate(3deg)}to{opacity:1;filter:blur(0);transform:none}}
+.op-ribbon{display:block;width:100%;height:auto;max-height:72svh;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 50%,#000 36%,rgba(0,0,0,.74) 58%,rgba(0,0,0,.24) 76%,transparent 88%);mask-image:radial-gradient(ellipse 64% 62% at 50% 50%,#000 36%,rgba(0,0,0,.74) 58%,rgba(0,0,0,.24) 76%,transparent 88%);filter:saturate(1.04) contrast(1.02);animation:ribbonFloat 13s ease-in-out infinite;transform-origin:50% 50%;will-change:transform}
+@keyframes ribbonFloat{0%{transform:translate3d(0,0,0) rotate(-2deg) scale(1)}25%{transform:translate3d(10px,-8px,0) rotate(0deg) scale(1.02)}50%{transform:translate3d(0,10px,0) rotate(2deg) scale(1.045)}75%{transform:translate3d(-10px,-8px,0) rotate(0deg) scale(1.02)}100%{transform:translate3d(0,0,0) rotate(-2deg) scale(1)}}
+.view-opening.unspool .op-ribbon{animation:ribbonUnspool .52s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes ribbonUnspool{0%{opacity:1;filter:blur(0) saturate(1.04);transform:translate3d(0,0,0) rotate(0deg) scale(1)}22%{opacity:1;filter:blur(.6px) saturate(1.04);transform:translate3d(-5%,-1%,0) rotate(-1.2deg) scale(1.055)}100%{opacity:0;filter:blur(8px) saturate(1.05);transform:translate3d(-65%,0,0) rotate(-6deg) scale(1.18)}}
+.view-opening.unspool .op-parallax{transform:none;transition:transform .52s cubic-bezier(.7,0,.2,1)}
+.view-opening.unspool .op-bar,.view-opening.unspool .op-cue{opacity:0;transition:opacity .26s ease}
+.op-cue{position:relative;z-index:2;display:flex;justify-content:center;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:0 20px calc(26px + env(safe-area-inset-bottom));font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#3a3a3a;animation:cuePulse 2.8s ease-in-out infinite}
+.op-cue i{font-style:normal;color:var(--accent);display:inline-block;animation:cueArrow 2.8s ease-in-out infinite}
+.op-cue-kr{font-family:var(--font-kr);letter-spacing:.1em;color:#8e8e8e;font-size:10.5px}
+.op-cue-tap{display:none}
+@media (hover:none),(max-width:640px){.op-cue-click{display:none}.op-cue-tap{display:inline}}
+@keyframes cuePulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes cueArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+/* --- screen 2 · home · statement alone + 3 chapters --- */
+.view-home{height:100svh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column}
+.home-wrap{flex:1;display:flex;flex-direction:column;width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.home-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
+.home-brand{font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;font-weight:600;color:var(--ink);transition:color .25s ease}
+.home-brand:hover{color:var(--accent)}
+.home-navlink{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:#4a4a4a;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:color .25s ease,border-color .25s ease}
+.home-navlink:hover{color:var(--accent);border-color:var(--accent)}
+.home-navlink .ar,.home-foot .ar{color:var(--accent)}
+.home-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vh,52px) 0}
+.home-statement{max-width:min(100%,1040px);font-family:var(--sans);font-size:clamp(30px,4.6vw,64px);font-weight:600;line-height:1.14;letter-spacing:-.035em;color:var(--ink)}
+.stage1-gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);margin-top:clamp(28px,4.4vw,60px)}
+.gate-card{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,30px);min-height:clamp(112px,11vw,160px);padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) clamp(14px,1.8vw,20px);text-align:left;border:1px solid rgba(13,13,13,.16);border-radius:10px;background:#fff;color:var(--ink);transition:border-color .3s ease,background .3s ease,box-shadow .3s ease}
+.gate-card:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.035);box-shadow:0 18px 34px -28px rgba(var(--accent-rgb),.55)}
+.gate-card:active{scale:.994}
 .gate-card[aria-pressed="true"]{border-color:var(--accent)}
 .gate-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
 .gate-num{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
@@ -70,26 +95,76 @@ h1,h2,h3,h4,p{margin:0}
 .gate-name{font-family:var(--sans);font-size:clamp(16px,1.7vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .gate-arrow{font-family:var(--mono);font-size:16px;line-height:1;color:var(--accent);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .gate-card:hover .gate-arrow{transform:translateX(4px)}
-.stage1-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(34px,5vw,56px);font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#7a7a7a;opacity:0;transform:translateY(10px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.stage1.is-live .stage1-foot{opacity:1;transform:none}
-/* hero film ribbon + contact paper relief */
-.hero-art{position:relative;width:min(86%,420px);margin:0 auto 4px;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .6s cubic-bezier(.22,1,.36,1)}
-.stage1.is-live .hero-art{opacity:.92}
-.hero-art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 46%,rgba(0,0,0,.55) 68%,transparent 86%);mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 46%,rgba(0,0,0,.55) 68%,transparent 86%);transform:translate3d(calc(var(--hx,0)*9px),calc(var(--hy,0)*7px),0);transition:transform .7s cubic-bezier(.22,1,.36,1);animation:artDrift 11s ease-in-out infinite;will-change:transform}
-.contact-art{width:min(46%,190px);margin:0 auto 6px;pointer-events:none;user-select:none;-webkit-user-select:none;opacity:.5}
-.contact-art img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 48%,rgba(0,0,0,.55) 70%,transparent 88%);mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 48%,rgba(0,0,0,.55) 70%,transparent 88%);animation:artDrift 13s ease-in-out infinite}
-@keyframes artDrift{0%,100%{margin-top:0}50%{margin-top:-8px}}
-@media (min-width:820px){
-  .hero-art{position:absolute;left:auto;right:0;top:1%;width:min(40%,440px);margin:0;z-index:0}
-  .stage1-statement{max-width:min(58%,620px)}
-  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:clamp(24px,4vw,56px);align-items:center}
-  .contact-art{order:2;justify-self:end;width:300px;margin:0;opacity:1}
-  .contact-grid>.stage{order:1}
-}
+.home-foot{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:0 0 calc(22px + env(safe-area-inset-bottom));font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b}
 .stage1-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .stage1-links a{color:#5a5a5a;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
 .stage1-links a:hover{color:var(--accent);border-color:var(--accent)}
-.stage1-note{color:#9a9a9a}
+
+/* --- shared sticky top nav (screens 3 & 4) --- */
+.topnav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border-bottom:1px solid rgba(13,13,13,.1)}
+.topnav-in{max-width:1160px;margin:0 auto;padding:env(safe-area-inset-top) clamp(16px,4vw,56px) 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:56px}
+.topnav .tn-left{justify-self:start}
+.topnav .tn-right{justify-self:end}
+.tn-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:8px 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#3a3a3a;text-decoration:none;white-space:nowrap;transition:color .25s ease}
+.tn-btn:hover{color:var(--accent)}
+.tn-btn .ar{color:var(--accent)}
+.tn-center{display:flex;align-items:center;justify-content:center;gap:6px}
+.tn-brand{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);justify-self:center;transition:color .25s ease}
+.tn-brand:hover{color:var(--accent)}
+.ch-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid rgba(13,13,13,.14);border-radius:999px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#5a5a5a;white-space:nowrap;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.ch-pill .ch-num{font-variant-numeric:tabular-nums;opacity:.65}
+.ch-pill:hover{border-color:var(--accent);color:var(--accent)}
+.ch-pill[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ch-pill[aria-current="true"] .ch-num{opacity:.8}
+
+/* --- screen 3 · dedicated chapter page --- */
+.view-chapter{min-height:100svh;display:flex;flex-direction:column}
+.ch-body{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.ch-head{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap;padding:clamp(34px,5vw,72px) 0 clamp(22px,3vw,38px)}
+.ch-no{font-family:var(--serif);font-weight:400;font-size:clamp(76px,10vw,144px);line-height:.78;letter-spacing:-.02em;color:var(--accent)}
+.ch-titleblock{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.ch-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8e8e8e}
+.ch-name{font-size:clamp(28px,4vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+.ch-count{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ch-foot{width:100%;max-width:1160px;margin:22px auto 0;padding:22px clamp(20px,4vw,56px) calc(30px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.ch-nextprev{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.ch-foot .tn-btn{font-size:9.5px}
+
+/* --- screen 4 · dedicated contact page --- */
+.view-contact{min-height:100svh;display:flex;flex-direction:column}
+.contact-body{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(30px,6vh,78px) clamp(20px,4vw,56px) clamp(26px,4vh,48px);display:flex;flex-direction:column;justify-content:center}
+.contact-body .contact-bar{margin-bottom:0}
+.contact-body .stage{width:100%;max-width:780px;margin:clamp(18px,4vh,42px) auto 0}
+.contact-body .v3-strip{margin-top:clamp(36px,6vh,64px)}
+
+@media (max-width:640px){
+  .topnav-in{padding-left:14px;padding-right:14px;gap:6px;min-height:52px}
+  .op-parallax{width:96vw}
+  .op-ribbon{max-height:68svh}
+  .ch-pill{padding:8px 11px;font-size:9px;letter-spacing:.06em;gap:0;min-width:40px;justify-content:center}
+  .ch-pill .ch-word{display:none}
+  .tn-btn{font-size:9px;letter-spacing:.08em;gap:5px}
+  .tn-btn .tn-label{display:none}
+  .tn-brand{font-size:9px}
+  .home-foot{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .home-statement{font-size:clamp(27px,7.6vw,34px);line-height:1.16}
+  .stage1-gates{gap:10px;margin-top:clamp(24px,5.5vh,38px)}
+  .gate-card{gap:14px;padding:16px 18px 14px}
+  .gate-name{font-size:19px}
+  .ch-head{flex-direction:column;align-items:flex-start;gap:10px;padding:26px 0 18px}
+  .ch-no{font-size:62px}
+  .ch-foot{flex-direction:column;align-items:flex-start;gap:12px}
+  .contact-body{padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+  .contact-body .stage{max-width:100%}
+  .sheet{min-height:250px;padding:22px 18px 26px}
+  .sheetline{font-size:22px;line-height:1.7}
+  .envelope{min-height:260px;padding:22px 20px 22px}
+  .paper-plane svg{width:72%}
+  .env-actions{gap:8px 20px}
+}
+@media (min-width:820px){
+  .wrap{padding:0 56px}
+}
 
 /* ============ index list ============ */
 .v3-list{margin-top:0;border-top:1.5px solid var(--ink);scroll-margin-top:12px}
@@ -191,30 +266,25 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .v3-item.open .v3-row:hover .v3-arrow{transform:rotate(135deg)}
 .spec{position:relative}
 .ticket{text-align:left}
-.ruler{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:700;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 9px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(13,13,13,.14);border-radius:999px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#3a3a3a;pointer-events:none;box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}
-@media (max-width:640px){.ruler{display:none}}
-.ruler-track{display:inline-flex;gap:3px;align-items:flex-end;height:10px}
-.ruler-track i{display:block;width:2px;height:5px;background:#c9c9c9;border-radius:1px;transition:background .3s,height .3s}
-.ruler-track i.on{background:var(--accent);height:10px}
-
 /* ============ education / skills strip ============ */
 .v3-strip{margin-top:clamp(48px,8vw,88px);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);padding:15px 0;display:grid;gap:9px 24px;font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:#333}
 .v3-strip span{display:block;min-width:0}
 
-/* ============ paper airplane micro-interaction ============ */
-.plane-fly{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
-.plane-fly svg{position:absolute;left:6%;bottom:8%;width:56px;height:56px;opacity:0;transform:translate(0,0) rotate(-16deg) scale(.7)}
-.plane-fly.fly svg{animation:planeFly .65s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes planeFly{0%{opacity:0;transform:translate(0,0) rotate(-16deg) scale(.7)}15%{opacity:1;transform:translate(calc(var(--px,320px)*.18),calc(var(--py,-160px)*.05 - 16px)) rotate(-4deg) scale(.86)}55%{opacity:1;transform:translate(calc(var(--px,320px)*.62),calc(var(--py,-160px)*.58)) rotate(12deg) scale(1)}100%{opacity:0;transform:translate(var(--px,320px),var(--py,-160px)) rotate(26deg) scale(1.08)}}
+/* ============ Screen 4 · cotton-paper sentence sheet → origami airplane → Sent to Cleo ============ */
+.v3-contact{margin-top:0}
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .40 0 0 0 .085 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:relative;perspective:1200px}
+.paper-wrap{position:relative;perspective:1200px;perspective-origin:50% 36%}
 
-/* ============ Gestalt sentence sheet → envelope fold ============ */
-.v3-contact{margin-top:clamp(48px,8vw,88px)}
-.stage{position:relative;perspective:1600px}
-.sheet{position:relative;background:#fff;border:5px solid var(--accent);border-top-width:12px;border-radius:22px;padding:clamp(18px,2.8vw,30px) clamp(16px,2.6vw,28px) clamp(22px,3vw,34px);min-height:clamp(210px,28vw,300px);transform-origin:50% 0%;backface-visibility:hidden;transition:transform .62s cubic-bezier(.55,.06,.35,1),opacity .46s ease;will-change:transform;box-shadow:0 26px 42px -30px rgba(var(--accent-rgb),.45)}
-.stage[data-state="sent"] .sheet{position:absolute;inset:0;transform:rotateX(-86deg) translateY(-12px);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.55,.06,.35,1),opacity .42s ease}
+/* tactile white cotton paper + delicate creases + crisp cobalt folded corner */
+.sheet,.envelope{position:relative;color:var(--ink);background-color:#FAFAF8;background-image:radial-gradient(120% 95% at 16% 6%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 56%),radial-gradient(110% 90% at 90% 102%,rgba(206,206,198,.34) 0%,rgba(206,206,198,0) 60%),linear-gradient(150deg,#FDFDFC 0%,#F8F8F6 42%,#F1F1ED 100%),var(--grain);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(13,13,13,.04) inset,0 30px 54px -34px rgba(18,20,28,.36),0 10px 20px -12px rgba(18,20,28,.18),0 2px 4px rgba(18,20,28,.06)}
+.sheet::before,.envelope::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(45deg,transparent calc(50% - 1px),rgba(120,120,110,.16) calc(50% - .5px),rgba(255,255,255,.9) calc(50% + .6px),transparent calc(50% + 1.6px))}
+.sheet::after,.envelope::after{content:"";position:absolute;top:-1px;right:-1px;width:clamp(64px,8vw,96px);height:clamp(64px,8vw,96px);pointer-events:none;background:linear-gradient(225deg,transparent calc(50% - 1.6px),var(--accent) calc(50% - 1.6px),var(--accent) calc(50% + 1.6px),rgba(255,255,255,.95) calc(50% + 1.6px),rgba(255,255,255,0) calc(50% + 9px)),linear-gradient(225deg,#FCFCFB 0%,#F3F3F0 58%,#E9E9E4 100%);clip-path:polygon(0 0,100% 0,100% 100%);filter:drop-shadow(-3px 4px 4px rgba(18,20,28,.16));border-top-right-radius:6px}
+
+.sheet{transform-origin:50% 50%;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(20px,3vw,36px) clamp(26px,3.4vw,42px);min-height:clamp(240px,27vw,320px);transform-style:preserve-3d;will-change:transform,opacity}
 .sheet.unfold{animation:sheetIn .62s cubic-bezier(.2,.85,.2,1) both}
-@keyframes sheetIn{from{opacity:0;transform:rotateX(-78deg) translateY(-10px)}to{opacity:1;transform:none}}
-.sheetline{margin:0;font-size:clamp(21px,3.05vw,40px);font-weight:600;line-height:1.72;letter-spacing:-.028em;color:var(--accent);transition:color .4s}
+@keyframes sheetIn{from{opacity:0;transform:translateY(18px) rotateX(-32deg)}to{opacity:1;transform:none}}
+.sheetline{position:relative;z-index:2;margin:0;font-size:clamp(21px,2.9vw,38px);font-weight:600;line-height:1.74;letter-spacing:-.028em;color:var(--accent);transition:color .4s ease,opacity .45s ease,filter .45s ease}
 .slot{display:inline-flex;align-items:center;gap:.26em;background:var(--accent-soft);border-radius:.24em;padding:.05em .24em .05em .1em;margin:0 .04em;vertical-align:baseline;line-height:1.2;max-width:100%;transition:background .25s,box-shadow .25s}
 .slot:focus-within{background:var(--accent-soft-2);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4)}
 .slot.filled{background:var(--accent-soft-2)}
@@ -229,46 +299,58 @@ html.lb-open, html.lb-open body{overflow:hidden}
 .checkbtn.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translate(-2px,-.1em)}20%,80%{transform:translate(4px,-.1em)}30%,50%,70%{transform:translate(-6px,-.1em)}40%,60%{transform:translate(6px,-.1em)}}
 
-.env-scene{position:relative;border-radius:22px;background:#e8e9ec;padding:clamp(32px,6vw,68px) clamp(16px,4vw,48px) clamp(30px,5vw,54px);overflow:hidden;perspective:1400px}
-.env-scene::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 72% at 50% 42%,rgba(255,255,255,.6),transparent 72%);pointer-events:none}
-.env-stage{position:relative;display:flex;justify-content:center;align-items:center;max-width:600px;margin:0 auto}
-.env-stage::before{content:"";position:absolute;left:50%;top:50%;width:74%;height:62%;transform:translate(-42%,-22%) rotate(-2deg);background:rgba(18,20,28,.3);filter:blur(26px);border-radius:26px;z-index:0}
-.envelope{position:relative;z-index:1;width:min(100%,540px);aspect-ratio:1.74/1;background:linear-gradient(175deg,#ffffff 0%,#f5f5f6 72%,#ebebed 100%);border-radius:16px;padding:6% 6% 0;display:flex;flex-direction:column;transform:rotate(-4deg);box-shadow:0 38px 58px -24px rgba(17,20,30,.45),0 16px 24px -14px rgba(17,20,30,.3),0 2px 5px rgba(17,20,30,.12);animation:envIn .86s cubic-bezier(.2,.85,.2,1) both}
-@keyframes envIn{0%{opacity:0;transform:rotate(-4deg) rotateX(74deg) translateY(48px) scale(.9)}55%{opacity:1}100%{opacity:1;transform:rotate(-4deg) rotateX(0) translateY(0) scale(1)}}
-.env-window{position:relative;flex:1;border-radius:12px;background:linear-gradient(155deg,#b0b2b9 0%,#a4a6ad 42%,#9da0a8 72%,#9598a0 100%);display:flex;align-items:flex-end;padding:4.5% 5.5%;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -12px 24px rgba(0,0,0,.05)}
-.env-window::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 15% 0%,rgba(255,255,255,.22),transparent 58%);pointer-events:none}
-.env-title{position:relative;color:#fff;font-family:var(--serif);font-weight:400;font-size:clamp(30px,5.8vw,62px);letter-spacing:-.022em;line-height:1;padding-bottom:1%}
-.env-foot{display:flex;align-items:center;gap:7px;margin:3.4% 0 3.8%;color:#7e8088}
-.env-mark{width:20px;height:20px;border:1.5px solid #7e8088;border-radius:5px;display:grid;place-items:center;font-family:var(--mono);font-size:7px;font-weight:600}
-.env-addr{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
-.env-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 22px}
+/* phase 1 · fold the ENTIRE sheet (origami wings + cobalt center seam) */
+.sheet-folds{position:absolute;inset:0;z-index:3;pointer-events:none;transform-style:preserve-3d;border-radius:inherit}
+.fold{position:absolute;top:0;bottom:0;width:50.5%;opacity:0;pointer-events:none;will-change:transform,opacity;background-color:#FAFAF8;background-image:radial-gradient(120% 95% at 20% 10%,rgba(255,255,255,.95),rgba(255,255,255,0) 60%),linear-gradient(150deg,#FBFBF9 0%,#F4F4F1 55%,#ECECE8 100%),var(--grain);box-shadow:0 16px 26px -14px rgba(18,20,28,.38)}
+.fold-l{left:0;transform-origin:100% 50%;clip-path:polygon(0 0,100% 6%,100% 94%,0 100%);border-radius:6px 0 0 6px}
+.fold-r{right:0;transform-origin:0 50%;clip-path:polygon(100% 0,0 6%,0 94%,100% 100%);border-radius:0 6px 6px 0}
+.fold-l::after,.fold-r::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,rgba(0,71,255,.15),var(--accent) 28%,var(--accent) 72%,rgba(0,71,255,.15));box-shadow:0 0 14px rgba(var(--accent-rgb),.6)}
+.fold-l::after{right:0}
+.fold-r::after{left:0}
+.fold-seam{position:absolute;left:50%;top:4%;bottom:4%;width:2px;margin-left:-1px;border-radius:2px;background:var(--accent);box-shadow:0 0 20px rgba(var(--accent-rgb),.65);opacity:0;transform:scaleY(.15);transform-origin:50% 50%}
+.stage.is-folding .sheetline{opacity:0;filter:blur(2px)}
+.stage.is-folding .sheet{animation:sheetCrease .75s cubic-bezier(.45,.05,.2,1) forwards}
+@keyframes sheetCrease{0%{transform:scale(1) rotate(0deg)}35%{transform:scale(1.012) rotate(.3deg)}100%{transform:scale(.985) rotate(0deg)}}
+.stage.is-folding .fold-l{animation:foldL .75s cubic-bezier(.5,.02,.18,1) forwards}
+.stage.is-folding .fold-r{animation:foldR .75s cubic-bezier(.5,.02,.18,1) forwards}
+@keyframes foldL{0%{opacity:0;transform:rotateY(0deg)}10%{opacity:1}100%{opacity:1;transform:rotateY(-158deg)}}
+@keyframes foldR{0%{opacity:0;transform:rotateY(0deg)}10%{opacity:1}100%{opacity:1;transform:rotateY(158deg)}}
+.stage.is-folding .fold-seam{animation:seamIn .75s ease forwards}
+@keyframes seamIn{0%{opacity:0;transform:scaleY(.15)}70%{opacity:.9;transform:scaleY(.85)}100%{opacity:1;transform:scaleY(1)}}
+
+/* phase 2 · tuck the folded sheet into the cotton paper airplane */
+.paper-plane{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0}
+.paper-plane svg{display:block;width:min(66%,330px);height:auto;filter:drop-shadow(0 24px 26px rgba(18,20,28,.24)) drop-shadow(0 5px 7px rgba(18,20,28,.14))}
+.stage.is-plane .sheet{animation:sheetTuck .5s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes sheetTuck{0%{opacity:1;transform:scale(.985) rotate(0deg) translateY(0)}45%{opacity:.95;transform:scale(.62) rotate(-4deg) translateY(6px)}100%{opacity:0;transform:scale(.32) rotate(-10deg) translateY(14px)}}
+.stage.is-plane .paper-plane{animation:planeIn .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes planeIn{0%{opacity:0;transform:scale(.35) rotate(-18deg) translateY(26px)}55%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-4deg) translateY(0)}}
+
+/* phase 3 · graceful takeoff → Sent to Cleo cotton card lands */
+.stage.is-flight .paper-plane{animation:planeGlide .9s cubic-bezier(.42,0,.25,1) forwards}
+@keyframes planeGlide{0%{opacity:1;transform:scale(1) rotate(-4deg) translate(0,0)}18%{opacity:1;transform:scale(1.04) rotate(-9deg) translate(10px,8px)}100%{opacity:0;transform:scale(1.35) rotate(24deg) translate(72vw,-64svh)}}
+.env-scene{position:absolute;inset:0;z-index:5;display:flex;align-items:stretch;justify-content:center}
+.envelope{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(22px,3.2vw,40px) clamp(20px,2.8vw,32px);transform:rotate(-1.5deg);animation:sentIn .72s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+@keyframes sentIn{0%{opacity:0;transform:translateY(26px) rotate(-4deg) scale(.94)}100%{opacity:1;transform:translateY(0) rotate(-1.5deg) scale(1)}}
+.env-window{position:relative;flex:0 0 auto;display:flex;align-items:flex-end;min-height:clamp(120px,16vw,190px);padding:clamp(10px,1.4vw,18px) 0 0}
+.env-title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,76px);letter-spacing:-.022em;line-height:1;color:var(--ink)}
+.env-title::after{content:"";display:block;width:44px;height:2px;background:var(--accent);margin-top:14px}
+.env-foot{display:flex;align-items:center;gap:8px;color:#6f6f6f;margin-top:clamp(14px,2vw,24px)}
+.env-mark{width:22px;height:22px;border:1.5px solid #6f6f6f;border-radius:5px;display:grid;place-items:center;font-family:var(--mono);font-size:7px;font-weight:600}
+.env-addr{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase}
+.env-actions{margin:22px auto 0;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center}
 .env-actions a,.env-actions button{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:#3d3d3d;border-bottom:1px solid #bfbfbf;padding:7px 0;min-height:36px;display:inline-flex;align-items:center;gap:6px;transition:color .25s,border-color .25s;text-decoration:none}
 .env-actions a:hover,.env-actions button:hover{color:var(--accent);border-color:var(--accent)}
 [hidden]{display:none !important}
-
-/* ============ blueprint / registration overlay ============ */
-.blueprint{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:0;transition:opacity .4s ease;--mx:50vw;--my:50vh}
-body.bp-on .blueprint{opacity:1}
-.bp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(var(--accent-rgb),.12) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.12) 1px,transparent 1px);background-size:40px 40px}
-.bp-grid::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(var(--accent-rgb),.2) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.2) 1px,transparent 1px);background-size:200px 200px}
-.bp-x{position:absolute;left:0;right:0;top:var(--my);height:1px;background:rgba(var(--accent-rgb),.45)}
-.bp-y{position:absolute;top:0;bottom:0;left:var(--mx);width:1px;background:rgba(var(--accent-rgb),.45)}
-.bp-coord{position:absolute;left:var(--mx);top:var(--my);margin:8px 0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--accent);background:#fff;padding:2px 6px;border:1px solid var(--accent);border-radius:3px;white-space:nowrap}
-.bp-label{position:absolute;right:16px;bottom:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;background:#fff;padding:2px 5px}
-.bp-corner{position:absolute;width:16px;height:16px;border:0 solid var(--accent);opacity:.75}
-.bp-corner.tl{left:10px;top:10px;border-left-width:1.5px;border-top-width:1.5px}
-.bp-corner.tr{right:10px;top:10px;border-right-width:1.5px;border-top-width:1.5px}
-.bp-corner.bl{left:10px;bottom:10px;border-left-width:1.5px;border-bottom-width:1.5px}
-.bp-corner.br{right:10px;bottom:10px;border-right-width:1.5px;border-bottom-width:1.5px}
-.bp-regmark{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.6}
-.bp-regmark::before,.bp-regmark::after{content:"";position:absolute;background:var(--accent)}
-.bp-regmark::before{left:50%;top:0;bottom:0;width:1px}
-.bp-regmark::after{top:50%;left:0;right:0;height:1px}
 
 .foot{margin-top:44px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
 .foot a{text-decoration:none;border-bottom:1px solid #d0d0d0;transition:color .25s ease,border-color .25s ease}
 .foot a:hover{color:var(--accent);border-color:var(--accent)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:flex-end}
+
+/* ============ blueprint / registration overlay (kept hidden, no triggers) ============ */
+.blueprint{display:none}
+
 
 /* ============ 05 · embedded live clip ============ */
 .spec-video{grid-column:1 / -1;grid-row:3;max-width:820px;margin-top:22px}
@@ -333,6 +415,27 @@ body.bp-on .blueprint{opacity:1}
   .hero-art{opacity:.92 !important}
 }
 .noscript{border:1px solid var(--ink);padding:16px;margin:24px 0;font-size:13px;line-height:1.7}
+
+@media (max-width:640px){
+  .sheet{min-height:260px;padding:22px 18px 26px}
+  .sheetline{font-size:22px;line-height:1.7}
+  .envelope{min-height:260px;padding:22px 20px 22px}
+  .paper-plane svg{width:72%}
+  .env-actions{gap:8px 24px}
+  .env-actions a,.env-actions button{font-size:10px;padding:9px 0;min-height:40px}
+  .v3-row{padding:16px 0}
+  .v3-rtitle{font-size:18px}
+  .v3-panelbody{padding:2px 0 24px}
+  .spec-bignum{font-size:66px}
+  .ticket{padding:10px 13px 9px 18px;min-width:98px}
+  .ticket strong{font-size:27px}
+  .spec-gallery{gap:12px;margin-top:16px}
+  .spec-video{margin-top:16px}
+  .contact-bar{font-size:9px;letter-spacing:.08em}
+  .hl-dot{display:none}
+  .v3-num{padding-top:3px}
+}
+
 </style>
 <noscript><style>.rv{opacity:1 !important;transform:none !important}.stage1-statement,.gate-card,.stage1-foot{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -340,78 +443,136 @@ body.bp-on .blueprint{opacity:1}
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<div class="page" id="page">
-  <div class="wrap">
-    <header class="v3-topbar">
-      <button class="v3-brand" id="brandTop" type="button" title="Back to top" aria-label="Cleo Park — back to top"><b>CLEO PARK</b></button>
-      <div class="v3-topright">
-        <span class="v3-topmeta">FILM · GLOBAL · GROWTH</span>
+<!-- ===== Screen 1 · Opening · pure-white living film ribbon ===== -->
+<section class="view view-opening" id="viewOpening" data-view="opening" aria-label="Opening — click to enter">
+  <div class="op-bar">
+    <span class="op-brand">CLEO PARK</span>
+    <span class="op-meta">SEOUL · FILM · GLOBAL</span>
+  </div>
+  <div class="op-stage">
+    <div class="op-parallax">
+      <div class="op-enter">
+        <img class="op-ribbon" id="opRibbon" src="assets/hero-film-ribbon.jpg" alt="" width="1152" height="864" loading="eager" decoding="async">
+      </div>
+    </div>
+  </div>
+  <button class="op-cue" id="opCue" type="button" aria-label="Enter — click to enter">
+    <span class="op-cue-en"><span class="op-cue-click">CLICK TO ENTER</span><span class="op-cue-tap">TAP TO ENTER</span> <i aria-hidden="true">→</i></span>
+    <span class="op-cue-kr" lang="ko">탭해서 입장</span>
+  </button>
+</section>
+
+<!-- ===== Screen 2 · Home · statement alone + 3 chapters ===== -->
+<section class="view view-home" id="viewHome" data-view="home" aria-label="Home" hidden>
+  <div class="home-wrap">
+    <header class="home-top">
+      <button class="home-brand" id="homeBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
+      <button class="home-navlink" id="homeContact" type="button">CONTACT <span class="ar" aria-hidden="true">→</span></button>
+    </header>
+    <main class="home-main">
+      <h1 class="home-statement" id="heroSub"></h1>
+      <div class="stage1-gates" id="heroPills" role="group" aria-label="Chapters"></div>
+    </main>
+    <footer class="home-foot">
+      <span class="stage1-links">
+        <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
+        <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">@bluuhiiver</a>
+        <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </span>
+      <button class="home-navlink" id="homeContactFoot" type="button">CONTACT <span class="ar" aria-hidden="true">→</span></button>
+    </footer>
+  </div>
+</section>
+
+<!-- ===== Screen 3 · Chapter · dedicated chapter page ===== -->
+<section class="view view-chapter" id="viewChapter" data-view="chapter" aria-label="Chapter" hidden>
+  <nav class="topnav" aria-label="Chapter navigation">
+    <div class="topnav-in">
+      <button class="tn-btn tn-left" id="chBack" type="button" aria-label="Back to chapters"><span class="ar" aria-hidden="true">←</span><span class="tn-label">Chapters</span></button>
+      <div class="tn-center" id="chSwitch" role="group" aria-label="Switch chapter"></div>
+      <button class="tn-btn tn-right" id="chContact" type="button">Contact <span class="ar" aria-hidden="true">→</span></button>
+    </div>
+  </nav>
+  <div class="ch-body" id="chapterBody">
+    <header class="ch-head">
+      <div class="ch-no" id="chNo" aria-hidden="true">01</div>
+      <div class="ch-titleblock">
+        <span class="ch-eyebrow" id="chEyebrow">CHAPTER 01 / 03</span>
+        <h2 class="ch-name" id="chTitle">FILM &amp; FESTIVAL</h2>
+        <span class="ch-count" id="chCount">05 WORKS</span>
       </div>
     </header>
-
-    <!-- Stage 1 · statement / chapter deck -->
-    <section class="stage1" id="stage1" aria-label="Introduction">
-      <div class="hero-art" aria-hidden="true"><img src="assets/hero-film-ribbon.jpg" alt="" width="1152" height="864" loading="eager" decoding="async"></div>
-      <h2 class="stage1-statement" id="heroSub"></h2>
-      <div class="stage1-gates" id="heroPills" role="group" aria-label="Jump to chapter"></div>
-      <div class="stage1-foot">
-        <span class="stage1-links">
-          <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
-          <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">@bluuhiiver</a>
-          <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </span>
-        <span class="stage1-note" aria-hidden="true">Select a chapter to open the archive</span>
-      </div>
-    </section>
-
     <ol class="v3-list" id="v3List"></ol>
     <noscript><div class="noscript">This page needs JavaScript. Contact: <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a></div></noscript>
+  </div>
+  <footer class="ch-foot">
+    <div class="ch-nextprev">
+      <button class="tn-btn" id="chPrev" type="button"></button>
+      <button class="tn-btn" id="chNext" type="button"></button>
+    </div>
+    <button class="tn-btn" id="chFootContact" type="button">Contact <span class="ar" aria-hidden="true">→</span></button>
+  </footer>
+</section>
 
-    <section class="v3-strip rv" aria-label="Education, languages and tools">
+<!-- ===== Screen 4 · Contact · cotton-paper sheet → origami airplane → Sent to Cleo ===== -->
+<section class="view view-contact" id="viewContact" data-view="contact" aria-label="Contact" hidden>
+  <nav class="topnav" aria-label="Contact navigation">
+    <div class="topnav-in">
+      <button class="tn-btn tn-left" id="ctBack" type="button" aria-label="Back to chapters"><span class="ar" aria-hidden="true">←</span><span class="tn-label">Chapters</span></button>
+      <button class="tn-brand tn-center" id="ctBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
+      <a class="tn-btn tn-right" href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
+    </div>
+  </nav>
+  <div class="contact-body">
+    <div class="contact-bar">
+      <span>CONTACT — SAY HELLO</span>
+      <div class="contact-bar-links">
+        <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
+        <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
+        <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" data-state="form" data-phase="form">
+      <div class="paper-wrap" id="paperWrap">
+        <div class="sheet" id="sheetCard">
+          <p class="sheetline" id="sheetLine"></p>
+          <div class="sheet-folds" aria-hidden="true">
+            <span class="fold fold-l"></span>
+            <span class="fold fold-r"></span>
+            <span class="fold-seam"></span>
+          </div>
+        </div>
+        <div class="paper-plane" id="paperPlane" aria-hidden="true">
+          <svg viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ppWingA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F1ED"/></linearGradient>
+              <linearGradient id="ppWingB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBF9"/><stop offset="1" stop-color="#ECECE7"/></linearGradient>
+            </defs>
+            <path d="M246 16 L14 86 L100 102 Z" fill="url(#ppWingB)" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M246 16 L100 102 L112 156 Z" fill="url(#ppWingA)" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M100 102 L112 156 L148 104 Z" fill="#F6F6F3" stroke="#0047FF" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M246 16 L100 102" stroke="#0047FF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M186 44 L104 94" stroke="#B9C9F2" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="env-scene" id="envScene" hidden>
+          <div class="envelope" id="envelope" role="img" aria-label="Sent to Cleo">
+            <div class="env-window"><span class="env-title" id="envTitle">Sent to Cleo</span></div>
+            <div class="env-foot"><span class="env-mark" aria-hidden="true">CP</span><span class="env-addr">Cleo Park · Seoul</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="env-actions" id="envActions" hidden>
+      <a id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail</a>
+      <button type="button" id="envCopy">Copy</button>
+      <button type="button" id="envRewrite">Write again</button>
+    </div>
+    <section class="v3-strip" aria-label="Education, languages and tools">
       <span>Univ. of Seoul · NEIU · LFS ’27</span>
       <span>EN · CN · FR</span>
       <span>Figma · Premiere · Sheets</span>
     </section>
-
-    <section class="v3-contact rv" aria-label="Contact" id="v3Contact">
-      <div class="contact-bar">
-        <span>CONTACT</span>
-        <div class="contact-bar-links">
-          <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
-          <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
-          <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-      <div class="contact-grid">
-      <div class="contact-art" aria-hidden="true"><img src="assets/contact-paper-relief.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async"></div>
-      <div class="stage" id="stage" data-state="form">
-        <div class="sheet" id="sheetCard">
-          <p class="sheetline" id="sheetLine"></p>
-        </div>
-        <div class="env-scene" id="envScene" hidden>
-          <div class="env-stage">
-            <div class="envelope" id="envelope" role="img" aria-label="Sent to Cleo">
-              <div class="env-window"><span class="env-title" id="envTitle">Sent to Cleo</span></div>
-              <div class="env-foot"><span class="env-mark" aria-hidden="true">CP</span><span class="env-addr">Cleo Park · Seoul</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="plane-fly" id="planeFly" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M58 6 L4 28 L26 36 Z" fill="#FFFFFF" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M58 6 L26 36 L34 56 Z" fill="#E8F0FF" stroke="#0047FF" stroke-width="2.4" stroke-linejoin="round"/>
-            <path d="M58 6 L26 36" stroke="#0047FF" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-      </div>
-      <div class="env-actions" id="envActions" hidden>
-        <a id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail</a>
-        <button type="button" id="envCopy">Copy</button>
-        <button type="button" id="envRewrite">Write again</button>
-      </div>
-    </section>
-
     <footer class="foot">
       <span>© 2026 CLEO PARK</span>
       <span class="foot-links">
@@ -421,22 +582,7 @@ body.bp-on .blueprint{opacity:1}
       </span>
     </footer>
   </div>
-</div>
-
-<div class="ruler" aria-hidden="true">
-  <span class="ruler-num" id="rulerNum">00 / 09</span>
-  <span class="ruler-track" id="rulerTrack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-</div>
-
-<div class="blueprint" id="blueprint" aria-hidden="true">
-  <div class="bp-grid"></div>
-  <div class="bp-x"></div>
-  <div class="bp-y"></div>
-  <span class="bp-corner tl"></span><span class="bp-corner tr"></span><span class="bp-corner bl"></span><span class="bp-corner br"></span>
-  <span class="bp-regmark"></span>
-  <span class="bp-coord" id="bpCoord">X 000 · Y 000</span>
-  <span class="bp-label">REGISTRATION LAYER — 100%</span>
-</div>
+</section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close image viewer">×</button>
@@ -564,9 +710,9 @@ const PERSPECTIVES = [
 ];
 
 /* ================= STATE ================= */
-const state = {open:null};
+const state = {open:null, view:"opening", chapter:0};
 const krOn = {};
-let persp=0, mood=0, bpLocked=false, bpTimer=0, copyTimer=0, moodToast=document.getElementById("moodToast");
+let persp=0, copyTimer=0;
 let contactState="form";
 const form={name:"",company:"",email:"",reason:""};
 
@@ -576,9 +722,8 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 const V3LIST=$("v3List"), heroSub=$("heroSub"),
       stage=$("stage"), sheetCard=$("sheetCard"), sheetLine=$("sheetLine"),
       envScene=$("envScene"), envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"),
-      envCopy=$("envCopy"), envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
-      rulerNum=$("rulerNum"), rulerTrack=$("rulerTrack"),
-      heroPills=$("heroPills"), stage1El=$("stage1"), brandTop=$("brandTop"), scrollProgress=$("scrollProgress"), planeFly=$("planeFly"),
+      envCopy=$("envCopy"), envRewrite=$("envRewrite"),
+      heroPills=$("heroPills"), scrollProgress=$("scrollProgress"),
       lightbox=$("lightbox"), lbImg=$("lbImg"), lbCap=$("lbCap"),
       lbCount=$("lbCount"), lbClose=$("lbClose");
 
@@ -593,10 +738,6 @@ function swapText(el, text){
     );
   }
 }
-
-try{
-  const m=localStorage.getItem("cleo-mood"); if(m!==null && MOODS[+m]) mood=+m;
-}catch(_){}
 
 /* ================= MASTHEAD / HERO ================= */
 function renderHero(){
@@ -635,16 +776,12 @@ function videoHtml(w){
     +'</div>';
 }
 
-function renderList(){
+function renderChapterList(works){
   const ids=PERSPECTIVES[persp].ids;
-  let lastCat="", chap=0, html="";
-  WORKS.forEach(function(w){
-    if(w.cat!==lastCat){
-      lastCat=w.cat; chap++;
-      html+='<li class="v3-group rv" id="chapter-'+chap+'" data-chapter="'+chap+'" aria-hidden="true"><i>'+String(chap).padStart(2,"0")+'</i><b>'+esc(w.cat)+'</b></li>';
-    }
+  let html="";
+  works.forEach(function(w){
     const isOpen=state.open===w.id, isHl=ids.indexOf(w.id)>=0, kr=!!krOn[w.id];
-    html+='<li class="v3-item'+(isOpen?' open':'')+(isHl?' hl':'')+' rv" data-id="'+w.id+'">'
+    html+='<li class="v3-item'+(isOpen?' open':'')+(isHl?' hl':'')+'" data-id="'+w.id+'">'
       +'<button class="v3-row" type="button" aria-expanded="'+(isOpen?'true':'false')+'" aria-controls="v3p-'+w.id+'">'
       +'<span class="v3-num">'+w.no+'</span>'
       +'<span class="v3-rtitle">'+esc(w.title)+'<i class="hl-dot" aria-hidden="true"></i></span>'
@@ -667,7 +804,7 @@ function renderList(){
       +'</div></div></div></div></li>';
   });
   V3LIST.innerHTML=html;
-  V3LIST.classList.toggle('has-open', !!state.open);
+  V3LIST.classList.toggle("has-open", !!state.open);
 }
 
 function toggleKr(li){
@@ -743,29 +880,11 @@ function closeLightbox(){
 lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLightbox(); });
 lightbox.addEventListener("click", function(){ closeLightbox(); });
 
-/* ================= CHAPTER PILLS ================= */
-/* ================= CHAPTER PILLS ================= */
+/* ================= CHAPTER CARDS (Home) ================= */
 heroPills.addEventListener("click", function(e){
   const b=e.target.closest(".gate-card"); if(!b) return;
-  const i=+b.dataset.chap;
-  if(persp!==i){ persp=i; applyPersp(true); }
-  const g=document.getElementById("chapter-"+(i+1));
-  if(g){
-    revealChapterNow(g);
-    g.scrollIntoView({behavior: reduceMQ.matches?"auto":"smooth", block:"start"});
-    setTimeout(function(){ if(window.__rvSweep) window.__rvSweep(); }, reduceMQ.matches?0:420);
-  }
+  applyRoute({view:"chapter", chapter:+b.dataset.chap}, {push:true});
 });
-function revealChapterNow(g){
-  let el=g, n=0;
-  while(el && !(n>0 && el.classList && el.classList.contains("v3-group"))){
-    if(el.classList && el.classList.contains("rv") && !el.classList.contains("rv-in")){
-      el.style.transitionDelay="";
-      el.classList.add("rv-in");
-    }
-    el=el.nextElementSibling; n++;
-  }
-}
 
 /* ================= GESTALT CONTACT: SENTENCE SHEET → ENVELOPE ================= */
 const FIELDS={
@@ -874,15 +993,13 @@ function setSheetInert(on){
     try{ sheetCard.inert = false; }catch(_){}
   }
 }
-function launchPlane(){
-  if(!planeFly || reduceMQ.matches) return;
-  const sr=stage.getBoundingClientRect();
-  planeFly.style.setProperty("--px", Math.round(sr.width*0.82)+"px");
-  planeFly.style.setProperty("--py", Math.round(-sr.height*0.55)+"px");
-  planeFly.classList.remove("fly"); void planeFly.offsetWidth; planeFly.classList.add("fly");
+let foldTimers=[];
+function clearFold(){
+  foldTimers.forEach(clearTimeout); foldTimers=[];
 }
 function showEnvelope(){
   stage.dataset.state="sent";
+  stage.dataset.phase="sent";
   envScene.hidden=false; envActions.hidden=false;
   const env=envScene.querySelector(".envelope");
   env.style.animation="none"; void env.offsetWidth; env.style.animation="";
@@ -890,22 +1007,42 @@ function showEnvelope(){
     setTimeout(function(){ envScene.scrollIntoView({block:"nearest",behavior:"smooth"}); }, 140);
   }
 }
+/* 3-phase slow origami sequence (~2.15s):
+   phase 1 (0–750ms) fold the entire sheet · phase 2 (750–1250ms) tuck into paper airplane
+   phase 3 (1250–2150ms) glide off-screen → sent card lands */
 function foldToEnvelope(){
   if(contactState==="sent") return;
   contactState="sent";
   updateEnvelope();
   setSheetInert(true);
-  clearTimeout(foldTimer);
+  clearFold();
   if(reduceMQ.matches){ showEnvelope(); return; }
-  launchPlane();
-  foldTimer=setTimeout(showEnvelope, 420);
+  stage.classList.remove("is-folding","is-plane","is-flight");
+  stage.dataset.state="fold";
+  stage.dataset.phase="fold";
+  void sheetCard.offsetWidth;
+  stage.classList.add("is-folding");
+  foldTimers.push(setTimeout(function(){
+    stage.dataset.state="plane";
+    stage.dataset.phase="plane";
+    stage.classList.add("is-plane");
+  }, 750));
+  foldTimers.push(setTimeout(function(){
+    stage.dataset.state="flight";
+    stage.dataset.phase="flight";
+    stage.classList.add("is-flight");
+  }, 1250));
+  foldTimers.push(setTimeout(function(){
+    showEnvelope();
+  }, 2150));
 }
 function rewriteSheet(){
   if(contactState!=="sent") return;
   contactState="form";
-  clearTimeout(foldTimer); foldTimer=0;
-  if(planeFly) planeFly.classList.remove("fly");
+  clearFold();
   stage.dataset.state="form";
+  stage.dataset.phase="form";
+  stage.classList.remove("is-folding","is-plane","is-flight");
   envScene.hidden=true; envActions.hidden=true;
   setSheetInert(false);
   sheetCard.classList.remove("unfold"); void sheetCard.offsetWidth; sheetCard.classList.add("unfold");
@@ -936,74 +1073,35 @@ window.addEventListener("resize", function(){
   renderContact._r=setTimeout(function(){ [].forEach.call(sheetLine.querySelectorAll("input"), fitInput); }, 160);
 });
 
-/* ================= MASTHEAD DOT EASTER EGG ================= */
-function applyMood(showToast){
-  const m=MOODS[mood], r=document.documentElement.style;
-  r.setProperty("--accent", m.hex);
-  r.setProperty("--accent-rgb", m.rgb);
-  try{ localStorage.setItem("cleo-mood", String(mood)); }catch(_){}
-  if(showToast && moodToast){
-    moodToast.textContent=m.name+" "+m.hex;
-    moodToast.classList.add("show");
-    clearTimeout(applyMood._t);
-    applyMood._t=setTimeout(()=>moodToast.classList.remove("show"), 1700);
-  }
-}
-function flashBlueprint(){
-  if(bpLocked) return;
-  document.body.classList.add("bp-on");
-  clearTimeout(bpTimer);
-  bpTimer=setTimeout(()=>{ if(!bpLocked) document.body.classList.remove("bp-on"); }, 2600);
-}
-function toggleBlueprintLock(){
-  bpLocked=!bpLocked;
-  clearTimeout(bpTimer);
-  document.body.classList.toggle("bp-on", bpLocked);
-}
-document.addEventListener("click", e=>{
-  const dot=e.target.closest("#accentDot"); if(!dot) return;
-  if(e.shiftKey){ toggleBlueprintLock(); return; }
-  mood=(mood+1)%MOODS.length;
-  applyMood(true);
-  flashBlueprint();
-});
-document.addEventListener("keydown", e=>{
+/* ================= GLOBAL KEYS · POINTER PARALLAX (opening) ================= */
+document.addEventListener("keydown", function(e){
   if(!lightbox.hidden){
     if(e.key==="Escape"){ closeLightbox(); return; }
     if(e.key==="Tab"){ e.preventDefault(); lbClose.focus(); return; }
   }
   if(e.key==="Escape" && state.open){
     state.open=null;
-    V3LIST.querySelectorAll(".v3-item").forEach(it=>{
+    V3LIST.querySelectorAll(".v3-item").forEach(function(it){
       it.classList.remove("open");
       it.querySelector(".v3-row").setAttribute("aria-expanded","false");
     });
     V3LIST.classList.remove("has-open");
+    updateProgress();
     return;
   }
-  if((e.key==="g"||e.key==="G") && !e.metaKey && !e.ctrlKey && !e.altKey){
-    const t=e.target;
-    if(t && (t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable)) return;
-    toggleBlueprintLock();
+  if(e.key==="Enter" && state.view==="opening" && e.target===document.body){
+    applyRoute({view:"home"}, {push:true});
   }
 });
-window.addEventListener("pointermove", e=>{
-  blueprint.style.setProperty("--mx", e.clientX+"px");
-  blueprint.style.setProperty("--my", e.clientY+"px");
-  bpCoord.textContent="X "+String(Math.round(e.clientX)).padStart(3,"0")+" · Y "+String(Math.round(e.clientY)).padStart(3,"0");
-  if(stage1El){
-    const nx=(e.clientX/(window.innerWidth||1)-.5)*2, ny=(e.clientY/(window.innerHeight||1)-.5)*2;
-    stage1El.style.setProperty("--hx", nx.toFixed(3));
-    stage1El.style.setProperty("--hy", ny.toFixed(3));
-  }
+window.addEventListener("pointermove", function(e){
+  if(state.view!=="opening" || reduceMQ.matches) return;
+  if(!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const nx=(e.clientX/(window.innerWidth||1)-.5)*2, ny=(e.clientY/(window.innerHeight||1)-.5)*2;
+  views.opening.style.setProperty("--hx", nx.toFixed(3));
+  views.opening.style.setProperty("--hy", ny.toFixed(3));
 }, {passive:true});
 
-/* ================= RENDER ================= */
-function renderAll(){
-  renderHero();
-  renderList();
-  renderContact();
-}
+/* ================= RENDER · PERSPECTIVE ================= */
 function applyPersp(animate){
   const p=PERSPECTIVES[persp];
   const pt=$("heroPerspText");
@@ -1022,95 +1120,251 @@ heroSub.addEventListener("click", function(e){
   persp=(persp+1)%PERSPECTIVES.length;
   applyPersp(true);
 });
+
+/* ================= CHAPTER RENDER ================= */
+const SHORTS=["Film","Global","Games"];
+const views={
+  opening:$("viewOpening"), home:$("viewHome"), chapter:$("viewChapter"), contact:$("viewContact")
+};
+const chNo=$("chNo"), chEyebrow=$("chEyebrow"), chTitle=$("chTitle"), chCount=$("chCount"),
+      chSwitch=$("chSwitch"), chPrev=$("chPrev"), chNext=$("chNext"), chapterBody=$("chapterBody");
+
+function renderChapter(){
+  const i=state.chapter, c=CHAPTERS[i];
+  const works=WORKS.filter(function(w){ return w.cat===c.cat; });
+  chNo.textContent=String(i+1).padStart(2,"0");
+  chEyebrow.textContent="CHAPTER "+String(i+1).padStart(2,"0")+" / "+String(CHAPTERS.length).padStart(2,"0");
+  chTitle.textContent=c.label.toUpperCase();
+  chCount.textContent=String(works.length).padStart(2,"0")+" "+(works.length===1?"WORK":"WORKS");
+  chSwitch.innerHTML=CHAPTERS.map(function(cc,k){
+    return '<button type="button" class="ch-pill" data-chapgo="'+k+'" aria-current="'+(k===i?"true":"false")+'" aria-label="Chapter '+String(k+1).padStart(2,"0")+' — '+esc(SHORTS[k])+'"><span class="ch-num" aria-hidden="true">'+String(k+1).padStart(2,"0")+'</span><span class="ch-word">'+SHORTS[k]+'</span></button>';
+  }).join("");
+  const pi=(i+CHAPTERS.length-1)%CHAPTERS.length, ni=(i+1)%CHAPTERS.length;
+  chPrev.dataset.chapgo=String(pi);
+  chNext.dataset.chapgo=String(ni);
+  chPrev.innerHTML='<span class="ar" aria-hidden="true">←</span> '+String(pi+1).padStart(2,"0")+' '+esc(CHAPTERS[pi].label.toUpperCase());
+  chNext.innerHTML=String(ni+1).padStart(2,"0")+' '+esc(CHAPTERS[ni].label.toUpperCase())+' <span class="ar" aria-hidden="true">→</span>';
+  renderChapterList(works);
+  document.title="Cleo Park — "+c.label;
+}
+chSwitch.addEventListener("click", function(e){
+  const b=e.target.closest("[data-chapgo]"); if(!b) return;
+  applyRoute({view:"chapter", chapter:+b.dataset.chapgo}, {push:true});
+});
+chPrev.addEventListener("click", function(){
+  applyRoute({view:"chapter", chapter:+chPrev.dataset.chapgo}, {push:true});
+});
+chNext.addEventListener("click", function(){
+  applyRoute({view:"chapter", chapter:+chNext.dataset.chapgo}, {push:true});
+});
+
+/* ================= 4-SCREEN VIEW ROUTER (hash history) ================= */
+let current={view:"opening", chapter:0};
+let switching=false, unspoolTimer=0, retryTimer=0;
+
+function hashFor(view, chapter){
+  if(view==="opening") return "#opening";
+  if(view==="home") return "#home";
+  if(view==="chapter") return "#chapter/"+(chapter+1);
+  return "#contact";
+}
+function readHash(){
+  const raw=decodeURIComponent((location.hash||"").replace(/^#\/?/,"")).trim().toLowerCase();
+  if(!raw || raw==="opening" || raw==="enter") return {view:"opening", chapter:0};
+  if(raw==="home" || raw==="index") return {view:"home", chapter:0};
+  if(raw==="contact") return {view:"contact", chapter:0};
+  const m=raw.match(/^chapter\/(.+)$/);
+  if(m){
+    const k=m[1];
+    let idx=CHAPTERS.findIndex(function(c,i){
+      return k===String(i+1) || k===String(i+1).padStart(2,"0") || k===SHORTS[i].toLowerCase() || k===c.cat.toLowerCase();
+    });
+    if(idx<0) idx=0;
+    return {view:"chapter", chapter:idx};
+  }
+  return {view:"opening", chapter:0};
+}
+function lockFor(view){
+  document.documentElement.classList.toggle("view-locked", view==="opening" || view==="home");
+}
+function revealView(name){
+  Object.keys(views).forEach(function(k){
+    views[k].hidden = k!==name;
+    views[k].classList.toggle("is-active", k===name);
+  });
+  lockFor(name);
+  window.scrollTo(0,0);
+  if(scrollProgress) scrollProgress.style.transform="scaleX(0)";
+  if(name!=="chapter") document.title="Cleo Park — Portfolio";
+  updateProgress();
+}
+function enterAnim(el){
+  if(reduceMQ.matches || !el.animate) return;
+  el.animate(
+    [{opacity:0, transform:"translateY(18px)"},{opacity:1, transform:"none"}],
+    {duration:340, easing:"cubic-bezier(.22,1,.36,1)"}
+  );
+}
+function playRibbonIn(){
+  if(reduceMQ.matches) return;
+  views.opening.classList.remove("entering");
+  void views.opening.offsetWidth;
+  views.opening.classList.add("entering");
+}
+views.opening.addEventListener("animationend", function(e){
+  if(e.target && e.target.closest && e.target.closest(".op-enter")) views.opening.classList.remove("entering");
+});
+
+function routeTransition(prev, next){
+  clearTimeout(unspoolTimer);
+  const pv=views[prev.view], nv=views[next.view];
+  switching=true;
+
+  /* Opening → Home : "촤라락" unspooling ribbon, Home glides into focus */
+  if(prev.view==="opening" && next.view==="home"){
+    if(reduceMQ.matches){ revealView("home"); switching=false; return; }
+    views.chapter.hidden=true; views.contact.hidden=true;
+    views.home.hidden=false; views.home.classList.add("is-active");
+    lockFor("home");
+    window.scrollTo(0,0);
+    views.opening.classList.remove("entering","unspool");
+    void views.opening.offsetWidth;
+    views.opening.classList.add("unspool");
+    enterAnim(views.home);
+    unspoolTimer=setTimeout(function(){
+      views.opening.hidden=true;
+      views.opening.classList.remove("unspool");
+      switching=false;
+    }, 560);
+    return;
+  }
+
+  /* Anything → Opening : ribbon returns from the side */
+  if(next.view==="opening"){
+    Object.keys(views).forEach(function(k){
+      views[k].hidden = k!=="opening";
+      views[k].classList.remove("is-active");
+    });
+    views.opening.hidden=false;
+    views.opening.classList.add("is-active");
+    lockFor("opening");
+    window.scrollTo(0,0);
+    playRibbonIn();
+    switching=false;
+    return;
+  }
+
+  /* Standard: quick fade out, then rise-in (opacity + translateY 18px→0, 340ms) */
+  if(reduceMQ.matches || !pv.animate){ revealView(next.view); enterAnim(nv); switching=false; return; }
+  let done=false;
+  const out=pv.animate(
+    [{opacity:1, transform:"translateY(0)"},{opacity:0, transform:"translateY(-10px)"}],
+    {duration:170, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards"}
+  );
+  const finish=function(){
+    if(done) return; done=true;
+    try{ out.cancel(); }catch(_){}
+    revealView(next.view);
+    enterAnim(nv);
+    switching=false;
+  };
+  out.onfinish=finish;
+  setTimeout(finish, 260);
+}
+
+function switchChapter(idx){
+  if(idx===state.chapter) return;
+  state.chapter=idx;
+  state.open=null;
+  current={view:"chapter", chapter:idx};
+  renderChapter();
+  window.scrollTo(0,0);
+  if(scrollProgress) scrollProgress.style.transform="scaleX(0)";
+  updateProgress();
+  if(reduceMQ.matches || !chapterBody.animate) return;
+  chapterBody.animate(
+    [{opacity:0, transform:"translateY(18px)"},{opacity:1, transform:"none"}],
+    {duration:340, easing:"cubic-bezier(.22,1,.36,1)"}
+  );
+}
+
+function applyRoute(target, opts){
+  opts=opts||{};
+  const next={view:target.view||"opening", chapter:target.chapter!=null?+target.chapter:0};
+  if(opts.push!==false){
+    const h=hashFor(next.view, next.chapter);
+    if(location.hash!==h){
+      try{ history.pushState({view:next.view, chapter:next.chapter}, "", h); }
+      catch(_){ location.hash=h; }
+    }
+  }
+  if(current.view===next.view){
+    if(next.view==="chapter" && current.chapter!==next.chapter){ switchChapter(next.chapter); }
+    return;
+  }
+  if(switching){
+    clearTimeout(retryTimer);
+    retryTimer=setTimeout(function(){ applyRoute(next, {push:false}); }, 140);
+    return;
+  }
+  const prev={view:current.view, chapter:current.chapter};
+  current={view:next.view, chapter:next.chapter};
+  state.view=next.view;
+  if(next.view==="chapter"){
+    state.chapter=next.chapter;
+    state.open=null;
+    renderChapter();
+  }
+  routeTransition(prev, next);
+}
+function onLocationChange(){
+  applyRoute(readHash(), {push:false});
+}
+window.addEventListener("popstate", onLocationChange);
+window.addEventListener("hashchange", onLocationChange);
+
+/* nav wiring */
+$("homeBrand").addEventListener("click", function(){ applyRoute({view:"opening"}, {push:true}); });
+$("ctBrand").addEventListener("click", function(){ applyRoute({view:"opening"}, {push:true}); });
+$("homeContact").addEventListener("click", function(){ applyRoute({view:"contact"}, {push:true}); });
+$("homeContactFoot").addEventListener("click", function(){ applyRoute({view:"contact"}, {push:true}); });
+$("chBack").addEventListener("click", function(){ applyRoute({view:"home"}, {push:true}); });
+$("ctBack").addEventListener("click", function(){ applyRoute({view:"home"}, {push:true}); });
+$("chContact").addEventListener("click", function(){ applyRoute({view:"contact"}, {push:true}); });
+$("chFootContact").addEventListener("click", function(){ applyRoute({view:"contact"}, {push:true}); });
+views.opening.addEventListener("click", function(){
+  if(switching || views.opening.classList.contains("unspool")) return;
+  applyRoute({view:"home"}, {push:true});
+});
+
+/* ================= SCROLL PROGRESS ================= */
 let progRaf=0;
 function updateProgress(){
   const doc=document.documentElement;
   const max=Math.max(1, doc.scrollHeight - window.innerHeight);
   const p=Math.max(0, Math.min(1, (window.scrollY||doc.scrollTop||0) / max));
   if(scrollProgress) scrollProgress.style.transform="scaleX("+p.toFixed(4)+")";
-  const frame=Math.min(9, Math.round(p*9));
-  if(rulerNum) rulerNum.textContent=String(frame).padStart(2,"0")+" / 09";
-  if(rulerTrack){ const ticks=rulerTrack.children; for(let i=0;i<ticks.length;i++) ticks[i].classList.toggle("on", i<frame); }
-  if(window.__rvSweep) window.__rvSweep();
 }
 function onScrollProgress(){
   if(progRaf) return;
   progRaf=requestAnimationFrame(function(){ progRaf=0; updateProgress(); });
 }
 
-/* ================= CLEAN WHITE ENTRY · 0.5s FADE-IN ================= */
-let gateTimers=[];
-function revealStage1(){
-  gateTimers.forEach(clearTimeout); gateTimers=[];
-  stage1El.classList.add("is-live");
-  const cards=heroPills.querySelectorAll(".gate-card");
-  [].forEach.call(cards, function(c,i){
-    if(reduceMQ.matches){ c.classList.add("in"); return; }
-    gateTimers.push(setTimeout(function(){ c.classList.add("in"); }, i*70));
-  });
-}
-if(brandTop) brandTop.addEventListener("click", function(){
-  window.scrollTo({top:0, left:0, behavior: reduceMQ.matches ? "auto" : "smooth"});
-});
-
-/* ================= SCROLL REVEAL (STAGE 2 / 3) ================= */
-let rvIO=null;
-function setupReveal(){
-  const targets=[].slice.call(document.querySelectorAll(".rv"));
-  if(!("IntersectionObserver" in window)){
-    targets.forEach(function(el){ el.classList.remove("rv","rv-in"); });
-    window.__rvSweep=function(){};
-    return;
-  }
-  const finish=function(el){
-    if(el.__rvDone) return;
-    el.__rvDone=true;
-    el.style.transitionDelay="";
-    el.classList.remove("rv","rv-in");
-  };
-  const reveal=function(el, delay){
-    if(el.classList.contains("rv-in") || el.__rvDone) return;
-    el.style.transitionDelay = delay ? delay+"ms" : "";
-    el.classList.add("rv-in");
-    let done=false;
-    const onEnd=function(ev){
-      if(ev.target!==el || done) return;
-      done=true; el.removeEventListener("transitionend", onEnd); finish(el);
-    };
-    el.addEventListener("transitionend", onEnd);
-    setTimeout(function(){ if(!done){ done=true; el.removeEventListener("transitionend", onEnd); finish(el); } }, 520 + (delay||0));
-  };
-  rvIO = new IntersectionObserver(function(entries){
-    let n=0;
-    entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      rvIO.unobserve(en.target);
-      reveal(en.target, Math.min(n*70, 350));
-      n++;
-    });
-  }, {root:null, rootMargin:"0px 0px 12% 0px", threshold:0.01});
-  targets.forEach(function(el){ rvIO.observe(el); });
-  window.__rvSweep=function(){
-    const vh=window.innerHeight || document.documentElement.clientHeight;
-    document.querySelectorAll(".rv:not(.rv-in)").forEach(function(el){
-      const r=el.getBoundingClientRect();
-      if(r.top < vh*0.94 && r.bottom > -40){
-        if(rvIO) rvIO.unobserve(el);
-        reveal(el, 0);
-      }
-    });
-  };
-}
-
 /* ================= INIT ================= */
 if("scrollRestoration" in history){ try{ history.scrollRestoration="manual"; }catch(_){} }
-window.scrollTo(0,0);
-applyMood(false);
-renderAll();
+renderHero();
 applyPersp(false);
-setupReveal();
+renderContact();
+(function initRoute(){
+  const t=readHash();
+  current={view:t.view, chapter:t.chapter};
+  state.view=t.view;
+  if(t.view==="chapter"){ state.chapter=t.chapter; state.open=null; renderChapter(); }
+  revealView(t.view);
+  if(t.view==="opening") playRibbonIn();
+  if(t.view==="home" || t.view==="contact") enterAnim(views[t.view]);
+})();
 updateProgress();
-requestAnimationFrame(function(){ requestAnimationFrame(revealStage1); });
 window.addEventListener("scroll", onScrollProgress, {passive:true});
 window.addEventListener("resize", onScrollProgress);
 window.addEventListener("load", updateProgress);
