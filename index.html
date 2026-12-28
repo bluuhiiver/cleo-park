@@ -126,9 +126,6 @@ h1,h2,h3,h4,p{margin:0}
 .v3-item.open .v3-arrow{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
 .v3-item.open .v3-row:hover .v3-arrow{transform:rotate(135deg)}
 .spec{position:relative}
-.stamp{position:absolute;right:0;top:-4px;z-index:2;display:inline-block;padding:5px 10px;border:2px solid var(--accent);border-radius:6px;outline:1.5px solid var(--accent);outline-offset:2px;background:rgba(255,255,255,.84);color:var(--accent);font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-7deg);opacity:0;pointer-events:none;transition:color .4s,border-color .4s,outline-color .4s}
-.v3-item.open .stamp{animation:stampIn .6s cubic-bezier(.2,.8,.2,1) .22s both}
-@keyframes stampIn{0%{opacity:0;transform:rotate(-18deg) scale(2.2)}58%{opacity:.95;transform:rotate(-5deg) scale(.92)}78%{transform:rotate(-8deg) scale(1.05)}100%{opacity:.95;transform:rotate(-7deg) scale(1)}}
 .ticket{cursor:pointer;text-align:left;transition:transform .2s,background .25s,border-color .25s,box-shadow .25s}
 .ticket:hover{border-color:var(--accent)}
 .ticket:active{transform:scale(.94) rotate(-1deg)}
@@ -436,7 +433,6 @@ function renderList(){
       +'<span class="v3-arrow" aria-hidden="true">+</span>'
       +'</button>'
       +'<div class="v3-panel" id="v3p-'+w.id+'"><div class="v3-panelin"><div class="v3-panelbody"><div class="spec">'
-      +  '<span class="stamp" aria-hidden="true">'+esc(STAMPS[w.id]||"")+'</span>'
       +  '<div class="spec-rail"><span class="spec-bignum" aria-hidden="true">'+w.no+'</span><span class="spec-code">'+w.code+' · '+w.cat.toUpperCase()+'</span></div>'
       +  '<div class="spec-main">'
       +    '<div class="spec-cap"><p class="spec-lead'+(kr?' is-kr':'')+'">'+esc(kr?w.sub:w.lead)+'</p>'
