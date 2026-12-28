@@ -56,41 +56,33 @@ h1,h2,h3,h4,p{margin:0}
 .replay-btn{font:inherit;letter-spacing:inherit;text-transform:inherit;color:#7a7a7a;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
 .replay-btn:hover{color:var(--accent);border-color:var(--accent)}
 
-/* ============ stage 0 · screening room + clapperboard slate ============ */
-.curtain{position:fixed;inset:0;z-index:950;height:100vh;height:100svh;min-height:100svh;background:#08090B;color:#fff;overflow:hidden;isolation:isolate;touch-action:none;clip-path:inset(0 0 0 0);opacity:1;transition:clip-path .46s cubic-bezier(.76,0,.24,1);will-change:clip-path;cursor:pointer;user-select:none;-webkit-user-select:none}
+/* ============ stage 0 · A24 35mm film leader countdown ============ */
+.curtain{position:fixed;inset:0;z-index:950;height:100vh;height:100svh;min-height:100svh;background:#0A0A0C;color:#fff;overflow:hidden;isolation:isolate;touch-action:none;clip-path:inset(0 0 0 0);opacity:1;transition:clip-path .44s cubic-bezier(.76,0,.24,1);will-change:clip-path;cursor:pointer;user-select:none;-webkit-user-select:none}
 body.curtain-open .curtain{clip-path:inset(0 0 100% 0);pointer-events:none}
-.sc-reel{position:absolute;inset:-3%;z-index:0;pointer-events:none}
-.sc-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(100%) contrast(1.08);transition:opacity 1.05s cubic-bezier(.4,0,.2,1)}
-.sc-still.is-on{opacity:.2}
-.sc-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 74% 68% at 50% 46%,rgba(8,9,11,.22) 0%,rgba(8,9,11,.76) 60%,#08090B 100%)}
-.sc-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
-.sc-hud{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(22px + env(safe-area-inset-top)) clamp(18px,4.5vw,52px) 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.58);line-height:1}
-.sc-hud-tr{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sc-rec{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3B7CFF;box-shadow:0 0 10px rgba(59,124,255,.85);animation:scRec 1.5s ease-in-out infinite}
-.sc-sep{opacity:.4}
-@keyframes scRec{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
-.sc-slatewrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:80px 18px 76px;pointer-events:none}
-.slate{position:relative;width:min(460px,86vw);margin-top:56px;padding:clamp(20px,3.4vw,30px) clamp(20px,3.4vw,30px) clamp(8px,1.2vw,12px);background:rgba(13,15,19,.92);border:1px solid rgba(255,255,255,.22);border-radius:4px;box-shadow:0 30px 80px -24px rgba(0,0,0,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform-origin:50% 100%}
-.slate-rivet{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#0047FF;border:2px solid #f4f5f7;box-shadow:0 0 0 1px rgba(0,0,0,.65);z-index:3}
-.slate-stick{position:absolute;left:-1px;right:-1px;bottom:100%;height:clamp(26px,5.2vw,34px);z-index:1;transform-origin:left bottom;transform:rotate(var(--stick-angle,-14deg));border:1px solid rgba(255,255,255,.22);border-bottom:0;border-radius:3px 3px 0 0;background:repeating-linear-gradient(115deg,#f2f3f5 0 13px,#0a0b0d 13px 26px);box-shadow:0 8px 22px -8px rgba(0,0,0,.8);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
-.slate-cobalt{position:absolute;top:0;bottom:0;left:66%;width:13px;background:#0047FF;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
-.curtain.is-clapping .slate-stick{transform:rotate(0deg);transition:transform 130ms cubic-bezier(.55,.055,.675,.19)}
-.curtain.is-clapping .slate{animation:slateImpact .24s cubic-bezier(.2,.8,.2,1) 112ms}
-@keyframes slateImpact{0%{transform:translateY(0)}28%{transform:translateY(2.5px)}62%{transform:translateY(-1.2px)}100%{transform:translateY(0)}}
-.slate-label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:4px}
-.slate-title{margin:0 0 clamp(16px,2.8vw,24px);font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,68px);line-height:.98;letter-spacing:-.015em;color:#fff}
-.slate-title i{font-style:normal;color:#0047FF}
-.slate-rows{margin:0;border-top:1px solid rgba(255,255,255,.14)}
-.slate-row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.slate-row:last-child{border-bottom:0;padding-bottom:14px}
-.slate-row dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.46);white-space:nowrap}
-.slate-row dd{margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88);text-align:right}
-.slate-row dd b{font-weight:500;color:#3B7CFF;font-variant-numeric:tabular-nums}
-.sc-cue{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;margin:0;font-family:var(--mono);font-size:clamp(8.5px,2.4vw,10px);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.58);white-space:nowrap;pointer-events:none;animation:scCue 2.6s ease-in-out infinite}
-@keyframes scCue{0%,100%{opacity:.4}50%{opacity:.95}}
-.sc-flash{position:fixed;inset:0;z-index:960;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#ffffff 0%,rgba(236,243,255,.94) 54%,rgba(59,124,255,.78) 100%);box-shadow:inset 0 0 140px rgba(0,71,255,.6)}
-.sc-flash.is-on{animation:clapFlash .17s ease-out forwards}
-@keyframes clapFlash{0%{opacity:.88}100%{opacity:0}}
+.ld-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+.ld-cross{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ld-cross::before,.ld-cross::after{content:"";position:absolute;background:rgba(255,255,255,.14)}
+.ld-cross::before{left:0;right:0;top:50%;height:1px;margin-top:-.5px}
+.ld-cross::after{top:0;bottom:0;left:50%;width:1px;margin-left:-.5px}
+.ld-dialwrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ld-dial{position:relative;width:min(320px,72vw);aspect-ratio:1/1}
+.ld-svg{display:block;width:100%;height:100%;overflow:visible}
+.ld-ring{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.ld-tick{stroke:rgba(255,255,255,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.ld-dot{fill:#0047FF}
+.ld-sweep{transform-box:view-box;transform-origin:160px 160px;will-change:transform}
+.ld-sweep-line{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.ld-sweep-wedge{fill:#0047FF;opacity:.42}
+.ld-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:.06em;font-family:var(--serif);font-weight:400;font-size:clamp(110px,24vw,170px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums;color:#fff;text-align:center;transform-origin:50% 50%}
+.ld-num.is-snap{animation:ldSnap .2s cubic-bezier(.2,.8,.25,1)}
+@keyframes ldSnap{0%{transform:scale(1.12);opacity:.88}100%{transform:scale(1);opacity:1}}
+.ld-corner{position:absolute;z-index:5;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);line-height:1;pointer-events:none;white-space:nowrap}
+.ld-tl{top:calc(22px + env(safe-area-inset-top));left:clamp(18px,4.5vw,48px)}
+.ld-tr{top:calc(22px + env(safe-area-inset-top));right:clamp(18px,4.5vw,48px)}
+.ld-skip{left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);letter-spacing:.24em}
+.sc-flash{position:fixed;inset:0;z-index:960;pointer-events:none;opacity:0;background:#fff}
+.sc-flash.is-on{animation:ldFlash .12s linear forwards}
+@keyframes ldFlash{0%{opacity:1}100%{opacity:0}}
 
 /* ============ stage 1 · statement / chapter deck ============ */
 .stage1{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:92svh;padding:clamp(40px,7vw,96px) 0 clamp(30px,5vw,56px)}
@@ -350,7 +342,7 @@ body.bp-on .blueprint{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
-  .sc-rec,.sc-cue{animation:none !important}
+  .ld-num.is-snap{animation:none !important}
   .stage1-statement,.gate-card,.rv{opacity:1 !important;transform:none !important;filter:none !important}
 }
 .noscript{border:1px solid var(--ink);padding:16px;margin:24px 0;font-size:13px;line-height:1.7}
@@ -361,35 +353,28 @@ body.bp-on .blueprint{opacity:1}
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- Stage 0 · screening room + clapperboard slate -->
-<section class="curtain" id="curtain" aria-label="Opening — clap the slate to enter">
-  <div class="sc-reel" id="scReel" aria-hidden="true">
-    <img class="sc-still is-on" src="assets/alien-still.jpg" alt="" decoding="async">
-    <img class="sc-still" src="assets/horizon-still-1.jpg" alt="" decoding="async">
-    <img class="sc-still" src="assets/riiff-interview.jpg" alt="" decoding="async">
-    <img class="sc-still" src="assets/gujiff-c-and-d.jpg" alt="" decoding="async">
-    <img class="sc-still" src="assets/gujiff-lucky-process.jpg" alt="" decoding="async">
-  </div>
-  <div class="sc-vignette" aria-hidden="true"></div>
-  <div class="sc-grain" aria-hidden="true"></div>
-  <div class="sc-hud">
-    <span class="sc-hud-tl">CLEO PARK · REEL 09</span>
-    <span class="sc-hud-tr"><i class="sc-rec" aria-hidden="true"></i><span id="scTc">00:00:00:00</span><span class="sc-sep" aria-hidden="true">·</span><span>SEOUL</span></span>
-  </div>
-  <div class="sc-slatewrap">
-    <div class="slate" id="slate">
-      <div class="slate-rivet" aria-hidden="true"></div>
-      <div class="slate-stick" id="slateStick" aria-hidden="true"><span class="slate-cobalt"></span></div>
-      <span class="slate-label">PRODUCTION</span>
-      <h1 class="slate-title">Cleo Park<i>.</i></h1>
-      <dl class="slate-rows">
-        <div class="slate-row"><dt>ROLE</dt><dd>Film · Global · Games</dd></div>
-        <div class="slate-row"><dt>SCENE / TAKE</dt><dd><b id="scScene">01</b> / 09</dd></div>
-        <div class="slate-row"><dt>LANG</dt><dd>EN · CN · FR</dd></div>
-      </dl>
+<!-- Stage 0 · A24 35mm film leader countdown -->
+<section class="curtain" id="curtain" aria-label="Opening — 35mm film leader countdown">
+  <div class="ld-grain" aria-hidden="true"></div>
+  <div class="ld-cross" aria-hidden="true"></div>
+  <div class="ld-dialwrap" aria-hidden="true">
+    <div class="ld-dial">
+      <svg class="ld-svg" viewBox="0 0 320 320" focusable="false" aria-hidden="true">
+        <circle class="ld-ring" cx="160" cy="160" r="140"></circle>
+        <circle class="ld-ring" cx="160" cy="160" r="108"></circle>
+        <line class="ld-tick" x1="160" y1="20" x2="160" y2="8"></line>
+        <circle class="ld-dot" cx="160" cy="8" r="2.5"></circle>
+        <g class="ld-sweep" id="ldSweep">
+          <path class="ld-sweep-wedge" d="M160 160 L160 52 A108 108 0 0 0 71.5 98.1 Z"></path>
+          <line class="ld-sweep-line" x1="160" y1="160" x2="160" y2="52"></line>
+        </g>
+      </svg>
+      <div class="ld-num" id="ldNum">5</div>
     </div>
   </div>
-  <p class="sc-cue" id="scCue">Tap, scroll or press Enter to clap</p>
+  <span class="ld-corner ld-tl" aria-hidden="true">CLEO PARK</span>
+  <span class="ld-corner ld-tr" aria-hidden="true">SEOUL · 2026</span>
+  <span class="ld-corner ld-skip" aria-hidden="true">TAP OR SCROLL TO SKIP</span>
 </section>
 <div class="sc-flash" id="scFlash" aria-hidden="true"></div>
 <div class="cut-flash" id="cutFlash" aria-hidden="true"></div>
@@ -625,7 +610,7 @@ const V3LIST=$("v3List"), heroSub=$("heroSub"),
       envScene=$("envScene"), envTitle=$("envTitle"), envActions=$("envActions"), envMailto=$("envMailto"),
       envCopy=$("envCopy"), envRewrite=$("envRewrite"), blueprint=$("blueprint"), bpCoord=$("bpCoord"),
       rulerNum=$("rulerNum"), rulerTrack=$("rulerTrack"),
-      heroPills=$("heroPills"), scReel=$("scReel"), scTc=$("scTc"), scScene=$("scScene"), scFlash=$("scFlash"), cutFlash=$("cutFlash"),
+      heroPills=$("heroPills"), scFlash=$("scFlash"), cutFlash=$("cutFlash"), ldNumEl=$("ldNum"), ldSweepEl=$("ldSweep"),
       curtainEl=$("curtain"), pageEl=$("page"), stage1El=$("stage1"),
       brandReplay=$("brandReplay"), replayOpening=$("replayOpening"), scrollProgress=$("scrollProgress"),
       lightbox=$("lightbox"), lbImg=$("lbImg"), lbCap=$("lbCap"),
@@ -792,80 +777,54 @@ function closeLightbox(){
 lbClose.addEventListener("click", function(e){ e.stopPropagation(); closeLightbox(); });
 lightbox.addEventListener("click", function(){ closeLightbox(); });
 
-/* ================= STAGE 0 · SCREENING ROOM / CLAPPERBOARD SLATE ================= */
-let scStills=[], scStillIdx=0, scAmbTimer=0, scTcRaf=0, scTcStart=0, scTcElapsed=0, scTcRunning=false;
-let isClapping=false, clapTimers=[], swipeStart=null;
-if(scReel) scStills=[].slice.call(scReel.querySelectorAll(".sc-still"));
-
-function scPad(n){ return String(n).padStart(2,"0"); }
-function scPaintTc(ms){
-  if(!scTc) return;
-  const tf=Math.floor(Math.max(0,ms)/1000*24);
-  scTc.textContent=scPad(Math.floor(tf/86400)%24)+":"+scPad(Math.floor(tf/1440)%60)+":"+scPad(Math.floor(tf/24)%60)+":"+scPad(tf%24);
-}
-function scTcFrame(now){
-  if(!scTcRunning) return;
-  scPaintTc(scTcElapsed+(now-scTcStart));
-  scTcRaf=requestAnimationFrame(scTcFrame);
-}
-function startTimecode(reset){
-  cancelAnimationFrame(scTcRaf); scTcRaf=0;
-  if(reset) scTcElapsed=0;
-  scTcRunning=!reduceMQ.matches;
-  scTcStart=performance.now();
-  scPaintTc(scTcElapsed);
-  if(scTcRunning) scTcRaf=requestAnimationFrame(scTcFrame);
-}
-function pauseTimecode(){
-  if(!scTcRunning) return;
-  scTcElapsed+=performance.now()-scTcStart;
-  scTcRunning=false;
-  cancelAnimationFrame(scTcRaf); scTcRaf=0;
-}
-function setStill(i){
-  if(!scStills.length) return;
-  i=((i%scStills.length)+scStills.length)%scStills.length;
-  scStillIdx=i;
-  scStills.forEach(function(el,n){ el.classList.toggle("is-on", n===i); });
-  if(scScene) scScene.textContent=scPad(i+1);
-}
-function resetAmbient(){
-  clearInterval(scAmbTimer); scAmbTimer=0;
-  if(reduceMQ.matches) return;
-  scAmbTimer=setInterval(function(){
-    if(!locked || isClapping) return;
-    setStill(scStillIdx+1);
-  }, 4000);
-}
-curtainEl.addEventListener("pointermove", function(e){
-  if(!locked || isClapping) return;
-  if(swipeStart && e.pointerId===swipeStart.id){
-    const sdx=e.clientX-swipeStart.x, sdy=e.clientY-swipeStart.y;
-    if(sdy < -14 && Math.abs(sdy) > Math.abs(sdx)){ swipeStart=null; clapSlate("swipe"); return; }
+/* ================= STAGE 0 · A24 35MM FILM LEADER COUNTDOWN ================= */
+let ldRunning=false, ldTimers=[], ldTimer=0, ldSweepAnim=null, ldSwipe=null;
+const LD_START=5, LD_BEAT=500;
+function ldPaint(n){
+  if(!ldNumEl) return;
+  ldNumEl.textContent=String(n);
+  if(!reduceMQ.matches){
+    ldNumEl.classList.remove("is-snap");
+    void ldNumEl.offsetWidth;
+    ldNumEl.classList.add("is-snap");
   }
-  if(e.pointerType==="mouse"){
-    const w=window.innerWidth||1;
-    const t=Math.max(0,Math.min(1,e.clientX/w));
-    curtainEl.style.setProperty("--stick-angle", (-18+8*t).toFixed(2)+"deg");
-    if(scStills.length){
-      const idx=Math.min(scStills.length-1, Math.floor(t*scStills.length));
-      if(idx!==scStillIdx){ setStill(idx); resetAmbient(); }
-    }
-  }
-},{passive:true});
+}
+function ldSpin(){
+  if(!ldSweepEl) return;
+  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
+  if(reduceMQ.matches || !ldSweepEl.animate) return;
+  ldSweepAnim=ldSweepEl.animate(
+    [{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],
+    {duration:LD_BEAT, easing:"linear", fill:"forwards"}
+  );
+}
+function startLeader(){
+  clearTimeout(ldTimer); ldTimer=0;
+  ldTimers.forEach(clearTimeout); ldTimers=[];
+  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
+  if(scFlash) scFlash.classList.remove("is-on");
+  ldRunning=true;
+  let n=LD_START;
+  ldPaint(n); ldSpin();
+  if(reduceMQ.matches){ ldTimer=setTimeout(function(){ endLeader("auto"); }, 300); return; }
+  const tick=function(){
+    n--;
+    if(n<=0){ endLeader("auto"); return; }
+    ldPaint(n); ldSpin();
+    ldTimer=setTimeout(tick, LD_BEAT);
+  };
+  ldTimer=setTimeout(tick, LD_BEAT);
+}
 curtainEl.addEventListener("pointerdown", function(e){
-  if(locked && e.pointerType!=="mouse") swipeStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+  if(locked) ldSwipe={x:e.clientX, y:e.clientY, id:e.pointerId};
 },{passive:true});
-curtainEl.addEventListener("pointerup", function(){ swipeStart=null; },{passive:true});
-curtainEl.addEventListener("pointercancel", function(){ swipeStart=null; },{passive:true});
-curtainEl.addEventListener("pointerleave", function(){
-  if(locked) curtainEl.style.removeProperty("--stick-angle");
+curtainEl.addEventListener("pointermove", function(e){
+  if(!locked || !ldSwipe || e.pointerId!==ldSwipe.id) return;
+  const dx=e.clientX-ldSwipe.x, dy=e.clientY-ldSwipe.y;
+  if(dy < -18 && Math.abs(dy) > Math.abs(dx)){ ldSwipe=null; endLeader("swipe"); }
 },{passive:true});
-if(reduceMQ.addEventListener){
-  reduceMQ.addEventListener("change", function(){
-    if(locked){ if(reduceMQ.matches){ clearInterval(scAmbTimer); scAmbTimer=0; } else resetAmbient(); }
-  });
-}
+curtainEl.addEventListener("pointerup", function(){ ldSwipe=null; },{passive:true});
+curtainEl.addEventListener("pointercancel", function(){ ldSwipe=null; },{passive:true});
 
 /* ================= CHAPTER PILLS ================= */
 /* ================= CHAPTER PILLS ================= */
@@ -1082,7 +1041,7 @@ document.addEventListener("keydown", e=>{
     const onDot = e.target && e.target.closest && e.target.closest("#accentDot");
     if(!onDot && (e.key===" "||e.key==="Spacebar"||e.key==="Enter"||e.key==="ArrowDown"||e.key==="PageDown")){
       e.preventDefault();
-      clapSlate("key");
+      endLeader("key");
     }
     return;
   }
@@ -1151,24 +1110,19 @@ function onScrollProgress(){
   progRaf=requestAnimationFrame(function(){ progRaf=0; updateProgress(); });
 }
 
-/* ================= OPENING CURTAIN · CLAP / LOCK / UNLOCK ================= */
+/* ================= OPENING CURTAIN · LEADER / LOCK / UNLOCK ================= */
 let locked=true, gateTimers=[];
-function clapSlate(reason){
-  if(!locked || isClapping) return;
-  isClapping=true;
-  clearInterval(scAmbTimer); scAmbTimer=0;
-  curtainEl.style.removeProperty("--stick-angle");
-  curtainEl.classList.add("is-clapping");
-  clapTimers.forEach(clearTimeout); clapTimers=[];
-  if(reduceMQ.matches){ finishClap(); isClapping=false; return; }
-  clapTimers.push(setTimeout(function(){
-    if(scFlash){ scFlash.classList.remove("is-on"); void scFlash.offsetWidth; scFlash.classList.add("is-on"); }
-  }, 130));
-  clapTimers.push(setTimeout(finishClap, 210));
-  clapTimers.push(setTimeout(function(){ isClapping=false; }, 700));
+function endLeader(reason){
+  if(!locked || !ldRunning) return;
+  ldRunning=false;
+  clearTimeout(ldTimer); ldTimer=0;
+  if(ldSweepAnim){ try{ ldSweepAnim.cancel(); }catch(_){} ldSweepAnim=null; }
+  ldTimers.forEach(clearTimeout); ldTimers=[];
+  if(reduceMQ.matches){ finishLeader(); return; }
+  if(scFlash){ scFlash.classList.remove("is-on"); void scFlash.offsetWidth; scFlash.classList.add("is-on"); }
+  ldTimers.push(setTimeout(finishLeader, 120));
 }
-function finishClap(){
-  pauseTimecode();
+function finishLeader(){
   locked=false;
   document.documentElement.classList.remove("is-locked");
   document.body.classList.remove("is-locked");
@@ -1180,30 +1134,29 @@ function finishClap(){
   revealStage1(reduceMQ.matches?0:380);
   updateProgress();
   setTimeout(function(){ if(window.__rvSweep) window.__rvSweep(); }, 460);
+  setTimeout(function(){ if(scFlash) scFlash.classList.remove("is-on"); }, 320);
 }
 function replayCurtain(){
   if(locked) return;
-  clapTimers.forEach(clearTimeout); clapTimers=[];
-  isClapping=false;
+  ldTimers.forEach(clearTimeout); ldTimers=[];
   window.scrollTo(0,0);
   resetStage1();
   locked=true;
   document.documentElement.classList.add("is-locked");
   document.body.classList.add("is-locked");
+  curtainEl.style.transition="none";
   document.body.classList.remove("curtain-open");
+  void curtainEl.offsetWidth;
+  curtainEl.style.transition="";
   pageEl.setAttribute("inert","");
   try{ pageEl.inert=true; }catch(_){}
   curtainEl.removeAttribute("aria-hidden");
   try{ curtainEl.inert=false; }catch(_){}
-  curtainEl.classList.remove("is-clapping");
-  curtainEl.style.removeProperty("--stick-angle");
   if(scFlash) scFlash.classList.remove("is-on");
   if(cutFlash) cutFlash.classList.remove("is-on");
-  swipeStart=null;
-  setStill(0);
-  startTimecode(true);
-  resetAmbient();
+  ldSwipe=null;
   updateProgress();
+  startLeader();
 }
 function revealStage1(delay){
   gateTimers.forEach(clearTimeout); gateTimers=[];
@@ -1223,12 +1176,12 @@ brandReplay.addEventListener("click", replayCurtain);
 replayOpening.addEventListener("click", replayCurtain);
 curtainEl.addEventListener("click", function(e){
   if(!locked) return;
-  clapSlate("click");
+  endLeader("click");
 });
 window.addEventListener("wheel", function(e){
   if(!locked) return;
   e.preventDefault();
-  clapSlate("wheel");
+  endLeader("wheel");
 },{passive:false});
 document.addEventListener("touchmove", function(e){
   if(!locked) return;
@@ -1291,9 +1244,7 @@ applyMood(false);
 renderAll();
 applyPersp(false);
 setupReveal();
-setStill(0);
-startTimecode(true);
-resetAmbient();
+startLeader();
 updateProgress();
 window.addEventListener("scroll", onScrollProgress, {passive:true});
 window.addEventListener("resize", onScrollProgress);
