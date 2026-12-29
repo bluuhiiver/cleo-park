@@ -37,7 +37,7 @@ body.nogl{background:#fff url(assets/sea-poster.jpg) bottom/100% 55% no-repeat f
 .nav i{font-style:normal;color:#c4c4c4;margin:0 .16em;transition:color .5s}
 .nav button:hover,.nav a:hover,.nav .on{color:var(--ink)}
 .nav .name{color:inherit}
-#dot{padding-right:.3em}#home{min-height:100svh}#fruit{position:fixed;left:0;top:0;border-radius:50%}
+#dot{padding-right:.3em}#home{min-height:100svh}
 .deep .nav{color:#fff}.deep .nav button,.deep .nav a{color:rgba(255,255,255,.72)}.deep .nav i{color:rgba(255,255,255,.4)}
 .deep .nav button:hover,.deep .nav a:hover,.deep .nav .on,.deep .nav .name{color:#fff}
 .turning .nav,.turning .nav *{transition:color .55s .75s!important}
@@ -110,7 +110,7 @@ body.paper{--blue:#1d46c6}
   <div><button data-go="contact">Contact</button><i>/</i><a href="assets/Cleo_Park_CV.pdf" target="_blank" rel="noopener">CV</a><i>/</i><button id="lang" aria-label="한국어로 보기">KR</button></div>
 </header>
 <main>
-  <section id="home" aria-label="Home"><button id="fruit" aria-label="Passionfruit"></button></section>
+  <section id="home" aria-label="Home"></section>
   <section id="list"><ol id="titles"></ol></section>
   <section id="work"></section>
   <section id="contact"></section>
@@ -238,7 +238,7 @@ const ROOM={film:"Film & Festival",growth:"Global & Growth",games:"Games"};
 /* ---------- sea ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf;uniform sampler2D Fz;uniform vec4 FP;uniform float SM,EN,DR,HX,FA;
+uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf;uniform float SM,EN,DR,HX;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
@@ -284,20 +284,12 @@ void main(){
  c=mix(c,vec3(.17,.31,.52),.34*exp(-y/9.));c+=vec3(.030,.055,.095)*exp(-y/95.)*(1.-night*.6);
  vec2 bp=px/R.y;float bb=bub(bp+3.7,41.,3.2)+.7*bub(bp+9.1,67.,4.2);c+=vec3(.30,.42,.58)*bb*EN*.35*smoothstep(6.,24.,y)*exp(-y/200.);
  c=mix(vec3(1.),c,smoothstep(-.8,.8,dp));
- /* one passionfruit, afloat */
- if(FA>.004){vec2 e=(px-FP.xy)/FP.z;float cs=cos(FP.w),sn=sin(FP.w);
-  float und=sf.x-px.y;
-  float sd=length(vec2(e.x,(px.y-sf.x)/FP.z*2.6+.55));c=mix(c,c*vec3(.35,.42,.55),FA*.75*smoothstep(1.35,.55,sd)*step(0.,und));
-  if(abs(e.x)<1.6&&abs(e.y)<1.6){vec2 q2=vec2(e.x*cs+e.y*sn,-e.x*sn+e.y*cs)/3.1+.5;vec4 t=texture2D(Fz,vec2(q2.x,1.-q2.y))*step(0.,q2.x)*step(q2.x,1.)*step(0.,q2.y)*step(q2.y,1.);
-   vec3 k=t.rgb/max(t.a,.004);k=pow(k,vec3(1.18))*vec3(.86,.80,.92);k*=mix(1.,.72,smoothstep(.55,-.35,e.y));
-   float v=und>0.?exp(-und/(FP.z*.16)):1.;k=mix(k,k*vec3(.45,.60,.90)+vec3(.01,.03,.08),step(0.,und));
-   c=mix(c,k,t.a*v*FA);c=mix(c,vec3(.62,.76,.92),t.a*FA*.28*exp(-pow((und-1.)/1.4,2.)));}}
  float gr=(h(px+fract(T)*91.)-.5)*.022;c+=gr*(1.-smoothstep(.85,1.,c.r));
  gl_FragColor=vec4(c,1.);}`;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sea=(function(){
   const cv=document.getElementById('sea'),gl=cv.getContext('webgl',{alpha:false,antialias:false});
-  const no={show:function(){},jump:function(){},surf:function(){return .5;},float:function(){},dunk:function(){},splash:function(){},level:function(){},deep:function(){},night:function(){}};
+  const no={show:function(){},jump:function(){},surf:function(){return .5;},splash:function(){},level:function(){},deep:function(){},night:function(){}};
   if(!gl){cv.remove();document.body.classList.add('nogl');return no;}
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);
@@ -305,7 +297,7 @@ const sea=(function(){
   gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','FA','FP','Fz','Sf','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
+  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','Sf','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
   function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]);});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255]));return t;}
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
@@ -336,16 +328,6 @@ const sea=(function(){
     gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,st);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,1,0,gl.RGBA,gl.UNSIGNED_BYTE,ob);}
   /* height of the water at x (0..1), as a share of the window height */
   function at_(x){const i=Math.max(0,Math.min(N-2,Math.floor(x*(N-1)))),f=x*(N-1)-i;return lastL+hf[i]*(1-f)+hf[i+1]*f+amb(x,T,0);}
-  const fz=tex(),fi=new Image();let fok=false,fa=0,fT=0,fy=0,fv=0,fg=0,fw=0,fxv=0,fx=.62;
-  fi.onload=function(){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,fz);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fi);gl.generateMipmap&&0;gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);fok=true;};fi.src="assets/passionfruit.webp";
-  /* it has weight: it lags behind the water, rolls down the slope of a wave and drifts back */
-  function fruit(dt){const r=Math.max(30,Math.min(W*.052,H*.085,62)),home=W>H?.63:.60,sy=at_(fx)*H+r*.26,sl=(at_(fx+r/W)-at_(fx-r/W))*H/(2*r);
-    if(fy===0||Math.abs(fy-sy)>H*.6){fy=sy-r;fv=0;}
-    if(!still){fv+=((sy-fy)*30-fv*4.2)*dt;fy+=fv*dt;fxv+=(-sl*.42+(home-fx)*.10-fxv*.9)*dt;fx+=fxv*dt;if(fx<.12){fx=.12;fxv*=-.4;}if(fx>.90){fx=.90;fxv*=-.4;}
-      fw+=((Math.atan(sl)*1.2-fg-fxv*2.)*7-fw*1.7)*dt;fg+=fw*dt;if(Math.abs(fv)>60)splash(fx,Math.max(-1,Math.min(1,-fv/H))*dt*1.1,.03);}else{fy=sy;}
-    fa+=((fT&&fok?1:0)-fa)*Math.min(1,dt*(fT?2.4:1.5));
-    const b=document.getElementById('fruit');b.style.transform='translate('+(fx*W-r*1.2)+'px,'+(H-fy-r*1.2)+'px)';b.style.width=b.style.height=r*2.4+'px';
-    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,fz);gl.uniform1i(U.Fz,4);gl.uniform4f(U.FP,fx*W*D,fy*D,r*D,fg+.28);gl.uniform1f(U.FA,fok?fa:0);}
   let lastL=.3,dn=false,ds=1,dr=0,hx=.66;
   let W,H,D,box;
   function size(){D=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;}
@@ -371,14 +353,14 @@ const sea=(function(){
     const b=nxt||cur;gl.viewport(0,0,cv.width,cv.height);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.t);up(cur);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,b.t);if(b!==cur)up(b);
     gl.uniform1i(U.A,0);gl.uniform1i(U.Bt,1);gl.uniform2f(U.R,cv.width,cv.height);const PH=Math.max(W>H?1.12:1.10,L+.04);gl.uniform4f(U.B,0,cv.height*(L-PH),cv.width,cv.height*PH);
-    water(still?0:dt);gl.uniform1i(U.Sf,3);fruit(dt);gl.uniform1f(U.EN,en);gl.uniform1f(U.DR,still?0:dr);gl.uniform1f(U.HX,hx);gl.uniform1f(U.SM,S.sea.film?0:1);
+    water(still?0:dt);gl.uniform1i(U.Sf,3);gl.uniform1f(U.EN,en);gl.uniform1f(U.DR,still?0:dr);gl.uniform1f(U.HX,hx);gl.uniform1f(U.SM,S.sea.film?0:1);
     gl.uniform1f(U.T,T);gl.uniform1f(U.LV,L);gl.uniform1f(U.DK,dk);gl.uniform1f(U.mx,nxt?ez(mx):0);gl.uniform1f(U.night,ng);
     gl.uniform1f(U.asA,cur.as);gl.uniform1f(U.asB,b.as);gl.uniform1f(U.duA,cur.du);gl.uniform1f(U.duB,b.du);
     gl.uniform2f(U.M,px,py);gl.uniform1f(U.ME,still?0:me);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   requestAnimationFrame(fr);
-  return {show:show,jump:function(v){lv=lvT=v;lvV=0;dn=false;dr=0;hf.fill(0);vf.fill(0);},level:function(v,sp){const d=v-lvT;if(!still&&lv-v>.22){dn=true;ds=sp||.60;hx=W>H?.66:.6;}else if(v>lv)dn=false;if(Math.abs(d)>.05&&!still)slosh((swp%2>1?1:-1)*Math.min(.11,Math.abs(d)*(d<0?.07:.13)));lvT=v;},surf:at_,splash:splash,float:function(v){fT=v?1:0;},dunk:function(){fv=-H*1.25;fw+=(Math.random()<.5?-1:1)*3.2;splash(fx,.42,.045);splash(fx-.07,-.16,.04);splash(fx+.07,-.16,.04);},deep:function(v){dkT=v;},night:function(v){ngT=v;}};
+  return {show:show,jump:function(v){lv=lvT=v;lvV=0;dn=false;dr=0;hf.fill(0);vf.fill(0);},level:function(v,sp){const d=v-lvT;if(!still&&lv-v>.22){dn=true;ds=sp||.60;hx=W>H?.66:.6;}else if(v>lv)dn=false;if(Math.abs(d)>.05&&!still)slosh((swp%2>1?1:-1)*Math.min(.11,Math.abs(d)*(d<0?.07:.13)));lvT=v;},surf:at_,splash:splash,deep:function(v){dkT=v;},night:function(v){ngT=v;}};
 })();
 
 /* ---------- rooms ---------- */
@@ -396,7 +378,7 @@ function parse(){
   return {v:p[0]==="contact"?"contact":"home"};
 }
 /* the sea is only ever the sea: it swells toward what you point at, and games happen at night */
-function preview(r){clearTimeout(popT);if(at.v!=="home")return;sea.float(true);
+function preview(r){clearTimeout(popT);if(at.v!=="home")return;
   sea.show(null,1.8);sea.night(r==="games"?1:0);sea.level((innerWidth>innerHeight?.70:.72)+(r?.035:0));
 }
 function renderWork(w){
@@ -548,7 +530,7 @@ function render(){
   document.querySelectorAll(".nav [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===(at.r||at.v));});
   scrollTo(0,0);sea.deep(at.v==="list"?1:0);
   document.title="Cleo Park"+(at.v==="work"?", "+at.w.title:at.v==="list"?", "+at.r.charAt(0).toUpperCase()+at.r.slice(1):at.v==="contact"?", Contact":"");
-  if(at.v!=="home")sea.float(false);Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
+  Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
   if(at.v==="home"){preview(null);}
   else if(at.v==="list"){
     $("titles").innerHTML=inRoom(at.r).map(function(w,i){return '<li style="animation-delay:'+(.95+i*.12)+'s"><button data-go="'+at.r+'/'+w.id+'" data-w="'+w.id+'">'+esc(w.title)+'</button></li>';}).join("");
@@ -563,8 +545,7 @@ document.querySelectorAll("#rooms button").forEach(function(b){
   b.addEventListener("focus",function(){if(b.matches(":focus-visible"))preview(b.dataset.go);});
 });
 $("rooms").addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")preview(null);});
-/* press it: it goes under with a plop and comes back up */
-$("fruit").addEventListener("click",function(){sea.dunk();});
+
 $("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");if(at.v==="work")renderWork(at.w);});
 $("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.parentNode.classList.remove("miss");e.target.parentNode.classList.toggle("full",!!e.target.value.trim());fitSlots();}});
 $("contact").addEventListener("submit",function(e){e.preventDefault();const m=[].filter.call(e.target.elements,function(i){return i.name&&!form[i.name];});m.forEach(function(i){i.parentNode.classList.add("miss");});if(m.length){m[0].focus();return;}send();});
