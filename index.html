@@ -282,7 +282,7 @@ const WORKS = [
    title:"Narrative Adventure Game", krtitle:"내러티브 어드벤처 게임", tag:"Director", year:"2026–",
    lead:"Directing a branching narrative indie game where choices and emotion math drive the story — leading game design and implementation with a 4-person team.",
    sub:"선택과 감정 계산으로 굴러가는 스토리 게임. 디렉터로 게임 디자인·구현을 맡고 4인 팀과 함께 만들고 있습니다.",
-   stats:[["4","TEAM"],["2027.04","EP1"]],
+   stats:[["4","TEAM"],["2027.04","EPISODE 1"]],
    tags:["Game Design","Narrative","Directing"]},
 
   {id:"irumi", hook:"300K views for a university", hookKr:"누적 조회수 30만 회", cat:"Projects", krtitle:"이루미, 서울시립대 홍보대사",
@@ -488,7 +488,7 @@ function preview(r){clearTimeout(popT);if(at.v!=="home")return;
 const hg=function(t){return esc(t).replace(/[가-힣]+(?: [가-힣]+)*/g,'<span class="h">$&</span>');};
 /* Korean for the small print */
 const KO={"Print & Traffic Intern":"프린트 트래픽 인턴","Marketing Lead, Rebranding TF Lead":"마케팅팀장, 리브랜딩 TF 팀장","Producer":"프로듀서","Line Producer":"라인 프로듀서","Production Assistant":"제작부","Line PD":"라인 PD","Greater China Business Development":"중화권 사업개발","Growth Hacking Intern":"그로스해킹 인턴","Global Brand AE Intern":"글로벌 브랜드 AE 인턴","Director":"디렉터","Content Lead":"콘텐츠제작팀장","Director, camera and editor":"연출, 촬영, 편집",
-  "SHORTS / WK":"주당 단편","REMOTE INTERN":"원격 인턴","PAID GUESTS":"유료 관객","CREW":"제작진","BUDGET":"예산","SHOOT CUT":"촬영 단축","EU AFFILIATES":"유럽 어필리에이트","CHALLENGE GOAL":"챌린지 목표 대비","RETURN RATE":"콘텐츠 회수율","COUNTRIES":"국가","TEAM":"팀원","EP1":"1화 공개 예정","VIEWS":"조회수","SOCIAL REACH":"SNS 노출",
+  "SHORTS / WK":"주당 단편","REMOTE INTERN":"원격 인턴","PAID GUESTS":"유료 관객","CREW":"제작진","BUDGET":"예산","SHOOT CUT":"촬영 단축","EU AFFILIATES":"유럽 어필리에이트","CHALLENGE GOAL":"챌린지 목표 대비","RETURN RATE":"콘텐츠 회수율","COUNTRIES":"국가","TEAM":"팀원","EPISODE 1":"에피소드 1 공개 예정","VIEWS":"조회수","SOCIAL REACH":"SNS 노출",
   "ARTISTS MAPPED":"중화권 아티스트 조사","TRACKED DAILY":"평일 추적","61":"61명","20":"20명","20+":"20편+","5 mo":"5개월","180+":"180명+","35":"35명","18":"18명","15":"15명","~₩16M":"약 1,600만 원","5d → 3d":"5일 → 3일","~7,000":"약 7,000명","26":"26개국","4":"4명","300K":"30만"};
 const ko=function(t){return kr&&KO[t]||t;},when=function(w){return kr?w.year.replace("Present","현재"):w.year;};
 const FILMKR=["alien","horizon","nine"],SHORT={gujiff:"GUJIff",irumi:"Irumi",jbs:"JBS",xdinary:"Xdinary Heroes"};
