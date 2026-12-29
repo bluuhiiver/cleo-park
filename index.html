@@ -98,6 +98,9 @@ body.paper{--blue:#1d46c6}
 #contact .links>*{margin-right:1.1em;display:inline-block;padding:6px 0}#contact .links>*:hover{color:var(--ink)}
 @media(max-width:700px){.nav{gap:0 24px;flex-direction:column}#work .pics.three{grid-template-columns:1fr}#list ol{padding-top:34vh}#contact{padding-top:178px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+/* the strips behind a phone browser's bars: sky above, sea below */
+html:has(body.athome:not(.nogl)),html:has(body.afloat:not(.paper):not(.reading):not(.deep)){background:#03060f linear-gradient(#fff 50%,#03060f 50%) 0 calc(60svh - 1500px)/100% 3000px no-repeat}
+html:has(body.deep:not(.nogl)){background:#040914}
 /* no WebGL: a still sea that keeps out of the way of the text */
 .nogl{background:none!important}.nogl::before{content:"";position:fixed;left:0;right:0;bottom:0;height:70svh;z-index:-1;pointer-events:none;background:url(assets/sea-poster.jpg) top center/cover no-repeat;clip-path:polygon(0 1.2%,8% .5%,18% .2%,30% .9%,42% 1.5%,55% 1.1%,67% .3%,78% .4%,89% 1.2%,100% .7%,100% 100%,0 100%);transition:height 1.6s cubic-bezier(.4,0,.2,1),opacity .8s}
 .nogl.deep::before{height:104svh}.nogl.reading::before{height:0;opacity:0}.nogl.paper::before{opacity:0}.nogl:not(.paper):has(#contact.sent.show)::before{height:46svh;opacity:1}
@@ -241,7 +244,7 @@ const ROOM={film:"Film & Festival",growth:"Global & Growth",games:"Games"};
 /* ---------- sea ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf;uniform float SM,EN,DR,HX;
+uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf,Rp;uniform float RK,PX;uniform float SM,EN,DR,HX;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
@@ -257,7 +260,7 @@ vec2 h2(float i){vec4 t=texture2D(Sf,vec2((clamp(i,0.,95.)+.5)/96.,.5));return (
 vec2 surf(float x){float i=x/R.x*95.,k=floor(i),f=i-k;vec2 a=h2(k-1.),b=h2(k),c=h2(k+1.),d=h2(k+2.);
  return (LV+.5*(2.*b+(c-a)*f+(2.*a-5.*b+4.*c-d)*f*f+(3.*b-a-3.*c+d)*f*f*f))*R.y;}
 vec3 lay(sampler2D s,vec2 px,vec2 wv,float ai,float du,float dp){
- float ab=B.z/B.w,below=(LV*R.y-px.y)/B.w;vec2 sc=ab>ai?vec2(1.,ai/ab):vec2(ab/ai,1.);sc*=min(1.,.74/sc.y);
+ float ab=B.z/B.w,below=(LV*R.y-px.y)/B.w;vec2 sc=ab>ai?vec2(1.,ai/ab):vec2(ab/ai,1.);sc*=min(1.,.74/sc.y);sc.x=min(1.,sc.x*mix(1.,1.9,smoothstep(1.,.55,R.x/R.y)));
  float still_=smoothstep(0.,.10,below);
  vec2 q=vec2((px.x/B.z-.5+wv.x)*sc.x+.5,(below-wv.y*still_)*sc.y+.25);
  vec3 z=texture2D(s,q).rgb;
@@ -266,6 +269,11 @@ vec3 lay(sampler2D s,vec2 px,vec2 wv,float ai,float du,float dp){
  /* going down the hole: everything streams towards it, faster the closer it gets */
  if(DR>.01){vec2 hv=px-vec2(HX*R.x,-.02*R.y);float hl=length(hv)/R.y;vec2 dr=hv/(hl*R.y+1.),tn=vec2(-dr.y,dr.x);vec2 mv=(dr+tn*.55)*R.y*DR*(.02+.035*exp(-hl*2.4));mv=vec2(mv.x*sc.x/B.z,-mv.y*sc.y/B.w);
   float p=fract(T*.45),p2=fract(p+.5);z=mix(z,mix(texture2D(s,q+mv*(p-.3)).rgb,texture2D(s,q+mv*(p2-.3)).rgb,abs(2.*p-1.)),min(1.,DR*2.));}
+ /* fine ripples from the original photograph, at the screen's own resolution, sliding with the swell */
+ if(RK>0.){vec2 g=vec2(px.x,LV*R.y-px.y)/PX;float far_=mix(1.35,.86,smoothstep(0.,.75,below));vec2 rc=g*far_/vec2(1024.,512.)+wv*vec2(.55,.9);
+  float t1=fract(T*.16),t2=fract(t1+.5);vec2 fl=vec2(.010,.034);
+  float d1=texture2D(Rp,rc-fl*(t1-.5)).r,d2=texture2D(Rp,rc-fl*(t2-.5)+vec2(.37,.21)).r,dw=abs(2.*t1-1.);float d=(mix(d1,d2,dw)-.463)/sqrt(dw*dw+(1.-dw)*(1.-dw));
+  float lz=dot(z,vec3(.3,.55,.15));z+=d*RK*(.35+1.3*lz);}
  return sea(z,mix(1.14,.88,smoothstep(0.,.9,below)));}
 /* small air bubbles, only while the water is moving */
 float bub(vec2 p,float k,float sp){p*=k;p.y-=T*sp;vec2 i=floor(p),f=fract(p)-.5;float r=h(i),z=h(i+7.3);f-=vec2((r-.5)*.6+.08*sin(T*3.+r*40.),(z-.5)*.6);float rad=mix(.05,.17,z*z),d=length(f);
@@ -300,7 +308,7 @@ const sea=(function(){
   gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','Sf','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
+  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','Sf','Rp','RK','PX','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
   function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]);});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255]));return t;}
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
@@ -331,9 +339,11 @@ const sea=(function(){
     gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,st);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,1,0,gl.RGBA,gl.UNSIGNED_BYTE,ob);}
   /* height of the water at x (0..1), as a share of the window height */
   function at_(x){const i=Math.max(0,Math.min(N-2,Math.floor(x*(N-1)))),f=x*(N-1)-i;return lastL+hf[i]*(1-f)+hf[i+1]*f+amb(x,T,0);}
+  const rpt=tex(),rim=new Image();let rok=false;rim.onload=function(){gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,rpt);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,rim);gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);rok=true;};rim.src="assets/ripples.webp";
   let lastL=.3,dn=false,ds=1,dr=0,hx=.66;
   let W,H,D,box;
-  function size(){D=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;}
+  let qual=1,slow=0;function size(){D=Math.max(1,Math.min(devicePixelRatio||1,innerWidth<700?2:1.6)*qual);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;}
   addEventListener('resize',size);size();
   let px=-9999,py=-9999,tx=-9999,ty=-9999,me=0,mt=0;
   addEventListener('pointermove',function(e){tx=e.clientX*D;ty=(H-e.clientY)*D;if(px<-999){px=tx;py=ty;}mt=1;const x=e.clientX/W,y=1-e.clientY/H,d=y-at_(x),mv=Math.min(40,Math.abs(e.movementY||0)+Math.abs(e.movementX||0)*.5);if(!still&&Math.abs(d)<.09)splash(x,(e.movementY>0?1:-1)*mv*.0042*(1-Math.abs(d)/.09),.03);},{passive:true});
@@ -356,7 +366,9 @@ const sea=(function(){
     const b=nxt||cur;gl.viewport(0,0,cv.width,cv.height);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.t);up(cur);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,b.t);if(b!==cur)up(b);
     gl.uniform1i(U.A,0);gl.uniform1i(U.Bt,1);gl.uniform2f(U.R,cv.width,cv.height);const PH=Math.max(W>H?1.12:1.10,L+.04);gl.uniform4f(U.B,0,cv.height*(L-PH),cv.width,cv.height*PH);
-    water(still?0:dt);gl.uniform1i(U.Sf,3);gl.uniform1f(U.EN,en);gl.uniform1f(U.DR,still?0:dr);gl.uniform1f(U.HX,hx);gl.uniform1f(U.SM,S.sea.film?0:1);
+    /* a device that cannot keep up gets fewer pixels, not a stuttering sea */
+    if(!document.hidden&&T>2){slow+=((dt>.044?1:0)-slow)*.04;if(slow>.7&&qual>.55){qual*=.75;slow=0;size();}}
+    water(still?0:dt);gl.uniform1i(U.Sf,3);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,rpt);gl.uniform1i(U.Rp,5);gl.uniform1f(U.RK,rok?.62:0);gl.uniform1f(U.PX,D*(W<700?.62:.92));gl.uniform1f(U.EN,en);gl.uniform1f(U.DR,still?0:dr);gl.uniform1f(U.HX,hx);gl.uniform1f(U.SM,S.sea.film?0:1);
     gl.uniform1f(U.T,T);gl.uniform1f(U.LV,L);gl.uniform1f(U.DK,dk);gl.uniform1f(U.mx,nxt?ez(mx):0);gl.uniform1f(U.night,ng);
     gl.uniform1f(U.asA,cur.as);gl.uniform1f(U.asB,b.as);gl.uniform1f(U.duA,cur.du);gl.uniform1f(U.duB,b.du);
     gl.uniform2f(U.M,px,py);gl.uniform1f(U.ME,still?0:me);
@@ -546,7 +558,7 @@ function send(){
 function render(){
   at=parse();clearTimeout(popT);
   ["home","list","work","contact"].forEach(function(s){const e=$(s);e.classList.remove("show");if(s===at.v){void e.offsetWidth;e.classList.add("show");}});
-  const dp=at.v==="list";if(document.body.classList.contains("deep")!==dp){document.body.classList.add("turning");clearTimeout(render.t);render.t=setTimeout(function(){document.body.classList.remove("turning");},1700);}document.body.classList.toggle("deep",dp);document.body.classList.toggle("reading",at.v==="work");
+  const dp=at.v==="list";if(document.body.classList.contains("deep")!==dp){document.body.classList.add("turning");clearTimeout(render.t);render.t=setTimeout(function(){document.body.classList.remove("turning");},1700);}document.body.classList.toggle("deep",dp);document.body.classList.toggle("athome",at.v==="home");document.body.classList.toggle("reading",at.v==="work");
   document.querySelectorAll(".nav [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===(at.r||at.v));});
   scrollTo(0,0);sea.deep(at.v==="list"?1:0);
   document.title="Cleo Park"+(at.v==="work"?", "+at.w.title:at.v==="list"?", "+at.r.charAt(0).toUpperCase()+at.r.slice(1):at.v==="contact"?", Contact":"");
