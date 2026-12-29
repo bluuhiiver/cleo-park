@@ -276,7 +276,7 @@ void main(){
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sea=(function(){
   const cv=document.getElementById('sea'),gl=cv.getContext('webgl',{alpha:false,antialias:false});
-  const no={show:function(){},pop:function(){},fruit:function(){return false;},jump:function(){},level:function(){},deep:function(){},night:function(){}};
+  const no={show:function(){},pop:function(){},fruit:function(){return false;},ready:function(){},jump:function(){},level:function(){},deep:function(){},night:function(){}};
   if(!gl){cv.remove();document.body.classList.add('nogl');return no;}
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);
@@ -288,7 +288,7 @@ const sea=(function(){
   function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]);});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255]));return t;}
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
-  const S={sea:vid("assets/sea-horizon.mp4",true,1,'auto'),pop:vid(innerWidth>innerHeight?"assets/passionfruit-drop.mp4":"assets/passionfruit-drop-mobile.mp4",false,0,'auto')};
+  const S={sea:vid("assets/sea-horizon.mp4",true,1,'auto'),pop:vid(innerWidth>innerHeight?"assets/passionfruit-drop.mp4":"assets/passionfruit-drop-mobile.mp4",false,0,'metadata')};
   function play(o){const p=o.el.play();if(p&&p.catch)p.catch(function(){});}
   play(S.sea);addEventListener('pointerdown',function(){play(S.sea);},{once:true});
   let cur=S.sea,nxt=null,want=S.sea,mx=0,dur=1.5,reel=[S.sea],ri=0,rt=0;
@@ -324,7 +324,7 @@ const sea=(function(){
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   requestAnimationFrame(fr);
-  return {show:show,pop:pop,jump:function(v){lv=lvT=v;lvV=0;},fruit:function(){return S.pop.el.readyState>=2;},level:function(v){lvT=v;},deep:function(v){dkT=v;},night:function(v){ngT=v;}};
+  return {show:show,pop:pop,jump:function(v){lv=lvT=v;lvV=0;},fruit:function(){return S.pop.el.readyState>=2;},ready:function(){const v=S.pop.el;if(v.readyState<2){v.preload='auto';v.load();}},level:function(v){lvT=v;},deep:function(v){dkT=v;},night:function(v){ngT=v;}};
 })();
 
 /* ---------- rooms ---------- */
@@ -355,8 +355,8 @@ function renderWork(w){
     +(n!==w?'<button class="next" data-go="'+at.r+'/'+n.id+'">'+(kr?'다음, ':'Next, ')+esc(n.title)+'</button>':'<button class="next" data-go="contact">Contact</button>');
 }
 const form={name:"",company:"",email:"",what:""};
-/* the fruit bursts, then the sea comes up and takes it */
-let introT=0,opened=false;
+/* hidden behind the period of the name: the fruit bursts, then the sea takes it */
+let introT=0;
 function burst(){clearTimeout(introT);clearTimeout(popT);if(still){preview(null);return;}
   sea.show(null);sea.level(-.25);const t0=Date.now();
   (function wait(n){if(at.v!=="home")return;
@@ -507,10 +507,10 @@ function render(){
   ["home","list","work","contact"].forEach(function(s){const e=$(s);e.classList.remove("show");if(s===at.v){void e.offsetWidth;e.classList.add("show");}});
   const dp=at.v==="list";if(document.body.classList.contains("deep")!==dp){document.body.classList.add("turning");clearTimeout(render.t);render.t=setTimeout(function(){document.body.classList.remove("turning");},1500);}document.body.classList.toggle("deep",dp);document.body.classList.toggle("reading",at.v==="work");
   document.querySelectorAll(".nav [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===(at.r||at.v));});
-  setTimeout(function(){opened=true;},0);scrollTo(0,0);sea.deep(at.v==="list"?1:0);
+  scrollTo(0,0);sea.deep(at.v==="list"?1:0);
   document.title="Cleo Park"+(at.v==="work"?", "+at.w.title:at.v==="list"?", "+at.r.charAt(0).toUpperCase()+at.r.slice(1):at.v==="contact"?", Contact":"");
   clearTimeout(introT);sea.pop(false);Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
-  if(at.v==="home"){if(!opened)burst();else preview(null);}
+  if(at.v==="home"){preview(null);}
   else if(at.v==="list"){
     $("titles").innerHTML=inRoom(at.r).map(function(w,i){return '<li style="animation-delay:'+(.95+i*.12)+'s"><button data-go="'+at.r+'/'+w.id+'" data-w="'+w.id+'">'+esc(w.title)+'</button></li>';}).join("");
     sea.level(1.30);sea.show(null,1.6);sea.night(at.r==="games"?1:0);
@@ -526,7 +526,7 @@ document.querySelectorAll("#rooms button").forEach(function(b){
 $("rooms").addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")preview(null);});
 $("dot").addEventListener("click",function(){
   if(at.v!=="home"){history.pushState(null,"","#home");render();}
-  sea.level(-.25);clearTimeout(introT);introT=setTimeout(burst,1500);
+  sea.level(-.25);sea.ready();clearTimeout(introT);introT=setTimeout(burst,1500);
 });
 $("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");if(at.v==="work")renderWork(at.w);});
 $("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.parentNode.classList.remove("miss");e.target.parentNode.classList.toggle("full",!!e.target.value.trim());fitSlots();}});
