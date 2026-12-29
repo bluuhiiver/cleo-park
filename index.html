@@ -13,7 +13,7 @@
 <meta property="og:description" content="Film · Global · Growth — between Seoul and everywhere.">
 <meta property="og:site_name" content="Cleo Park — Portfolio">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=29">
+<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=25">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,8 +211,6 @@ const WORKS = [
 
 
 const ROOM={film:"Film & Festival",growth:"Global & Growth",games:"Games"};
-const SCENE={gujiff:["gujiff"],alien:["alien"],horizon:["horizon-1","horizon-2"],kakao:["piyonna"]};
-const NIGHT={fault:1,xdinary:1};
 /* ---------- sea ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
@@ -267,10 +265,9 @@ const sea=(function(){
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
   const S={sea:vid("assets/sea-cobalt.mp4",true,1,'auto'),boat:vid("assets/sos-ocean-boat.mp4",true,1,'none'),pop:vid("assets/passionfruit-drop.mp4",false,-1,'metadata'),
-    gujiff:img("assets/scene-gujiff.jpg"),alien:img("assets/scene-alien.jpg"),"horizon-1":img("assets/scene-horizon-1.jpg"),"horizon-2":img("assets/scene-horizon-2.jpg"),piyonna:img("assets/scene-piyonna.jpg")};
+    };
   function play(o){const p=o.el.play();if(p&&p.catch)p.catch(function(){});}
   play(S.sea);addEventListener('pointerdown',function(){play(S.sea);},{once:true});
-  addEventListener('load',function(){setTimeout(function(){for(const k in S)if(S[k].load)S[k].load();},600);});
   let cur=S.sea,nxt=null,want=S.sea,mx=0,dur=1.5,reel=[S.sea],ri=0,rt=0;
   let lv=-.1,lvT=.68,lvV=0,dk=0,dkT=0,ng=0,ngT=0;
   function show(names,d){reel=(names||["sea"]).map(function(n){const o=S[n];if(o.load)o.load();return o;});ri=0;rt=0;want=reel[0];dur=d||1.5;if(want.v&&want!==S.pop)play(want);}
@@ -308,7 +305,7 @@ const esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"
 let kr=false,at={v:"home"},popT=0;
 const inRoom=function(r){return WORKS.filter(function(w){return w.cat===ROOM[r];});};
 const roomOf=function(w){return Object.keys(ROOM).find(function(r){return ROOM[r]===w.cat;});};
-function scene(id,d){sea.show(SCENE[id]||null,d);sea.night(NIGHT[id]?1:0);}
+
 function parse(){
   let h=decodeURIComponent(location.hash.replace(/^#\/?/,"")).toLowerCase();
   h=({"chapter/1":"film","chapter/2":"growth","chapter/3":"games","chapter/film":"film","chapter/global":"growth","chapter/games":"games"})[h]||h;
@@ -316,11 +313,9 @@ function parse(){
   if(ROOM[p[0]]){const w=p[1]&&WORKS.find(function(x){return x.id===p[1]&&roomOf(x)===p[0];});return w?{v:"work",r:p[0],w:w}:{v:"list",r:p[0]};}
   return {v:p[0]==="contact"?"contact":"home"};
 }
+/* the sea is only ever the sea: it swells toward what you point at, and games happen at night */
 function preview(r){clearTimeout(popT);if(at.v!=="home")return;
-  if(r==="film"){sea.show(["alien","horizon-1","horizon-2"]);sea.night(0);sea.level(.85);}
-  else if(r==="growth"){sea.show(["piyonna"]);sea.night(0);sea.level(.85);}
-  else if(r==="games"){sea.show(null,1.8);sea.night(1);sea.level(.75);}
-  else{sea.show(null,1.8);sea.night(0);sea.level(innerWidth>innerHeight?.68:.70);}
+  sea.show(null,1.8);sea.night(r==="games"?1:0);sea.level(r?.78:innerWidth>innerHeight?.68:.70);
 }
 function renderWork(w){
   const t=kr?w.sub:w.lead,ps=Array.isArray(t)?t:[t],im=w.images||[],l=inRoom(at.r),n=l[(l.indexOf(w)+1)%l.length];
@@ -351,7 +346,7 @@ function render(){
   else if(at.v==="list"){
     $("titles").innerHTML=inRoom(at.r).map(function(w,i){return '<li style="animation-delay:'+(.35+i*.09)+'s"><button data-go="'+at.r+'/'+w.id+'" data-w="'+w.id+'">'+esc(w.title)+'</button></li>';}).join("");
     sea.level(1.4,1);sea.show(null,1.6);sea.night(at.r==="games"?1:0);
-  }else if(at.v==="work"){renderWork(at.w);scene(at.w.id,1.2);sea.level(-.25);}
+  }else if(at.v==="work"){renderWork(at.w);sea.show(null,1.2);sea.night(at.r==="games"?1:0);sea.level(-.25);}
   else{renderContact(false);sea.level(1.35,innerWidth>innerHeight?.66:.60);sea.show(["boat"],1.8);sea.night(0);}
 }
 function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
@@ -361,13 +356,9 @@ document.querySelectorAll("#rooms button").forEach(function(b){
   b.addEventListener("focus",function(){if(b.matches(":focus-visible"))preview(b.dataset.go);});
 });
 $("rooms").addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")preview(null);});
-const T=$("titles");
-T.addEventListener("pointerover",function(e){const b=e.target.closest("[data-w]");if(b&&e.pointerType==="mouse")scene(b.dataset.w,1.3);});
-T.addEventListener("focusin",function(e){const b=e.target.closest("[data-w]");if(b&&b.matches(":focus-visible"))scene(b.dataset.w,1.3);});
-T.addEventListener("pointerleave",function(){if(at.v==="list"){sea.show(null,1.8);sea.night(at.r==="games"?1:0);}});
 $("dot").addEventListener("click",function(){
   if(at.v!=="home"){history.pushState(null,"","#home");render();}
-  if(sea.pop){sea.pop();sea.level(1.35,1);popT=setTimeout(function(){preview(null);},9000);}
+  if(sea.pop){sea.pop();sea.level(1.35,1);popT=setTimeout(function(){preview(null);},9500);}
 });
 $("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");if(at.v==="work")renderWork(at.w);});
 $("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.classList.remove("miss");}});
