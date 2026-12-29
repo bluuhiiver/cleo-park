@@ -55,7 +55,7 @@ main section.show{display:block}
 #list :focus-visible{outline-color:#fff}
 /* the tide goes out, words stay on the sand */
 #work{max-width:1180px;padding:clamp(170px,27vh,280px) var(--x) 62vh}
-#work.show{animation:show 1.3s 1.5s both}
+#work.show{animation:show 1.3s 2s both}
 @keyframes show{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #work h2{font-size:clamp(34px,5.6vw,88px);font-weight:500;letter-spacing:-.055em;line-height:1.02;max-width:14em}
 #work .line{margin-top:.7em;font-size:var(--big);font-weight:500;letter-spacing:-.04em;line-height:1.24;color:var(--blue)}
@@ -235,12 +235,12 @@ vec3 lay(sampler2D s,vec2 px,vec2 wv,float ai,float du,float top,float f){
  float ab=B.z/B.w,below=(top-px.y)/B.w;vec2 sc=ab>ai?vec2(1.,ai/ab):vec2(ab/ai,1.);
  float still_=smoothstep(0.,.22,below);
  vec2 q=vec2((px.x/B.z-.5+wv.x*still_)*sc.x+.5,(below-wv.y*still_)*sc.y+.016);
- return mix(vec3(1.),sea(texture2D(s,q).rgb,mix(.70,1.16,smoothstep(0.,.42,below))),f);}
+ return mix(vec3(1.),sea(texture2D(s,q).rgb,mix(.80,1.16,smoothstep(0.,.42,below))),f);}
 void main(){
  vec2 px=gl_FragCoord.xy;vec2 u=(px-B.xy)/B.zw;
  float mn=min(B.z,B.w);vec2 q=u*B.zw/mn;
  vec2 w=vec2(fb(q*2.2+vec2(T*.05,T*.035)),fb(q*2.2+vec2(5.2-T*.04,1.3+T*.05)))-.47;
- float chg=mx*(1.-mx)*4.;
+ float chg=mx*(1.-mx)*4.*(1.-step(.5,duA)*step(.5,duB));
  vec2 d=(px-M)/mn;float g=exp(-dot(d,d)*16.)*ME;
  vec2 wv=w*(.016+.12*chg)+d*g*(-.22)+vec2(sin(length(d)*34.-T*3.2))*normalize(d+1e-4)*g*.008;
  wv*=1.-pop*.85;
@@ -249,7 +249,8 @@ void main(){
  float f=smoothstep(-.8,.8,top-px.y);
  vec3 a=lay(A,px,wv,asA,duA,top,f),b=lay(Bt,px,wv,asB,duB,top,f);
  float th=fb(q*3.1+9.)*.75+fb(q*11.)*.25;
- vec3 c=mix(a,b,smoothstep(th-.16,th+.16,mix(-.2,1.2,mx)));
+ float even=step(.5,duA)*step(.5,duB);
+ vec3 c=mix(a,b,mix(smoothstep(th-.16,th+.16,mix(-.2,1.2,mx)),mx,even));
  float gr=(h(px+fract(T)*91.)-.5)*.03;c+=gr*(1.-pop)*(1.-smoothstep(.85,1.,c.r));
  gl_FragColor=vec4(c,1.);}`;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -282,10 +283,11 @@ const sea=(function(){
   let fh=.66,fhT=.66,px=-9999,py=-9999,tx=-9999,ty=-9999,me=0,mt=0;
   addEventListener('pointermove',function(e){tx=e.clientX*D;ty=(H-e.clientY)*D;if(px<-999){px=tx;py=ty;}mt=1;},{passive:true});
   function up(o){if(o.v&&o.el.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,o.el);o.as=o.el.videoWidth/o.el.videoHeight;o.ok=true;}}
+  function up0(o){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);up(o);}
   let last=0,T=0;const ez=function(x){return x*x*(3-2*x);};
   function fr(ts){
     requestAnimationFrame(fr);let dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!still)T+=dt;
-    if(!nxt&&want!==cur&&(want.v?want.el.readyState>=2:want.ok)){nxt=want;mx=0;}
+    if(!nxt&&want!==cur&&(want.v?want.el.readyState>=2:want.ok)){if(lv<.05&&cur===S.sea&&want===S.boat){up0(want);cur=want;}else{nxt=want;mx=0;}}
     if(nxt){mx+=dt/dur;if(mx>=1){if(cur.v&&cur!==S.sea)cur.el.pause();cur=nxt;nxt=null;mx=0;}}
     if(reel.length>1&&!nxt&&cur===want){rt+=dt;if(rt>2.6){rt=0;ri=(ri+1)%reel.length;want=reel[ri];dur=1.7;}}
     lvV+=((lvT-lv)*1.35-lvV*2.32)*dt;lv+=lvV*dt;if(still)lv=lvT;
