@@ -480,7 +480,7 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .view-contact .env-actions a,.view-contact .env-actions button{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:#3d3d3d;border-bottom:1px solid #b9b9b9;padding:10px 0;min-height:38px;display:inline-flex;align-items:center;gap:6px;transition:color .25s,border-color .25s;text-decoration:none}
 .view-contact .env-actions a:hover,.view-contact .env-actions button:hover{color:var(--accent);border-color:var(--accent)}
 /* v17 · quiet mono Skip control — shown only while the 18s fold is playing */
-.fold-skip{position:fixed;right:clamp(14px,2.6vw,36px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:36px;border-radius:999px;border:1px solid rgba(13,13,13,.10);background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;color:#1a1a1a;opacity:.65;transition:opacity .3s ease,border-color .25s ease,color .25s ease;touch-action:manipulation}
+.fold-skip{position:fixed;right:clamp(14px,2.6vw,36px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:36px;border-radius:999px;border:1px solid rgba(13,13,13,.10);background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.12em;color:#1a1a1a;opacity:.65;transition:opacity .3s ease,border-color .25s ease,color .25s ease;touch-action:manipulation}
 .fold-skip[hidden]{display:none!important}
 .fold-skip:hover,.fold-skip:focus-visible{opacity:1;border-color:rgba(13,13,13,.26)}
 .fold-skip:active{transform:scale(.97)}
@@ -545,7 +545,7 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <canvas class="origami-mesh" id="origamiCanvas" aria-hidden="true" hidden></canvas>
-<button class="fold-skip" id="foldSkip" type="button" aria-label="Skip the fold animation and go to Sent to Cleo" hidden>Skip →</button>
+<button class="fold-skip" id="foldSkip" type="button" aria-label="Skip the fold animation" hidden>Skip →</button>
 
 <!-- ===== Screen 1 · Opening · pure-white living film ribbon ===== -->
 <section class="view view-opening" id="viewOpening" data-view="opening" aria-label="Opening — click to enter">
