@@ -130,9 +130,8 @@ body.folding #paper{opacity:0;transition:none}body.folding #fold{z-index:40;poin
 body.folding .nav,body.folding #contact{opacity:0;animation:none}
 body.paper{--blue:#1d46c6}
 #contact .go{color:var(--blue)}
-#contact .sail{display:flex;align-items:center;gap:.6em;margin-top:1.05em;padding:.5em 1.15em .56em .85em;border-radius:3em;background:var(--blue);color:#fff;font-size:clamp(23px,.52em,32px);letter-spacing:-.01em;line-height:1.15;transition:background .3s,transform .3s}
-#contact .sail svg{width:1.75em;height:auto;overflow:visible;animation:bob 2.8s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(-.02em) rotate(-4deg)}50%{transform:translateY(.09em) rotate(4deg)}}
-#contact .sail:active{transform:scale(.97)}@media(hover:hover){#contact .sail:hover{background:#163aa8}}
+#contact .sail{display:block;width:max-content;margin-top:.95em;padding:.12em 0;color:var(--blue);font-style:italic;letter-spacing:-.015em;line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;transition:opacity .3s}
+#contact .sail:active{opacity:.5}@media(hover:hover){#contact .sail:hover{opacity:.6}}
 #contact.sent{padding-top:clamp(138px,20vh,200px)}
 #contact .links{display:block;margin-top:.5em;font-family:Inter,sans-serif;font-size:max(16px,.3em);letter-spacing:-.015em;color:#5c5c5c}
 #contact .links>*{margin-right:.9em;display:inline-block;padding:10px 0}#contact .links>*:last-child{margin-right:0}#contact .slot.miss input::placeholder{color:rgba(29,50,120,.62)}#contact .links>*:hover{color:var(--ink)}
@@ -544,7 +543,7 @@ const form={name:"",company:"",email:"",what:""};
 function renderContact(ready){$("contact").classList.toggle("sent",!!ready);
   const f=function(n,p,t,a){return '<label class="slot'+(form[n]?' full':'')+'"><i>'+(Object.keys(form).indexOf(n)+1)+'</i><input name="'+n+'" type="'+(t||'text')+'" placeholder="'+p+'" aria-label="'+p+'" autocomplete="'+(a||'off')+'" value="'+esc(form[n])+'"></label>';};
   const links='<span class="links"><a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a><a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>';
-  if(!ready){$("contact").innerHTML='<form novalidate>I’m '+f("name","name","text","name")+' from '+f("company","company","text","organization")+',<br>reach me at '+f("email","email","email","email")+'.<br>Let’s talk about '+f("what","what")+'.<button class="sail" type="submit"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 3 45 25H19z" fill="#fff"/><path d="M32 3 45 25H32z" fill="#c9d6f7"/><path d="M3 13 19 25H45L61 13 50 37H14z" fill="#fff"/><path d="M3 13 32 37H14z" fill="#dfe7fb"/><path d="M61 13 32 37H50z" fill="#b9c9f3"/></svg>Set it afloat</button><span class="hint" role="status"></span></form>'+links;fitSlots();return;}
+  if(!ready){$("contact").innerHTML='<form novalidate>I’m '+f("name","name","text","name")+' from '+f("company","company","text","organization")+',<br>reach me at '+f("email","email","email","email")+'.<br>Let’s talk about '+f("what","what")+'.<button class="sail" type="submit">Set it afloat</button><span class="hint" role="status"></span></form>'+links;fitSlots();return;}
   const body="Hi Cleo,\n\nI'm "+form.name+" from "+form.company+", reach me at "+form.email+", let's talk about "+form.what+".\n\n"+form.name;
   $("contact").innerHTML=(ready==="sent"?'<span class="sig">Sent to Cleo</span>':"Almost there, "+esc(form.name)+".")+'<span class="links"><a class="go" href="mailto:bluuhiiver@gmail.com?subject='+encodeURIComponent("Hello Cleo, "+form.what)+'&body='+encodeURIComponent(body)+'">'+(ready==="sent"?"Open in Mail":"Press send in your mail app")+'</a><button type="button" data-copy>Copy</button><button type="button" data-again>Write again</button></span>';
   $("contact").querySelector("[data-copy]").onclick=function(){const b=this;navigator.clipboard.writeText(body).then(function(){b.textContent="Copied";},function(){b.textContent="bluuhiiver@gmail.com";});};
