@@ -109,18 +109,16 @@ html.view-locked,html.view-locked body{overflow:hidden}
 .home-index span{display:block;line-height:1;text-align:center;margin-top:-.02em;position:relative;left:-.026em;top:.036em;will-change:transform,opacity,filter}
 .home-wrap{position:relative;z-index:2}
 .egg-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
-/* v17 · passionfruit hint — the period of “everywhere.” breathes (scale 1→1.35, 2.4s) inside a faint #FFB800 halo, with an 8px padded hit area */
-.egg-dot{position:relative;display:inline-block;cursor:pointer;border-radius:50%;outline:none;padding:8px;margin:-8px;transform-origin:50% calc(8px + .85em);will-change:transform;transition:color .4s ease;touch-action:manipulation;animation:eggDotBreath 2.4s ease-in-out infinite}
-.egg-dot::before{content:"";position:absolute;left:50%;top:calc(8px + .85em);width:.56em;height:.56em;margin:-.28em 0 0 -.28em;border-radius:50%;background:radial-gradient(circle,rgba(255,184,0,.55) 0%,rgba(255,184,0,.24) 38%,rgba(255,184,0,.07) 58%,rgba(255,184,0,0) 74%);opacity:.7;pointer-events:none;animation:eggHintGlow 2.4s ease-in-out infinite}
-.egg-dot::after{content:"";position:absolute;left:50%;top:calc(8px + .85em);width:.26em;height:.26em;margin:-.13em 0 0 -.13em;border-radius:50%;background:radial-gradient(circle,rgba(255,184,0,.92) 0%,rgba(255,184,0,.46) 46%,rgba(255,184,0,0) 74%);opacity:.5;pointer-events:none;animation:eggHintPulse 2.4s ease-in-out infinite}
-.egg-dot:hover::after,.egg-dot:focus-visible::after,.egg-dot:hover::before,.egg-dot:focus-visible::before{opacity:1}
-@keyframes eggDotBreath{0%,100%{transform:scale(1);color:var(--ink)}50%{transform:scale(1.35);color:#C48E00}}
-@keyframes eggHintGlow{0%,100%{transform:scale(.88);opacity:.42}50%{transform:scale(1.35);opacity:.95}}
-@keyframes eggHintPulse{0%,100%{transform:scale(1);opacity:.42}50%{transform:scale(1.35);opacity:.95}}
-.view-home.egg-on .egg-dot{color:#E89600;animation:none;transform:none}
-.view-home.egg-on .egg-dot::before,.view-home.egg-on .egg-dot::after{opacity:0;animation:none}
+/* v20 · passionfruit hint — a real whole purple passionfruit (white → multiply) rests on the period of “everywhere.”, breathing softly */
+.egg-dot{position:relative;display:inline-block;cursor:pointer;border-radius:50%;outline:none;padding:.34em;margin:-.34em;transition:color .4s ease;touch-action:manipulation}
+.egg-whole{position:absolute;left:50%;bottom:.40em;width:.76em;height:.76em;margin-left:-.38em;pointer-events:none;mix-blend-mode:multiply;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:50% 84%;will-change:transform,opacity;animation:eggWholeBreath 2.8s ease-in-out infinite;transition:opacity .32s ease .16s,transform .5s cubic-bezier(.2,.8,.2,1) .16s}
+.egg-dot:hover .egg-whole,.egg-dot:focus-visible .egg-whole{animation-play-state:paused;transform:rotate(-4deg) scale(1.13)}
+@keyframes eggWholeBreath{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(-2deg) scale(1.07)}}
+.view-home.egg-on .egg-dot{color:#6B2F5E}
+.view-home.egg-on .egg-whole{opacity:0;transform:scale(.1) rotate(26deg);transition:opacity .16s ease,transform .2s cubic-bezier(.4,0,.8,.4);animation:none}
+@media (prefers-reduced-motion:reduce){.egg-whole{animation:none}}
 .hero-pill{position:relative}
-.egg-toggle{position:fixed;right:clamp(14px,3vw,40px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:8;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;border-radius:999px;border:1px solid rgba(190,128,0,.28);background:rgba(255,251,240,.84);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6b4a05;box-shadow:0 12px 26px -16px rgba(160,100,0,.4);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .25s,color .25s;pointer-events:none}
+.egg-toggle{position:fixed;right:clamp(14px,3vw,40px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;border-radius:999px;border:1px solid rgba(190,128,0,.28);background:rgba(255,251,240,.84);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6b4a05;box-shadow:0 12px 26px -16px rgba(160,100,0,.4);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .25s,color .25s;pointer-events:none}
 .egg-toggle.show{opacity:1;transform:none;pointer-events:auto}
 .egg-toggle:hover{border-color:#E89600;color:#3b2902}
 .egg-toggle i{width:8px;height:8px;border-radius:50%;background:#FFB800;box-shadow:0 0 0 3px rgba(255,184,0,.24);font-style:normal}
@@ -438,9 +436,10 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 /* ============ v18 · Screen 4 · full-bleed cotton paper → real SZA·SOS ocean film → Sent to Cleo over the sea ============ */
 .view-contact{position:relative;width:100%;height:100svh;min-height:100svh;overflow:hidden;display:block;background:#fff}
 /* the live sea — fixed full-bleed real footage (lapping water + small cotton boat, slow zoom-out) beneath the cotton paper */
-.ocean-video{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:0;background:#0e2f57;pointer-events:none;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);will-change:opacity}
+.ocean-video{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:0;background:#0e2f57;pointer-events:none;opacity:0;transform:translateY(16%);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.25s cubic-bezier(.2,.78,.2,1);will-change:opacity,transform}
 .ocean-video{filter:hue-rotate(13deg) saturate(1.08)}
-.view-contact.is-sent .ocean-video{opacity:1}
+/* v20 · the sea rises softly from below as the boat falls (is-dropping) and stays when it splashes in (is-sent) */
+.view-contact.is-dropping .ocean-video,.view-contact.is-sent .ocean-video{opacity:1;transform:translateY(0)}
 /* soft navy cinematic grade — keeps the white header, title and footer crisp on the pale sky & deep sea without boxing them */
 .ocean-scrim{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease;will-change:opacity;
   background:
@@ -450,7 +449,7 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .view-contact.is-sent .ocean-scrim{opacity:1}
 /* one soft breath of white mist as the cotton paper dissolves (~0.9s) */
 .ct-mist{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(120% 92% at 50% 46%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.86) 36%, rgba(255,255,255,.48) 68%, rgba(255,255,255,.10) 100%)}
-.view-contact.is-sent .ct-mist{animation:ctMist 1.05s cubic-bezier(.4,0,.25,1) both}
+.view-contact.is-sent .ct-mist{animation:none}
 @keyframes ctMist{0%{opacity:0}30%{opacity:.92}100%{opacity:0}}
 /* the cotton paper itself is now a pure background layer, so it can dissolve without taking the header / footer with it */
 .ct-paper{position:absolute;inset:0;width:100vw;height:100svh;overflow:hidden;z-index:3;pointer-events:none;transform-origin:50% 46%;opacity:1;filter:blur(0);transform:scale(1);
@@ -465,11 +464,13 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
   transition:opacity .9s cubic-bezier(.38,0,.22,1),filter .9s cubic-bezier(.38,0,.22,1),transform .9s cubic-bezier(.38,0,.22,1);will-change:opacity,filter,transform}
 .ct-paper::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("assets/contact-paper-cotton-cool.jpg");background-size:cover;background-repeat:no-repeat;opacity:.16;mix-blend-mode:multiply}
 .view-contact.is-sent .ct-paper{opacity:0;filter:blur(22px);transform:scale(1.045)}
+/* v20 · while folding, everything behind the origami canvas is pure #FFFFFF — no paper, no cotton texture, no ghost print */
+.view-contact.is-folding .ct-paper{opacity:0;filter:none;transform:none;transition:opacity .12s ease}
 .ct-print{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) clamp(18px,3.4vw,54px) calc(18px + env(safe-area-inset-bottom));transition:opacity .2s ease,filter .2s ease;will-change:opacity}
 .view-contact .ct-main{transition:opacity .5s ease,filter .5s ease;will-change:opacity}
-.view-contact.is-sent .ct-main{opacity:0;filter:blur(9px);pointer-events:none}
+.view-contact.is-sent .ct-main{opacity:0;filter:blur(9px);pointer-events:none;transition:none}   /* v20 · instant: the print was hidden during the fold, so it must not fade out over the sea */
 .view-contact .ct-eyebrow{transition:opacity .35s ease}
-.view-contact.is-sent .ct-eyebrow{opacity:0}
+.view-contact.is-sent .ct-eyebrow{opacity:0;transition:none}
 .ct-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5d5d;min-height:30px;transition:color .7s ease}
 .ct-meta{display:inline-flex;align-items:center;gap:6px;color:#444;text-decoration:none;border-bottom:1px solid transparent;padding:6px 0;min-height:32px;transition:color .25s ease,border-color .25s ease;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;white-space:nowrap}
 .ct-meta:hover{color:var(--accent);border-color:var(--accent)}
@@ -536,33 +537,13 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .fold-skip[hidden]{display:none!important}
 .fold-skip:hover,.fold-skip:focus-visible{opacity:1;border-color:rgba(13,13,13,.26)}
 .fold-skip:active{transform:scale(.97)}
-.view-contact.is-folding .ct-print{opacity:0;filter:blur(3px)}
+.view-contact.is-folding .ct-print{opacity:0;filter:none;visibility:hidden}
 
-/* ============ v19 · Screen 2 · real passionfruit splash (multiply photo) + golden window drops ============ */
-.egg-splash{position:fixed;left:0;top:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;opacity:0;transition:opacity .45s ease;will-change:transform,opacity}
-.egg-splash[hidden]{display:none!important}
-.egg-splash.on{opacity:1;animation:eggSlide var(--sd,7.5s) cubic-bezier(.30,.04,.30,1) .35s both}
-@keyframes eggSlide{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,var(--slide,34px),0)}}
-.egg-splash-img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
-.egg-splash-img.pop{animation:eggPop .32s cubic-bezier(.2,.9,.25,1) both}
-@keyframes eggPop{0%{transform:scale(.15);opacity:0}55%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
-.egg-drips{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s ease}
-.egg-drips[hidden]{display:none!important}
-.egg-drips.on{opacity:1}
-.egg-drip{position:absolute;width:0;height:0}
-.egg-drip i{position:absolute;left:calc(var(--w,14px) * -.11);top:0;width:calc(var(--w,14px) * .22);min-width:2.6px;height:var(--fall,120px);border-radius:999px;background:linear-gradient(180deg,rgba(255,214,80,0) 0%,rgba(255,196,28,.46) 26%,rgba(244,156,6,.82) 100%);transform-origin:50% 0;transform:scaleY(0)}
-.egg-drips.on .egg-drip i{animation:eggTail var(--t,8s) cubic-bezier(.4,.02,.3,1) var(--delay,0s) both}
-@keyframes eggTail{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
-.egg-drip b{position:absolute;left:calc(var(--w,14px) * -.5);top:calc(var(--h,20px) * -.42);width:var(--w,14px);height:var(--h,20px);border-radius:50% 50% 50% 50% / 56% 56% 46% 46%;background:radial-gradient(circle at 36% 27%,rgba(255,248,200,.98) 0%,rgba(255,214,72,.96) 26%,rgba(250,176,16,.93) 58%,rgba(226,134,0,.88) 86%,rgba(204,112,0,.72) 100%);box-shadow:inset -1.5px -2.5px 4px rgba(150,80,0,.32),0 2px 3px rgba(120,70,0,.16);transform:translate3d(0,0,0)}
-.egg-drip b::before{content:"";position:absolute;left:24%;top:15%;width:28%;height:22%;border-radius:50%;background:rgba(255,255,255,.95);transform:rotate(-24deg)}
-.egg-drip b::after{content:"";position:absolute;right:20%;bottom:20%;width:14%;height:14%;border-radius:50%;background:rgba(255,250,220,.7)}
-.egg-drips.on .egg-drip b{animation:eggDripRun var(--t,8s) cubic-bezier(.4,.02,.3,1) var(--delay,0s) both}
-@keyframes eggDripRun{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--dx,0px),var(--fall,120px),0)}}
-@media (prefers-reduced-motion:reduce){
-  .egg-splash.on,.egg-splash-img.pop{animation:none;opacity:1;transform:none}
-  .egg-drips.on .egg-drip i{animation:none;transform:scaleY(1)}
-  .egg-drips.on .egg-drip b{animation:none;transform:translate3d(var(--dx),var(--fall),0)}
-}
+/* ============ v20 · Screen 2 · real passionfruit burst film (4s, white → multiply) full-bleed over the home text ============ */
+.egg-video{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:20;pointer-events:none;mix-blend-mode:multiply;background:transparent;opacity:0;transition:opacity .4s ease;will-change:opacity}
+.egg-video.on{opacity:1}
+.egg-video[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.egg-video{transition:opacity .4s ease}}
 
 
 /* full-bleed screens: no reserved white scrollbar strip */
@@ -628,11 +609,7 @@ html:has(#viewContact:not([hidden])){scrollbar-gutter:auto;overflow:hidden}
 <!-- ===== Screen 2 · Home · statement alone + 3 chapters ===== -->
 <section class="view view-home" id="viewHome" data-view="home" aria-label="Home" hidden>
   <div class="home-index" aria-hidden="true"><span id="homeIndexNum">01</span></div>
-  <div class="egg-splash" id="eggSplash" aria-hidden="true" hidden>
-    <img class="egg-splash-img" id="eggSplashImg" src="assets/passionfruit-real-splash.jpg?v=19" alt="" draggable="false" decoding="async">
-  </div>
-  <div class="egg-drips" id="eggDrips" aria-hidden="true" hidden></div>
-  <canvas class="egg-canvas" id="eggCanvas" aria-hidden="true"></canvas>
+  <video class="egg-video" id="pfVideo" src="assets/passionfruit-pop.mp4?v=20" poster="assets/passionfruit-pop-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden></video>
   <button class="egg-toggle" id="eggToggle" type="button" aria-label="Passionfruit mode — reset to cobalt" hidden><i aria-hidden="true"></i>Passionfruit · on <b>— Reset</b></button>
   <div class="home-wrap">
     <header class="home-top">
@@ -915,7 +892,7 @@ function swapText(el, text){
 /* ================= MASTHEAD / HERO ================= */
 function renderHero(){
   const hp='<button type="button" class="hero-pill" id="heroPersp"><span class="hero-ptext" id="heroPerspText"></span><span class="hero-pcycle" aria-hidden="true">⇄</span></button>';
-  heroSub.innerHTML='<span class="hl-line">I work across '+hp+',</span><span class="hl-line">between Seoul and<span class="hl-tail"> everywhere<span class="egg-dot" id="eggDot" role="button" tabindex="0" aria-label="Passionfruit — a hidden note">.</span></span></span>';
+  heroSub.innerHTML='<span class="hl-line">I work across '+hp+',</span><span class="hl-line">between Seoul and<span class="hl-tail"> everywhere<span class="egg-dot" id="eggDot" role="button" tabindex="0" aria-label="Passionfruit — a hidden note"><img class="egg-whole" id="eggWhole" src="assets/passionfruit-whole.jpg?v=20" alt="" aria-hidden="true" draggable="false" decoding="async">.</span></span></span>';
   const pt=$("heroPerspText");
   if(pt) pt.textContent=PERSPECTIVES[persp].label;
   const hpEl=$("heroPersp");
@@ -999,211 +976,83 @@ function setIndexMark(i, animate){
   });
 })();
 
-/* v19 · passionfruit easter egg — REAL splash: the period “.” pops the real passionfruit splash photograph
-   (assets/passionfruit-real-splash.jpg, white background → mix-blend-mode:multiply so only the pulp & seeds cling to the
-   page) with a springy scale 0.15 → 1.08 → 1.0 (320ms) anchored on the dot, plus a light gold shockwave ring on eggCanvas.
-   From ~0.35s the whole photo slides slowly down the page (26–42px over 6–9s, viscous ease) while 3 glossy golden drops
-   run down the “glass” from the photo's own drip trails and stay there. Click “.” again / Reset → everything fades out. */
+/* v20 · passionfruit easter egg — a real whole purple passionfruit rests on the period of “everywhere.”
+   (assets/passionfruit-whole.jpg, white → multiply, soft breathing pulse). Clicking the period pops the real 4s film
+   (assets/passionfruit-pop.mp4, 1024×576, white background → mix-blend-mode:multiply) full-bleed over Screen 2: the
+   fruit bursts and the golden pulp + seeds run down the glass. On “ended” the last dripping frame stays frozen on
+   screen (no loop, no seek). Clicking the period again / “PASSIONFRUIT · ON — RESET” fades the film out over 0.4s,
+   rewinds it to 0 and the whole fruit comes back. */
 const egg = (function(){
-  const cv=$("eggCanvas");
-  const viewHome=$("viewHome"), tog=$("eggToggle");
-  const splash=$("eggSplash"), splashImg=$("eggSplashImg"), dripsBox=$("eggDrips");
-  if(!cv || !cv.getContext) return {toggle:function(){}, off:function(){}, isOn:function(){ return false; }, info:function(){ return {}; }};
-  const ctx=cv.getContext("2d");
-  const TAU=Math.PI*2;
-  let W=0,H=0,DPR=1;
-  let active=false, rafId=0, t0=0, tm=0, ringing=false;
-  let rings=[], ox=0, oy=0, toggleTimer=0, hideTimer=0;
-  let geo={left:0,top:0,w:0,h:0,slide:34,sd:7.5};
-  function rnd(a,b){ return a+Math.random()*(b-a); }
-  function layout(){
-    DPR=Math.min(window.devicePixelRatio||1, 2);
-    W=window.innerWidth||1; H=window.innerHeight||1;
-    const pw=Math.round(W*DPR), ph=Math.round(H*DPR);
-    if(cv.width!==pw || cv.height!==ph){ cv.width=pw; cv.height=ph; }
-  }
-  function drawRings(t){
-    if(!rings.length) return;
-    const base=Math.max(64, Math.min(W,H)*0.17);
-    for(let i=0;i<rings.length;i++){
-      const rg=rings[i], age=t-rg.delay;
-      if(age<0 || age>rg.dur) continue;
-      const p=age/rg.dur;                              /* 0 → 1 over 420ms */
-      const e=1-Math.pow(1-p,2.2);                     /* quick burst out */
-      const scale=rg.from+(rg.to-rg.from)*e;           /* 0.2 → 3.6 */
-      const r=base*scale;
-      const fade=Math.pow(1-p,1.25);
-      ctx.save();
-      ctx.globalCompositeOperation="source-over";
-      /* soft gold halo just behind the leading edge */
-      ctx.beginPath(); ctx.arc(ox,oy,r*1.015,0,TAU);
-      ctx.strokeStyle="rgba(255,184,0,"+(rg.soft*fade).toFixed(3)+")";
-      ctx.lineWidth=Math.max(1.2, base*rg.lw*1.9*(1-0.55*p)); ctx.stroke();
-      /* crisp bright leading ring */
-      ctx.beginPath(); ctx.arc(ox,oy,r,0,TAU);
-      ctx.strokeStyle="rgba(255,214,60,"+(rg.al*fade).toFixed(3)+")";
-      ctx.lineWidth=Math.max(1.0, base*rg.lw*(1-0.45*p)); ctx.stroke();
-      ctx.restore();
-    }
-    /* white-gold pop flash right at the dot (first ~150ms) */
-    if(t<0.16){
-      const f=1-t/0.16;
-      const fr=base*1.05*(0.5+0.5*Math.min(1, t/0.05));
-      const g=ctx.createRadialGradient(ox,oy,0,ox,oy,fr);
-      g.addColorStop(0,"rgba(255,244,180,"+(0.9*f).toFixed(3)+")");
-      g.addColorStop(0.42,"rgba(255,206,44,"+(0.42*f).toFixed(3)+")");
-      g.addColorStop(1,"rgba(255,184,0,0)");
-      ctx.save(); ctx.globalCompositeOperation="source-over"; ctx.fillStyle=g;
-      ctx.beginPath(); ctx.arc(ox,oy,fr,0,TAU); ctx.fill(); ctx.restore();
-    }
-  }
-  function ringStep(ts){
-    if(!active || !ringing) return;
-    rafId=requestAnimationFrame(ringStep);
-    if(!t0) t0=ts;
-    tm=(ts-t0)/1000;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.clearRect(0,0,W,H);
-    drawRings(tm);
-    if(tm>0.60){
-      ringing=false;
-      if(rafId) cancelAnimationFrame(rafId); rafId=0;
-      ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-    }
-  }
-  /* the real photo is 864×1152 (ratio .75); its pulp core sits at (50%, 43%). We anchor that on the period and size it
-     so the splash + its drip trails fit the viewport height below the dot (width-capped on narrow phones). */
-  function buildSplash(px,py){
-    /* pulp core at (50%, 43%) of the photo; the photo's bottom edge lands at ≈88% of the viewport so its drip tips
-       finish on-screen and the 3 golden drops can keep running down the remaining glass */
-    const coreY=Math.min(py, H*0.40);
-    let ih=Math.min((H*0.88 - coreY)/0.57, (W*1.10)/0.75, 1240);
-    ih=Math.max(300, ih);
-    const iw=ih*0.75;
-    geo={left:px-0.50*iw, top:coreY-0.43*ih, w:iw, h:ih,
-         slide:Math.round(rnd(26,42)), sd:+(rnd(6.0,9.0)).toFixed(2)};
-    splash.style.left=geo.left.toFixed(1)+"px";
-    splash.style.top=geo.top.toFixed(1)+"px";
-    splash.style.width=iw.toFixed(1)+"px";
-    splash.style.height=ih.toFixed(1)+"px";
-    splash.style.setProperty("--slide", geo.slide+"px");
-    splash.style.setProperty("--sd", geo.sd+"s");
-    /* the pop springs out of the period itself (origin = dot position inside the photo) */
-    const oyPct=Math.max(0, Math.min(100, (py-geo.top)/ih*100));
-    splashImg.style.transformOrigin="50% "+oyPct.toFixed(2)+"%";
-  }
-  /* 3 golden drops born on the photo's own drip trails (x-fractions of the image) — they run down the glass and stay */
-  const DRIP_SPECS=[
-    {fx:0.281, fy:0.872, wf:0.028, delay:0.45, t:8.4, dx:-0.45},   /* left trail tip (0.865) */
-    {fx:0.635, fy:0.938, wf:0.031, delay:0.80, t:9.8, dx: 0.42},   /* mid-right bulb (0.933) */
-    {fx:0.789, fy:0.832, wf:0.025, delay:1.10, t:9.0, dx: 0.35}    /* far-right tip (0.826) */
-  ];
-  function buildDrips(){
-    dripsBox.innerHTML="";
-    const stop=H - Math.max(18, H*0.035);
-    for(let i=0;i<DRIP_SPECS.length;i++){
-      const d=DRIP_SPECS[i];
-      const w=Math.max(8.5, geo.w*d.wf), h=w*1.42;
-      const x=Math.max(8, Math.min(W-8, geo.left + d.fx*geo.w));
-      const y=geo.top + d.fy*geo.h;
-      const fall=Math.max(48, stop - y);
-      const el=document.createElement("span"); el.className="egg-drip";
-      el.style.left=x.toFixed(1)+"px"; el.style.top=y.toFixed(1)+"px";
-      el.style.setProperty("--w", w.toFixed(1)+"px");
-      el.style.setProperty("--h", h.toFixed(1)+"px");
-      el.style.setProperty("--fall", fall.toFixed(1)+"px");
-      el.style.setProperty("--dx", (d.dx*w).toFixed(1)+"px");
-      el.style.setProperty("--t", d.t+"s");
-      el.style.setProperty("--delay", d.delay+"s");
-      const tail=document.createElement("i"), bead=document.createElement("b");
-      el.appendChild(tail); el.appendChild(bead);
-      dripsBox.appendChild(el);
-    }
-  }
-  function start(px,py){
-    clearTimeout(hideTimer); hideTimer=0;
-    layout();
-    ox=px; oy=py;
-    active=true;
-    rings=[
-      {delay:0.000, dur:0.420, from:0.2, to:3.6, lw:0.052, al:0.95, soft:0.26},
-      {delay:0.055, dur:0.420, from:0.2, to:2.6, lw:0.030, al:0.55, soft:0.14}
-    ];
-    viewHome.classList.add("egg-on");
-    buildSplash(px,py);
-    buildDrips();
-    /* re-trigger the pop / slide / drip animations from the top */
-    splash.classList.remove("on"); dripsBox.classList.remove("on"); splashImg.classList.remove("pop");
-    splash.style.transform=""; splashImg.style.transform="";
-    for(let i=0;i<dripsBox.children.length;i++){
-      const el=dripsBox.children[i];
-      for(let k=0;k<2;k++) el.children[k].style.transform="";
-    }
-    splash.hidden=false; dripsBox.hidden=false;
-    void splash.offsetWidth; void dripsBox.offsetWidth; void splashImg.offsetWidth;
-    splash.classList.add("on"); dripsBox.classList.add("on"); splashImg.classList.add("pop");
-    ringing=true; t0=0; tm=0;
-    if(rafId) cancelAnimationFrame(rafId);
-    rafId=requestAnimationFrame(ringStep);
+  const v=$("pfVideo"), viewHome=$("viewHome"), tog=$("eggToggle");
+  function dotEl(){ return document.getElementById("eggDot"); }
+  function wholeEl(){ return document.getElementById("eggWhole"); }
+  if(!v || !viewHome) return {toggle:function(){}, off:function(){}, isOn:function(){ return false; }, info:function(){ return {}; }};
+  let active=false, toggleTimer=0, hideTimer=0;
+  v.loop=false;
+  try{ v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline",""); }catch(_){}
+  try{ v.pause(); }catch(_){}
+  function showToggle(delay){
     clearTimeout(toggleTimer);
     toggleTimer=setTimeout(function(){
       if(!active || !tog) return;
       tog.hidden=false;
       requestAnimationFrame(function(){ tog.classList.add("show"); });
-    }, 5000);
+    }, delay==null?5000:delay);
+  }
+  function start(){
+    clearTimeout(hideTimer); hideTimer=0;
+    active=true;
+    viewHome.classList.add("egg-on");
+    const d0=dotEl(); if(d0) d0.setAttribute("aria-pressed","true");
+    v.hidden=false;
+    void v.offsetWidth;
+    v.classList.remove("ended");
+    v.classList.add("on");
+    try{ v.pause(); }catch(_){}
+    try{ v.currentTime=0; }catch(_){}
+    let pr=null;
+    try{ pr=v.play(); }catch(_){}
+    if(pr && pr.catch) pr.catch(function(){ /* blocked playback → poster frame stays; the reset button lets the visitor retry */ });
+    showToggle(4500);
   }
   function off(){
     if(!active) return;
-    active=false; ringing=false;
+    active=false;
     clearTimeout(toggleTimer);
-    if(rafId) cancelAnimationFrame(rafId); rafId=0;
-    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     viewHome.classList.remove("egg-on");
-    if(tog){ tog.classList.remove("show"); }
-    /* freeze the slide / drip animations where they are so the splash fades out in place instead of snapping back */
-    try{ const st=getComputedStyle(splash).transform; if(st && st!=="none") splash.style.transform=st; }catch(_){}
-    for(let i=0;i<dripsBox.children.length;i++){
-      const el=dripsBox.children[i];
-      for(let k=0;k<2;k++){ try{ const t=getComputedStyle(el.children[k]).transform; if(t && t!=="none") el.children[k].style.transform=t; }catch(_){} }
-    }
-    splash.classList.remove("on"); dripsBox.classList.remove("on");
+    const d1=dotEl(); if(d1) d1.removeAttribute("aria-pressed");
+    if(tog) tog.classList.remove("show");
+    v.classList.remove("on");                 /* opacity → 0 over 0.4s */
     clearTimeout(hideTimer);
     hideTimer=setTimeout(function(){
       if(active) return;
-      splash.hidden=true; dripsBox.hidden=true;
-      splash.style.transform=""; splashImg.style.transform="";
-      splashImg.classList.remove("pop");
-      dripsBox.innerHTML="";
+      try{ v.pause(); }catch(_){}
+      try{ v.currentTime=0; }catch(_){}
+      v.hidden=true;
       if(tog) tog.hidden=true;
-    }, 560);
+    }, 430);
   }
-  function toggle(dotEl){
-    if(active){ off(); return; }
-    const r=dotEl.getBoundingClientRect();
-    start(r.left+r.width*0.5, r.top+r.height*0.56);
-  }
-  window.addEventListener("resize", function(){
-    if(active){
-      layout();
-      ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-    }
+  v.addEventListener("ended", function(){
+    if(!active) return;
+    v.classList.add("ended");                 /* last dripping frame stays on screen for good */
+    if(tog){ tog.hidden=false; requestAnimationFrame(function(){ tog.classList.add("show"); }); }
   });
+  v.addEventListener("error", function(){ if(active && tog){ tog.hidden=false; requestAnimationFrame(function(){ tog.classList.add("show"); }); } });
+  function toggle(){
+    if(active){ off(); return; }
+    start();
+  }
   if(tog) tog.addEventListener("click", function(){ off(); });
-  return {toggle:toggle, off:off, isOn:function(){ return active; },
+  return {toggle:toggle, off:off, isOn:function(){ return active; }, play:start,
     info:function(){
-      const d=[];
-      for(let i=0;i<dripsBox.children.length;i++){
-        const el=dripsBox.children[i], tl=el.children[0], bd=el.children[1];
-        d.push({x:Math.round(parseFloat(el.style.left)), y:Math.round(parseFloat(el.style.top)),
-                fall:+parseFloat(el.style.getPropertyValue("--fall")).toFixed(1),
-                w:+parseFloat(el.style.getPropertyValue("--w")).toFixed(1),
-                bead:getComputedStyle(bd).transform, tail:getComputedStyle(tl).transform});
-      }
-      return {on:active, tm:+tm.toFixed(3), w:W, h:H, ox:Math.round(ox), oy:Math.round(oy),
-        geo:{left:Math.round(geo.left), top:Math.round(geo.top), w:Math.round(geo.w), h:Math.round(geo.h), slide:geo.slide, sd:geo.sd},
-        splashHidden:splash.hidden, splashOpacity:+getComputedStyle(splash).opacity, splashCls:splash.className,
-        imgCls:splashImg.className, imgTransform:getComputedStyle(splashImg).transform, splashTransform:getComputedStyle(splash).transform,
-        blend:getComputedStyle(splash).mixBlendMode, src:splashImg.currentSrc.split('/').pop(), drips:d};
+      let wr=null, dr=null;
+      try{ const w=wholeEl(); if(w){ const r=w.getBoundingClientRect(); wr={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),op:+getComputedStyle(w).opacity,blend:getComputedStyle(w).mixBlendMode,src:(w.currentSrc||"").split("/").pop()}; } }catch(_){}
+      try{ const d=dotEl(); if(d){ const r=d.getBoundingClientRect(); dr={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; } }catch(_){}
+      const cs=getComputedStyle(v);
+      return {on:active, readyState:v.readyState, currentTime:+v.currentTime.toFixed(2), duration:+(v.duration||0).toFixed(2),
+        ended:v.ended, paused:v.paused, opacity:+cs.opacity, blend:cs.mixBlendMode, fit:cs.objectFit, z:cs.zIndex,
+        cls:v.className, hidden:v.hidden, src:(v.currentSrc||"").split('/').pop(), loop:v.loop, muted:v.muted,
+        whole:wr, dot:dr, toggleHidden:tog?tog.hidden:null, toggleShown:tog?tog.classList.contains("show"):null};
     }};
 })();
 try{ window.__egg = egg; }catch(_){}
@@ -1437,11 +1286,11 @@ function setSheetInert(on){
     try{ sheetCard.inert = false; }catch(_){}
   }
 }
-/* ================= v19 · SCREEN 4 · COTTON SHEET → 4.8s 3D ORIGAMI PAPER BOAT → WHITE-MIST HANDOFF → LIVE SZA·SOS OCEAN FILM → SENT TO CLEO =================
-   Pressing ✓ folds the full-bleed printed cotton page (origamiCanvas, 60fps) into the paper boat in 4.8 seconds. The finished boat floats
-   a breath, then dissolves in the same white mist as the paper straight into the real ocean film (assets/sos-ocean-boat.mp4): the low-poly
-   boat is gone and only the lapping sea + its small cotton boat remain. ~1.8s after the mist parts, “Sent to Cleo” + actions fade in over
-   the sky, and the sea keeps looping until “Write again” brings the full-bleed cotton form back. “Skip →” jumps straight to the sea + card. */
+/* ================= v20 · SCREEN 4 · PURE-WHITE 3D ORIGAMI FOLD → BREATH → GRAVITY DROP INTO THE RISING SZA·SOS SEA → RIPPLE RINGS → SENT TO CLEO =================
+   Pressing ✓ hides the cotton paper (pure #FFFFFF behind the canvas) and folds the page into the paper boat (origamiCanvas, 60fps). The
+   finished boat takes a short breath, then drops with gravity toward the small paper boat in the real ocean film (assets/sos-ocean-boat.mp4)
+   that rises softly from below; on touch-down two white ripple rings spread and the 3D boat hands over to the film's boat. ~1.8s later
+   “Sent to Cleo” + actions fade in over the sea. “Write again” brings the cotton form back; “Skip →” jumps straight to the sea + card. */
 let sentTimers=[];
 function clearSent(){ sentTimers.forEach(clearTimeout); sentTimers=[]; }
 let foldTimers=[];
@@ -1477,11 +1326,12 @@ function handoffToOcean(immediate){
   if(contactState!=="sent") return;
   const vc=$("viewContact");
   const first=!vc.classList.contains("is-sent");
+  const fromDrop=vc.classList.contains("is-dropping");   /* v20 · the sea is already playing from the drop → do not rewind it */
   clearFold();
   setSkip(false);
   stage.dataset.state="sent"; stage.dataset.phase="sent";
-  oceanPlayFromStart();
-  vc.classList.remove("is-folding");
+  if(!fromDrop) oceanPlayFromStart();
+  vc.classList.remove("is-folding","is-dropping");
   vc.classList.add("is-sent");
   clearSent();
   if(immediate || !first) showEnvelope();
@@ -1509,7 +1359,10 @@ function foldToEnvelope(){
   setSkip(true);
   foldTimers.push(setTimeout(function(){ stage.dataset.state="foldB"; stage.dataset.phase="foldB"; }, 1030));   /* corners */
   foldTimers.push(setTimeout(function(){ stage.dataset.state="foldC"; stage.dataset.phase="foldC"; }, 1790));   /* hat */
-  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldD"; stage.dataset.phase="foldD"; }, 3070));   /* boat */
+  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldD"; stage.dataset.phase="foldD"; }, Math.round(origami.DROP[0]*origami.DURATION)-510));   /* boat */
+  foldTimers.push(setTimeout(function(){ stage.dataset.phase="hold"; }, Math.round(origami.HOLD[0]*origami.DURATION)));   /* breath */
+  foldTimers.push(setTimeout(function(){ stage.dataset.phase="drop"; vc.classList.add("is-dropping"); oceanPlayFromStart(); }, Math.round(origami.DROP[0]*origami.DURATION)));   /* sea rises from below as the boat falls */
+  foldTimers.push(setTimeout(function(){ stage.dataset.phase="splash"; }, Math.round(origami.SPLASH*origami.DURATION)));   /* ripple rings */
   foldTimers.push(setTimeout(function(){ stage.dataset.phase="done"; }, origami.DURATION));
 }
 function rewriteSheet(){
@@ -1517,7 +1370,7 @@ function rewriteSheet(){
   contactState="form";
   clearSent(); clearFold(); origami.stop(); setSkip(false);
   const vc=$("viewContact");
-  vc.classList.remove("is-sent-title","is-folding");
+  vc.classList.remove("is-sent-title","is-folding","is-dropping");
   vc.classList.remove("is-sent");            /* the sea fades out softly while the full-bleed cotton sheet returns */
   sentTimers.push(setTimeout(function(){
     envScene.hidden=true; envActions.hidden=true;
@@ -1546,8 +1399,11 @@ const origami = (function(){
   let ctx = cv.getContext("2d");
   const DURATION = 4800;    /* v19 · 4.8s — fold (0–3.84s) + a breath of float (t 0.80–0.86) → white-mist handoff to the live sea */
   const DUR = DURATION;
-  const T_SHRINK=[0.000,0.062], T_FOLD1=[0.062,0.215], T_CORNER=[0.215,0.372], T_CUFF=[0.372,0.522], T_DIAM=[0.522,0.640], T_BOAT=[0.640,0.800];
-  const T_HANDOFF=0.860;    /* 4.13s · boat complete & bobbing → white-mist handoff to the real sea */
+  const T_SHRINK=[0.000,0.062], T_FOLD1=[0.062,0.215], T_CORNER=[0.215,0.372], T_CUFF=[0.372,0.522], T_DIAM=[0.522,0.615], T_BOAT=[0.615,0.720];
+  const T_HOLD=[0.720,0.768];    /* 3.46–3.69s · boat complete → a short breath before the drop */
+  const T_DROP=[0.768,0.885];    /* 3.69–4.25s · gravity drop down to the sea surface + shrink */
+  const T_SPLASH=0.885;          /* 4.25s · touch-down: 2 white ripple rings */
+  const T_HANDOFF=0.905;         /* 4.34s · baton touch to the real ocean boat → Sent to Cleo */
   const PI=Math.PI, D2R=PI/180, TAU=PI*2;
   const clamp=function(x,a,b){ return x<a?a:(x>b?b:x); };
   const ss=function(x){ x=clamp(x,0,1); return x*x*(3-2*x); };
@@ -1959,20 +1815,45 @@ const origami = (function(){
   /* ---------- boat draw ---------- */
   /* v19 · camera & geometry for phase 2: hat → diamond → 3D cotton boat, then a short weightless float.
      No sea is drawn on the canvas any more: the live ocean film takes over underneath in the white-mist handoff. */
+  function coverPt(nx, ny){
+    /* viewport px of a (nx, ny) normalised point of the 1280×720 ocean film shown with object-fit:cover; 50% 50% */
+    const ar=1280/720;
+    let dw, dh;
+    if(W/H > ar){ dw=W; dh=W/ar; } else { dh=H; dw=H*ar; }   /* object-fit:cover — the larger scale wins */
+    return {x:(W-dw)/2 + nx*dw, y:(H-dh)/2 + ny*dh, s:dh/720};
+  }
+  const REAL_BOAT_NX=0.498, REAL_BOAT_NY=0.856;   /* waterline centre of the paper boat in frame 0 of sos-ocean-boat.mp4 */
+  const REAL_BOAT_W=168;                          /* its width in film pixels (1280 wide) */
   function boatStateAt(t){
-    const u1=eio(ph(t,T_DIAM[0],T_DIAM[1]));      /* 2.51–3.07s · hat opens into the diamond */
-    const u2=eio(ph(t,T_BOAT[0],T_BOAT[1]));      /* 3.07–3.84s · diamond folds out into the 3D cotton boat */
+    const u1=eio(ph(t,T_DIAM[0],T_DIAM[1]));      /* hat opens into the diamond */
+    const u2=eio(ph(t,T_BOAT[0],T_BOAT[1]));      /* diamond folds out into the 3D cotton boat */
     const tm=(curT*DURATION)/1000;                 /* world seconds for the gentle bobbing */
-    const bobK=ss(ph(t,T_BOAT[1]-0.030,T_BOAT[1]+0.045));   /* bobbing swells in as the boat is finished */
+    const settle=ss(ph(t,T_HOLD[0]-0.010,T_HOLD[0]+0.016));   /* the idle bob dies out as the breath begins */
+    const bobK=ss(ph(t,T_BOAT[1]-0.030,T_BOAT[1]+0.012))*(1-settle);
     const bobY=Math.sin(tm*2.35)*0.026*bobK + Math.sin(tm*3.7+1.0)*0.008*bobK;
-    const pitch=0.20*ss(ph(t,T_DIAM[0],T_BOAT[1])) + 0.015*Math.sin(tm*2.1+0.4)*bobK + 0.005*Math.sin(tm*3.4)*bobK;
-    const roll =0.030*Math.sin(tm*1.9+0.2)*bobK + 0.011*Math.sin(tm*3.0+1.2)*bobK;
-    const yaw  =0.20*ss(ph(t,T_DIAM[0]+0.02,T_BOAT[1]+0.03)) - 0.12*ss(ph(t,T_BOAT[1],T_HANDOFF+0.05));
-    const sBase=P*(1 + (zoomBoat-1)*u2);
+    const holdE=ss(ph(t,T_HOLD[0],T_HOLD[0]+0.032));          /* breath: a soft lift + a hair of scale */
+    const dropLin=ph(t,T_DROP[0],T_DROP[1]);                  /* 0 → 1 through the fall */
+    const dropE=Math.pow(dropLin, 2.2);                       /* gravity: slow start, quick drop */
+    const contact=ss(ph(t,T_SPLASH,T_SPLASH+0.05));           /* sinks a little at touch-down */
+    const pitch=0.20*ss(ph(t,T_DIAM[0],T_BOAT[1])) + 0.015*Math.sin(tm*2.1+0.4)*bobK + 0.005*Math.sin(tm*3.4)*bobK + 0.26*dropE;
+    const roll =0.030*Math.sin(tm*1.9+0.2)*bobK + 0.011*Math.sin(tm*3.0+1.2)*bobK + 0.05*Math.sin(dropLin*2.6)*dropLin;
+    const yaw  =0.20*ss(ph(t,T_DIAM[0]+0.02,T_BOAT[1]+0.03)) - 0.10*ss(ph(t,T_HOLD[0],T_HANDOFF+0.05));
+    const sEnd=P*zoomBoat;
+    const lp=coverPt(REAL_BOAT_NX, REAL_BOAT_NY);
+    const realW=REAL_BOAT_W*lp.s;
+    const kLand=clamp(realW/(2.36*sEnd), 0.16, 0.92);         /* shrink (or barely shrink on phones) until the 3D boat matches the real boat in the film */
+    const k=(1+0.030*holdE*(1-dropLin))*(1-(1-kLand)*dropE)*(1-0.22*contact);
+    const sBase=P*(1+(zoomBoat-1)*u2)*k;
     const cyAnchor=lerp(lerp(0, 1.0, u1), -0.14, u2) + bobY;
-    const ox=W*0.5;
-    const oy=H*0.5 - 0.014*H*ss(ph(t,T_BOAT[1],T_HANDOFF));   /* a hair of lift as it floats free */
-    return {u1:u1, u2:u2, sBase:sBase, cyAnchor:cyAnchor, pitch:pitch, roll:roll, yaw:yaw, ox:ox, oy:oy, tm:tm};
+    const ox=W*0.5, oy=H*0.5;
+    /* the hull line (local y 0.60) travels from the centre of the page to the real boat's waterline */
+    const CY_HULL=0.60;
+    const pxC=ox;
+    const pyC=oy + (CY_HULL-cyAnchor)*sBase;
+    const lift=0.030*H*holdE*(1-dropE);
+    const dx=(lp.x-pxC)*dropE;
+    const dy=(lp.y-pyC)*dropE - lift;
+    return {u1:u1, u2:u2, sBase:sBase, cyAnchor:cyAnchor, pitch:pitch, roll:roll, yaw:yaw, ox:ox+dx, oy:oy+dy, tm:tm, k:k, dropE:dropE, contact:contact, lp:lp, realW:realW};
   }
 
   function triNormalZ(a,b,c){
@@ -2101,15 +1982,56 @@ const origami = (function(){
     ctx.clearRect(0,0,W,H);
     ctx.imageSmoothingEnabled=true;
 
-    /* v19 · the finished boat floats a breath, then the whole canvas dissolves in the same white mist as the cotton paper
-       (t 0.86 → 0.985) and hands over to the real ocean film underneath */
-    const masterFade = 1 - ss(ph(t,T_HANDOFF,0.985));
+    /* v20 · fold → breath → gravity drop into the sea revealed from below → 2 white ripple rings → the real ocean boat */
     if(t<T_CUFF[1]){ renderPhase1(t); return; }
 
     const st=boatStateAt(t);
+    const gone=ss(ph(t,T_SPLASH,T_SPLASH+0.055));
+    if(gone<0.999){
+      ctx.save();
+      ctx.globalAlpha=1-gone;
+      drawBoat(t, st);
+      ctx.restore();
+    }
+    drawSplash(t, st);
+  }
+  /* v20 · touch-down: a small white flash + two delicate white elliptical ripple rings spreading on the sea surface */
+  function drawSplash(t, st){
+    const age=(t-T_SPLASH)*DURATION/1000;     /* seconds since touch-down */
+    if(age<0 || age>1.30) return;
+    const lp=st.lp, realW=st.realW;
+    const cx=lp.x, cy=lp.y+realW*0.02;
     ctx.save();
-    ctx.globalAlpha=masterFade;
-    drawBoat(t, st);
+    ctx.globalCompositeOperation="source-over";
+    if(age<0.30){
+      const f=1-age/0.30;
+      const fr=realW*0.55;
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,fr);
+      g.addColorStop(0,"rgba(255,255,255,"+(0.50*f).toFixed(3)+")");
+      g.addColorStop(0.5,"rgba(255,255,255,"+(0.20*f).toFixed(3)+")");
+      g.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.save(); ctx.translate(cx,cy); ctx.scale(1,0.34); ctx.translate(-cx,-cy);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,fr,0,TAU); ctx.fill(); ctx.restore();
+    }
+    const rings=[
+      {delay:0.00, dur:0.66, from:0.26, to:1.05, lw:2.4, al:0.95},
+      {delay:0.09, dur:0.86, from:0.20, to:1.55, lw:1.7, al:0.72}
+    ];
+    for(let i=0;i<rings.length;i++){
+      const r=rings[i], a=age-r.delay;
+      if(a<0 || a>r.dur) continue;
+      const p=a/r.dur;
+      const e=1-Math.pow(1-p,2.6);
+      const rx=realW*(r.from+(r.to-r.from)*e);
+      const ry=rx*0.30;
+      const fade=Math.pow(1-p,1.35);
+      ctx.beginPath(); ctx.ellipse(cx,cy,rx*1.02,ry*1.06,0,0,TAU);
+      ctx.strokeStyle="rgba(255,255,255,"+(r.al*0.30*fade).toFixed(3)+")";
+      ctx.lineWidth=Math.max(1.2, r.lw*2.6*(1-0.45*p)); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx,cy,rx,ry,0,0,TAU);
+      ctx.strokeStyle="rgba(255,255,255,"+(r.al*fade).toFixed(3)+")";
+      ctx.lineWidth=Math.max(0.8, r.lw*(1-0.5*p)); ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -2146,10 +2068,14 @@ const origami = (function(){
     tNow=clamp(+t||0,0,1); render(); return tNow;
   }
   function resize(){ layout(); if(hasFrame && !cv.hidden) render(); }
-  function info(){ return {playing:playing, t:+tNow.toFixed(3), hidden:cv.hidden, w:W, h:H, dpr:DPR, P:+P.toFixed(1), zoomBoat:+zoomBoat.toFixed(2), landK:+landK.toFixed(2), DURATION:DURATION, dur:DURATION, handoff:T_HANDOFF, paperReady:paperReady}; }
+  function info(){
+    const st=(tNow>=T_CUFF[1]) ? boatStateAt(tNow) : null;
+    return {playing:playing, t:+tNow.toFixed(3), hidden:cv.hidden, w:W, h:H, dpr:DPR, P:+P.toFixed(1), zoomBoat:+zoomBoat.toFixed(2), DURATION:DURATION, dur:DURATION, handoff:T_HANDOFF, splash:T_SPLASH, drop:T_DROP, hold:T_HOLD, paperReady:paperReady,
+      k:st?+st.k.toFixed(3):null, ox:st?Math.round(st.ox):null, oy:st?Math.round(st.oy):null, lp:st?{x:Math.round(st.lp.x),y:Math.round(st.lp.y),s:+st.lp.s.toFixed(3)}:null, realW:st?Math.round(st.realW):null, sBase:st?+st.sBase.toFixed(1):null};
+  }
 
   window.addEventListener("resize", function(){ if(!cv.hidden) resize(); });
-  return {play:play, stop:stop, setT:setT, resize:resize, info:info, DURATION:DURATION, HANDOFF:T_HANDOFF};
+  return {play:play, stop:stop, setT:setT, resize:resize, info:info, DURATION:DURATION, HANDOFF:T_HANDOFF, SPLASH:T_SPLASH, DROP:T_DROP, HOLD:T_HOLD};
 })();
 try{ window.__origami = origami; }catch(_){}
 
