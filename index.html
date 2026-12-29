@@ -10,10 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bluuhiiver.github.io/cleo-park/">
 <meta property="og:title" content="Cleo Park — Portfolio">
-<meta property="og:description" content="Film · Global · Growth — between Seoul and everywhere.">
+<meta property="og:description" content="Film, growth and games, between Seoul and everywhere.">
 <meta property="og:site_name" content="Cleo Park — Portfolio">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=25">
+<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=35">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -528,10 +528,16 @@ const Paper=(function(){
   fc.addEventListener("click",function(){if(end)end();});
   return {lay:lay,fold:fold,stop:stop,back:back_};
 })();
-/* POST: address of the form service that delivers the letter. Empty = nothing is delivered, so a published page must not say "sent". */
-const POST="",PREVIEW=!/github\.io$/.test(location.hostname);
+/* The letter is delivered by FormSubmit. "Sent" is shown only when the service confirms it; otherwise the visitor gets a mail link. */
+const POST="https://formsubmit.co/ajax/bluuhiiver@gmail.com";
+function deliver(){
+  const stop=new AbortController();setTimeout(function(){stop.abort();},12000);
+  return fetch(POST,{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
+    body:JSON.stringify({name:form.name,company:form.company,email:form.email,"let's talk about":form.what,_subject:"Letter from "+form.name+" ("+form.company+")",_template:"table"})})
+    .then(function(r){return r.json().then(function(d){return r.ok&&String(d.success)==="true";});}).catch(function(){return false;});
+}
 function send(){
-  const got=POST?fetch(POST,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(form)}).then(function(r){return r.ok;},function(){return false;}):Promise.resolve(PREVIEW);
+  const got=deliver();
   Paper.fold(function(){got.then(function(ok){if(at.v!=="contact")return;const c=$("contact");renderContact(ok?"sent":"ready");c.classList.remove("show");void c.offsetWidth;c.classList.add("show");});});
 }
 function render(){
