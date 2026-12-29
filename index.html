@@ -13,18 +13,25 @@
 <meta property="og:description" content="Film, growth and games, between Seoul and everywhere.">
 <meta property="og:site_name" content="Cleo Park — Portfolio">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=35">
+<meta property="og:image" content="https://bluuhiiver.github.io/cleo-park/assets/og-cover.jpg?v=36">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%230047ff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#0d0d0d;--soft:#767676;--blue:#123a78;--x:clamp(20px,2.6vw,40px);--big:clamp(25px,2.25vw,36px)}
+/* Instrument Serif, Grandiflora One, Pinyon Script: SIL Open Font License 1.1.
+   grandiflora.woff2 only holds the Korean letters used on this page; new ones fall back to Pretendard until it is cut again */
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(assets/fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Grandiflora One";src:url(assets/fonts/grandiflora.woff2) format("woff2");font-display:swap;unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7AF}
+:root{--serif:"Instrument Serif","Grandiflora One","Pretendard Variable",Georgia,serif;--ink:#0d0d0d;--soft:#767676;--blue:#123a78;--x:clamp(20px,2.6vw,40px);--big:clamp(27px,2.45vw,40px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:#fff;-webkit-text-size-adjust:100%}
 body{font-family:Inter,"Pretendard Variable",Pretendard,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:hidden;word-break:keep-all}
@@ -32,16 +39,16 @@ button,a{font:inherit;letter-spacing:inherit;color:inherit;background:none;borde
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 #sea{position:fixed;inset:0;width:100%;height:100%;display:block}
 body.nogl{background:#fff url(assets/sea-poster.jpg) bottom/100% 55% no-repeat fixed}
-.nav{position:fixed;z-index:5;left:var(--x);right:var(--x);top:calc(clamp(18px,2.4vw,36px) + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;font-size:var(--big);font-weight:500;letter-spacing:-.045em;line-height:1.22;pointer-events:none;transition:color .9s;color:var(--ink)}
-.nav button,.nav a{pointer-events:auto;color:var(--soft);transition:color .5s}
+.nav{position:fixed;z-index:5;left:var(--x);right:var(--x);top:calc(clamp(18px,2.4vw,36px) + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap;font-family:var(--serif);font-size:var(--big);font-weight:400;letter-spacing:-.022em;line-height:1.22;pointer-events:none;transition:color .9s;color:var(--ink)}
+.nav button,.nav a{pointer-events:auto;padding:.16em 0;color:var(--soft);transition:color .5s}
 .nav i{font-style:normal;color:#c4c4c4;margin:0 .16em;transition:color .5s}
-.nav button:hover,.nav a:hover,.nav .on{color:var(--ink)}
+.nav .on{color:var(--ink)}@media(hover:hover){.nav button:hover,.nav a:hover{color:var(--ink)}}
 .nav .name{color:inherit}
 #dot{padding-right:.3em}#home{min-height:100svh}
 .deep .nav{color:#fff}.deep .nav button,.deep .nav a{color:rgba(255,255,255,.72)}.deep .nav i{color:rgba(255,255,255,.4)}
-.deep .nav button:hover,.deep .nav a:hover,.deep .nav .on,.deep .nav .name{color:#fff}
+@media(hover:hover){.deep .nav button:hover,.deep .nav a:hover{color:#fff}}.deep .nav .on,.deep .nav .name{color:#fff}
 .turning .nav,.turning .nav *{transition:color .55s .75s!important}
-.turning:not(.deep) .nav,.turning:not(.deep) .nav *{transition:color .4s 1.1s!important}
+.turning:not(.deep) .nav,.turning:not(.deep) .nav *{transition:color .35s!important}
 .reading .nav{position:absolute}
 main section{display:none;position:relative;z-index:2}
 main section.show{display:block}
@@ -51,30 +58,33 @@ main section.show{display:block}
 #list ol{list-style:none;padding:26vh 0 0}
 #list li{opacity:0;transform:translateY(26px);animation:rise 1.3s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
-#list button{display:block;color:#fff;font-size:clamp(29px,5.1vw,80px);font-weight:500;letter-spacing:-.052em;line-height:1.14;transition:opacity .5s;padding:.04em 0}
-#list ol:hover button:not(:hover){opacity:.42}
+#list button{display:block;color:#fff;font-family:var(--serif);font-size:clamp(36px,min(6.1vw,9.4vh),98px);font-weight:400;letter-spacing:-.028em;line-height:1.02;transition:opacity .5s;padding:.09em 0}
+@media(hover:hover){#list ol:hover button:not(:hover){opacity:.42}}
 #list :focus-visible{outline-color:#fff}
+/* Grandiflora is a hairline; a little ink so it holds on the water */
+.h{-webkit-text-stroke:.017em currentColor;letter-spacing:-.05em}#list button:lang(ko),#work h2:lang(ko){line-height:1.14}#list button:lang(ko){font-size:clamp(35px,min(5.6vw,7.9vh),90px)}#work h2,#work .line{text-wrap:balance}
 /* the tide goes out, words stay on the sand */
 #work{max-width:1180px;padding:clamp(170px,27vh,280px) var(--x) 62vh}
-#work.show{animation:show 1.4s 2.3s both}
+#work>*{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}#work>.in{opacity:1;transform:none}
 @keyframes show{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#work h2{font-size:clamp(34px,5.6vw,88px);font-weight:500;letter-spacing:-.055em;line-height:1.02;max-width:14em}
-#work .line{margin-top:.7em;font-size:var(--big);font-weight:500;letter-spacing:-.04em;line-height:1.24;color:var(--blue)}
+#work h2{font-family:var(--serif);font-size:clamp(44px,7vw,112px);font-weight:400;letter-spacing:-.032em;line-height:.98;max-width:14em}
+#work .line{margin-top:.7em;font-family:var(--serif);font-style:italic;font-size:var(--big);letter-spacing:-.015em;line-height:1.2;color:var(--blue)}#work [lang=ko].line{font-style:normal}
 #work .who{color:var(--soft);font-size:17px;margin-top:10px}
 #work .txt{margin-top:clamp(34px,5vw,64px);max-width:36em;font-size:clamp(17px,1.35vw,20px);line-height:1.62;letter-spacing:-.012em}
 #work .txt p+p{margin-top:.9em}
 #work .nums{display:flex;flex-wrap:wrap;gap:18px clamp(30px,5vw,72px);margin-top:clamp(34px,5vw,60px)}
-#work .nums b{display:block;font-size:clamp(34px,4vw,60px);font-weight:500;letter-spacing:-.055em;line-height:1.05}
+#work .nums b{display:block;font-family:var(--serif);font-size:clamp(44px,5vw,76px);font-weight:400;letter-spacing:-.03em;line-height:1}
 #work .nums span{color:var(--soft);font-size:15px}
 #work .pics{margin-top:clamp(50px,8vw,110px);display:grid;gap:clamp(16px,2vw,28px)}
 #work .pics img{display:block;width:100%;height:auto}
+#work figure{margin:0}#work figcaption{margin-top:9px;color:var(--soft);font-size:15px}#work .pics.duo{grid-template-columns:repeat(2,1fr);align-items:start}#work .pics .wide{grid-column:1/-1}
 #work .pics.three{grid-template-columns:repeat(3,1fr)}
 #work .pics.narrow{max-width:640px}
 #work iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-#work .next{display:inline-block;margin-top:clamp(60px,9vw,120px);font-size:var(--big);font-weight:500;letter-spacing:-.045em;color:var(--soft);transition:color .5s}
-#work .next:hover{color:var(--ink)}
+#work .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(60px,9vw,120px);font-family:var(--serif);font-size:var(--big);letter-spacing:-.022em}#work .more button{padding:.2em 0;color:var(--soft);transition:color .5s}#work .more .next{color:var(--blue)}
+#work .more button:hover{color:var(--ink)}
 /* contact */
-#contact{min-height:100svh;padding:clamp(170px,27vh,300px) var(--x) 0;font-size:clamp(24px,min(4vw,7vh),66px);font-weight:500;letter-spacing:-.05em;line-height:1.34}
+#contact{min-height:100svh;padding:clamp(170px,27vh,300px) var(--x) 0;font-family:var(--serif);font-size:clamp(29px,min(4.6vw,7.8vh),76px);font-weight:400;letter-spacing:-.025em;line-height:1.3}#contact .slot{cursor:text}#contact .slot i{font-family:Inter,sans-serif}#contact .sig{font-family:"Pinyon Script",var(--serif);font-size:clamp(58px,9vw,150px);letter-spacing:0;line-height:1.05;display:block}#contact .hint{display:block;min-height:1.6em;margin-top:.7em;font-family:Inter,"Pretendard Variable",sans-serif;font-size:16px;letter-spacing:-.01em;line-height:1.5;color:#8a5a00}
 #contact.show{animation:show 1.1s .9s both}
 #contact{position:relative;z-index:2;overflow:hidden}
 #contact form{max-width:15.5em;transform-origin:50% 50%}
@@ -93,10 +103,10 @@ body.folding #paper{opacity:0;transition:none}body.folding #fold{z-index:40;poin
 body.folding .nav,body.folding #contact{opacity:0;animation:none}
 body.paper{--blue:#1d46c6}
 #contact .go{color:var(--blue)}
-#contact.sent{padding-top:clamp(120px,17vh,180px)}
-#contact .links{display:block;margin-top:.5em;font-size:max(17px,.42em);letter-spacing:-.02em;color:#5c5c5c}
-#contact .links>*{margin-right:1.1em;display:inline-block;padding:6px 0}#contact .links>*:hover{color:var(--ink)}
-@media(max-width:700px){.nav{gap:0 24px;flex-direction:column}#work .pics.three{grid-template-columns:1fr}#list ol{padding-top:34vh}#contact{padding-top:178px}}
+#contact.sent{padding-top:clamp(138px,20vh,200px)}
+#contact .links{display:block;margin-top:.5em;font-family:Inter,sans-serif;font-size:max(16px,.3em);letter-spacing:-.015em;color:#5c5c5c}
+#contact .links>*{margin-right:.9em;display:inline-block;padding:10px 0}#contact .links>*:last-child{margin-right:0}#contact .slot.miss input::placeholder{color:rgba(29,50,120,.62)}#contact .links>*:hover{color:var(--ink)}
+@media(max-width:700px){.nav{gap:0 24px;flex-direction:column}#work .pics.three{gap:10px}#list ol{padding-top:34vh}#contact{padding-top:178px}#contact.sent{padding-top:168px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 /* the strips behind a phone browser's bars: sky above, sea below */
 html:has(body.athome:not(.nogl)),html:has(body.afloat:not(.paper):not(.reading):not(.deep)){background:#03060f linear-gradient(#fff 50%,#03060f 50%) 0 calc(60svh - 1500px)/100% 3000px no-repeat}
@@ -137,7 +147,7 @@ const WORKS = [
    images:[
      {src:"assets/riiff-interview.jpg?v=9", w:817, h:405,
       alt:"Video interview grid with four participants; two guests' faces blurred, Cleo Park centred.",
-      cap:"Video interview with directors & producers"}
+      cap:["Interviewing directors over video call","감독·프로듀서 화상 인터뷰"]}
    ]},
 
   {id:"gujiff", hook:"180+ paid guests on a near-zero ad budget", hookKr:"광고비 거의 없이 유료 관객 누적 180명+", no:"02", code:"CP–02", cat:"Film & Festival", krtitle:"GUJIff 독립영화 상영회",
@@ -148,9 +158,11 @@ const WORKS = [
    tags:["Distribution","Marketing","GV","Live Music"],
    gallery:"single",
    images:[
+     {src:"assets/gujiff-live.jpg", w:1110, h:590, wide:1, alt:"Two guitarists playing in front of a full room at the C and D Code screening.", cap:["Live set by Sanmanhansiseon at C and D Code","C와 D코드, 산만한시선 공연"]},
      {src:"assets/gujiff-poster.jpg", w:1100, h:1467,
       alt:"Poster for the 2025 GUJIff screening C and D Code.",
-      cap:"2025 「C와 D코드」 — 언플러그드 홍대"}
+      cap:["C and D Code, 2025","C와 D코드, 2025"]},
+     {src:"assets/gujiff-lucky-process.jpg", w:570, h:776, alt:"Poster for the 2024 GUJIff screening Lucky Process.", cap:["Lucky Process, 2024","Lucky Process, 2024"]}
    ]},
 
   {id:"alien", hook:"35 crew · ~₩16M · 5-day shoot done in 3", hookKr:"제작진 35명 · 약 1,600만 원 · 5일 촬영을 3일로", no:"03", code:"CP–03", cat:"Film & Festival", krtitle:"죽은 외계인은 말이 많다",
@@ -163,10 +175,10 @@ const WORKS = [
    images:[
      {src:"assets/alien-still.jpg?v=9", w:1600, h:658,
       alt:"Still from Dead Aliens Talk Too Much: a figure standing inside an overgrown bus.",
-      cap:"「죽은 외계인은 말이 많다」 스틸"},
+      cap:0},
      {src:"assets/alien-set.jpg?v=9", w:2268, h:1179,
       alt:"Behind the scenes: crew operating a camera on a slider on the film set.",
-      cap:"촬영 현장 — behind the scenes"}
+      cap:["On set","촬영 현장"]}
    ]},
 
   {id:"horizon", hook:"Schedule, budget and locations for an 18-person crew", hookKr:"제작진 18명의 일정·예산·로케이션", no:"04", code:"CP–04", cat:"Film & Festival", krtitle:"생각의 지평",
@@ -179,14 +191,14 @@ const WORKS = [
    images:[
      {src:"assets/horizon-still-1.jpg?v=9", w:1920, h:957,
       alt:"Still from Horizon of Thought: people sitting on a bench under a willow tree in a park.",
-      cap:"「생각의 지평」 스틸 01"},
+      cap:0},
      {src:"assets/horizon-still-2.jpg?v=9", w:1600, h:900,
       alt:"Still from Horizon of Thought: a monitor showing a wall of pinned cards in an office.",
-      cap:"「생각의 지평」 스틸 02"}
+      cap:0}
    ]},
 
   {id:"nine", hook:"On-set support for a 15-person crew", hookKr:"제작진 15명 현장 지원", cat:"Film & Festival", krtitle:"9 교환",
-   title:"9 Exchange", tag:"Production Assistant", year:"2024",
+   title:"9 Exchanges", tag:"Production Assistant", year:"2024",
    lead:"Supported on-set coordination for a 15-person short film crew, passing progress and requests between departments.",
    sub:"제작진 15명 규모 단편영화의 제작부로, 촬영 현장 진행을 돕고 부서 사이의 진행 상황과 요청을 전달했습니다.",
    stats:[["15","CREW"]],
@@ -201,35 +213,32 @@ const WORKS = [
    video:{id:"N5Q5snlM7_8", url:"https://www.youtube.com/watch?v=N5Q5snlM7_8", title:"Xdinary Heroes “Obsessed with Youth” LIVE CLIP"}},
 
   {id:"galaxy", hook:"English contracts · Greater China research", hookKr:"영문 계약서 검토 · 중화권 시장 리서치", no:"06", code:"CP–06", cat:"Global & Growth", krtitle:"갤럭시코퍼레이션",
-   title:"Galaxy Corporation", tag:"Greater China BD Intern", year:"2026.11–Present",
+   title:"Galaxy Corporation", tag:"Greater China Business Development", year:"2026.11–Present",
    lead:"Reviewing English contracts and researching K-POP artists’ Greater China activities, brand endorsements and market dynamics to support international business development.",
-   sub:"중화권사업개발팀 인턴으로 영문 계약서를 검토하고, K-POP 아티스트의 중화권 활동·광고 현황 및 시장 리서치를 수행하고 있습니다.",
+   sub:"중화권사업개발팀에서 영문 계약서를 검토하고, K-POP 아티스트의 중화권 활동·광고 현황 및 시장 리서치를 수행하고 있습니다.",
    stats:[],
    tags:["Contracts","K-POP","CN Market","Research"]},
 
-  {id:"kakao", hook:"~7,000 affiliates · 500% of challenge goal", hookKr:"어필리에이트 약 7,000명 · 챌린지 목표 500%", no:"07", code:"CP–07", cat:"Global & Growth", krtitle:"카카오스타일 글로벌 뷰티 — PIYONNA",
-   title:"Kakao Style · Piyonna", tag:"Growth Hacking Intern", year:"2025.10–2026.08",
+  {id:"kakao", hook:"~7,000 affiliates · 500% of challenge goal", hookKr:"어필리에이트 약 7,000명 · 챌린지 목표 500%", no:"07", code:"CP–07", cat:"Global & Growth", krtitle:"카카오스타일 글로벌 뷰티",
+   title:"Kakao Style", tag:"Growth Hacking Intern", year:"2025.10–2026.08",
    lead:["Scaled the European K-beauty affiliate program to ~7,000 sign-ups in 8 months, and grew TikTok 0→4.2K, IG 0→2.9K and Discord 0→2K.",
      "Ran 15 seeding campaigns (up to 200 creators a round, 80–93% return rate) and a 7-day challenge with 1,264 submissions — 500% of goal, ~4.9M TikTok views.",
      "Automated 8 email templates and postal checks for 26 countries with Apps Script."],
-   sub:["유럽 K-뷰티 플랫폼 PIYONNA 어필리에이트를 8개월간 약 7,000명으로 키우고 TikTok 4.2K·IG 2.9K·Discord 2K를 구축했습니다.",
+   sub:["유럽 K-뷰티 어필리에이트를 8개월간 약 7,000명으로 키우고 TikTok 4.2K·IG 2.9K·Discord 2K를 구축했습니다.",
      "시딩 캠페인 15회(회수율 80~93%)와 7일 챌린지를 운영해 1,264건 제출, 목표의 500%, TikTok 약 490만 뷰를 기록했습니다.",
      "Apps Script로 안내 메일 8종과 26개국 우편번호 검증을 자동화했습니다."],
    stats:[["~7,000","EU AFFILIATES"],["500%","CHALLENGE GOAL"],["80–93%","RETURN RATE"],["26","COUNTRIES"]],
-   tags:["Affiliates","Seeding","TikTok","Automation"],
-   gallery:"three",
-   images:[
-     {src:"assets/piyonna-feed-1.jpg", w:900, h:1116, alt:"Pink PIYONNA Instagram card reading Welcome to Piyonna.", cap:"Brand intro feed 1 / 3"},
-     {src:"assets/piyonna-feed-2.jpg", w:900, h:1123, alt:"PIYONNA Instagram card with a close-up portrait of a model and a short brand introduction.", cap:"Brand intro feed 2 / 3"},
-     {src:"assets/piyonna-feed-3.jpg", w:900, h:1135, alt:"PIYONNA Instagram card with clear serum drops on pink.", cap:"Brand intro feed 3 / 3"}
-   ]},
+   tags:["Affiliates","Seeding","TikTok","Automation"]},
 
   {id:"witu", hook:"Global TikTok campaigns for K-beauty", hookKr:"K-뷰티 글로벌 TikTok 캠페인", no:"08", code:"CP–08", cat:"Global & Growth",
    title:"witU", tag:"Global Brand AE Intern", year:"2025.06–08",
    lead:"Built global TikTok campaign proposals for K-beauty brands, managed overseas creator outreach, scheduling and video QC, and handled CPA settlements and performance reports.",
    sub:"글로벌브랜드전략팀 AE 인턴으로 K-뷰티 브랜드의 글로벌 TikTok 캠페인 제안서를 작성하고, 해외 크리에이터 섭외·일정·영상 검수 및 CPA 정산·성과 리포트를 맡았습니다.",
    stats:[],
-   tags:["TikTok","Creators","CPA","AE"]},
+   tags:["TikTok","Creators","CPA","AE"],
+   images:[{src:"assets/witu-tiktok-1.webp", w:520, h:1080, alt:"TikTok video by a creator holding a hair product.", cap:0},
+     {src:"assets/witu-tiktok-2.webp", w:520, h:1080, alt:"TikTok video with a Euthymol game filter.", cap:0},
+     {src:"assets/witu-tiktok-3.webp", w:520, h:1080, alt:"TikTok video by a creator holding an UNOVE treatment.", cap:0}]},
 
   {id:"fault", hook:"Branching narrative game · team of 4", hookKr:"선택으로 갈라지는 스토리 게임 · 4인 팀", no:"09", code:"CP–09", cat:"Games",
    title:"FAULT", tag:"Director", year:"2026–",
@@ -396,22 +405,32 @@ function parse(){
 function preview(r){clearTimeout(popT);if(at.v!=="home")return;
   sea.show(null,1.8);sea.night(r==="games"?1:0);sea.level((innerWidth>innerHeight?.70:.72)+(r?.035:0));
 }
+const hg=function(t){return esc(t).replace(/[가-힣]+(?: [가-힣]+)*/g,'<span class="h">$&</span>');};
+const name=function(w){return kr&&w.krtitle?w.krtitle:w.title;};
+/* a line shows as soon as the water has dropped below it */
+let uncoverId=0;
+function uncover(){cancelAnimationFrame(uncoverId);const all=[].slice.call($("work").children),t0=performance.now(),dry=document.body.classList.contains("nogl")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+  (function look(){const H=innerHeight,s=Math.max(sea.surf(.08),sea.surf(.5),sea.surf(.9)),late=performance.now()-t0>9000;let left=0;
+    all.forEach(function(e){if(e.classList.contains("in"))return;const r=e.getBoundingClientRect();if(dry||late||(H-Math.min(r.bottom,H))/H>=s-.01)e.classList.add("in");else left++;});
+    if(left&&at.v==="work")uncoverId=requestAnimationFrame(look);})();}
+function renderList(){$("titles").innerHTML=inRoom(at.r).map(function(w,i){return '<li style="animation-delay:'+(.6+i*.1)+'s"><button data-go="'+at.r+'/'+w.id+'">'+hg(name(w))+'</button></li>';}).join("");}
 function renderWork(w){
   const t=kr?w.sub:w.lead,ps=Array.isArray(t)?t:[t],im=w.images||[],l=inRoom(at.r),n=l[(l.indexOf(w)+1)%l.length];
-  $("work").innerHTML='<h2>'+esc(kr&&w.krtitle?w.krtitle:w.title)+'</h2><p class="line">'+esc(kr?w.hookKr:w.hook)+'</p><p class="who">'+esc(w.tag)+', '+esc(w.year)+'</p>'
+  $("work").innerHTML='<h2>'+hg(name(w))+'</h2><p class="line"'+(kr?' lang="ko"':'')+'>'+hg(kr?w.hookKr:w.hook)+'</p><p class="who">'+esc(w.tag)+', '+esc(w.year)+'</p>'
     +'<div class="txt"'+(kr?' lang="ko"':'')+'>'+ps.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'
     +(w.stats.length?'<div class="nums">'+w.stats.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1].charAt(0)+s[1].slice(1).toLowerCase())+'</span></div>';}).join('')+'</div>':'')
-    +(im.length?'<div class="pics'+(im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+'">'+im.map(function(i){return '<img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy">';}).join('')+'</div>':'')
+    +(im.length?'<div class="pics'+(im[0].wide?' duo':im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+'">'+im.map(function(i){return '<figure'+(i.wide?' class="wide"':'')+'><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy">'+(i.cap?'<figcaption>'+esc(i.cap[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'')
     +(w.video?'<div class="pics"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(w.video.id)+'" title="'+esc(w.video.title)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'')
-    +(n!==w?'<button class="next" data-go="'+at.r+'/'+n.id+'">'+(kr?'다음, ':'Next, ')+esc(n.title)+'</button>':'<button class="next" data-go="contact">Contact</button>');
+    +'<div class="more"><button data-go="'+at.r+'">'+(kr?'목록으로':'Back')+'</button>'+(n!==w?'<button class="next" data-go="'+at.r+'/'+n.id+'">'+(kr?'다음, ':'Next, ')+hg(name(n))+'</button>':'<button class="next" data-go="contact">Contact</button>')+'</div>';
+  uncover();
 }
 const form={name:"",company:"",email:"",what:""};
 function renderContact(ready){$("contact").classList.toggle("sent",!!ready);
-  const f=function(n,p,t,a){return '<span class="slot'+(form[n]?' full':'')+'"><i>'+(Object.keys(form).indexOf(n)+1)+'</i><input name="'+n+'" type="'+(t||'text')+'" placeholder="'+p+'" aria-label="'+p+'" autocomplete="'+(a||'off')+'" value="'+esc(form[n])+'"></span>';};
+  const f=function(n,p,t,a){return '<label class="slot'+(form[n]?' full':'')+'"><i>'+(Object.keys(form).indexOf(n)+1)+'</i><input name="'+n+'" type="'+(t||'text')+'" placeholder="'+p+'" aria-label="'+p+'" autocomplete="'+(a||'off')+'" value="'+esc(form[n])+'"></label>';};
   const links='<span class="links"><a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a><a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>';
-  if(!ready){$("contact").innerHTML='<form novalidate>I\'m '+f("name","name","text","name")+' from '+f("company","company","text","organization")+',<br>reach me at '+f("email","email","email","email")+'.<br>Let\'s talk about '+f("what","what")+'. <button class="go" type="submit">Go</button></form>'+links;fitSlots();return;}
+  if(!ready){$("contact").innerHTML='<form novalidate>I’m '+f("name","name","text","name")+' from '+f("company","company","text","organization")+',<br>reach me at '+f("email","email","email","email")+'.<br>Let’s talk about '+f("what","what")+'. <button class="go" type="submit">Go</button><span class="hint" role="status"></span></form>'+links;fitSlots();return;}
   const body="Hi Cleo,\n\nI'm "+form.name+" from "+form.company+", reach me at "+form.email+", let's talk about "+form.what+".\n\n"+form.name;
-  $("contact").innerHTML=(ready==="sent"?"Sent to Cleo.":"Almost there, "+esc(form.name)+".")+'<span class="links"><a class="go" href="mailto:bluuhiiver@gmail.com?subject='+encodeURIComponent("Hello Cleo, "+form.what)+'&body='+encodeURIComponent(body)+'">'+(ready==="sent"?"Open in Mail":"Press send in your mail app")+'</a><button type="button" data-copy>Copy</button><button type="button" data-again>Write again</button></span>';
+  $("contact").innerHTML=(ready==="sent"?'<span class="sig">Sent to Cleo</span>':"Almost there, "+esc(form.name)+".")+'<span class="links"><a class="go" href="mailto:bluuhiiver@gmail.com?subject='+encodeURIComponent("Hello Cleo, "+form.what)+'&body='+encodeURIComponent(body)+'">'+(ready==="sent"?"Open in Mail":"Press send in your mail app")+'</a><button type="button" data-copy>Copy</button><button type="button" data-again>Write again</button></span>';
   $("contact").querySelector("[data-copy]").onclick=function(){const b=this;navigator.clipboard.writeText(body).then(function(){b.textContent="Copied";},function(){b.textContent="bluuhiiver@gmail.com";});};
 }
 const ruler=document.createElement("span");ruler.className="ruler";ruler.setAttribute("aria-hidden","true");
@@ -555,17 +574,23 @@ function send(){
   const got=deliver();
   Paper.fold(function(){got.then(function(ok){if(at.v!=="contact")return;const c=$("contact");renderContact(ok?"sent":"ready");c.classList.remove("show");void c.offsetWidth;c.classList.add("show");});});
 }
+let inkId=0;
+function headerInk(deep){cancelAnimationFrame(inkId);const c=document.body.classList;if(c.contains("deep")===deep)return;
+  const set=function(){c.add("turning");c.toggle("deep",deep);clearTimeout(headerInk.t);headerInk.t=setTimeout(function(){c.remove("turning");},1700);};
+  if(deep||c.contains("nogl")||at.v==="contact"){set();return;}
+  const nav=document.querySelector(".nav"),t0=performance.now();
+  (function look(){const r=nav.getBoundingClientRect(),y=(r.top+r.bottom)/2;if((1-Math.max(sea.surf(.06),sea.surf(.2)))*innerHeight>y||performance.now()-t0>7000)set();else inkId=requestAnimationFrame(look);})();}
 function render(){
   at=parse();clearTimeout(popT);
   ["home","list","work","contact"].forEach(function(s){const e=$(s);e.classList.remove("show");if(s===at.v){void e.offsetWidth;e.classList.add("show");}});
-  const dp=at.v==="list";if(document.body.classList.contains("deep")!==dp){document.body.classList.add("turning");clearTimeout(render.t);render.t=setTimeout(function(){document.body.classList.remove("turning");},1700);}document.body.classList.toggle("deep",dp);document.body.classList.toggle("athome",at.v==="home");document.body.classList.toggle("reading",at.v==="work");
+  headerInk(at.v==="list");document.body.classList.toggle("athome",at.v==="home");document.body.classList.toggle("reading",at.v==="work");
   document.querySelectorAll(".nav [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===(at.r||at.v));});
   scrollTo(0,0);sea.deep(at.v==="list"?1:0);
   document.title="Cleo Park"+(at.v==="work"?", "+at.w.title:at.v==="list"?", "+at.r.charAt(0).toUpperCase()+at.r.slice(1):at.v==="contact"?", Contact":"");
   Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
   if(at.v==="home"){preview(null);}
   else if(at.v==="list"){
-    $("titles").innerHTML=inRoom(at.r).map(function(w,i){return '<li style="animation-delay:'+(.95+i*.12)+'s"><button data-go="'+at.r+'/'+w.id+'" data-w="'+w.id+'">'+esc(w.title)+'</button></li>';}).join("");
+    renderList();
     sea.level(1.30);sea.show(null,1.6);sea.night(at.r==="games"?1:0);
   }else if(at.v==="work"){renderWork(at.w);sea.show(null,1.2);sea.night(at.r==="games"?1:0);sea.level(-.25);}
   else{renderContact(false);sea.level(-.25);sea.show(null,1);sea.night(0);Paper.lay();}
@@ -578,11 +603,12 @@ document.querySelectorAll("#rooms button").forEach(function(b){
 });
 $("rooms").addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")preview(null);});
 
-$("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");if(at.v==="work")renderWork(at.w);});
-$("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.parentNode.classList.remove("miss");e.target.parentNode.classList.toggle("full",!!e.target.value.trim());fitSlots();}});
-$("contact").addEventListener("submit",function(e){e.preventDefault();const m=[].filter.call(e.target.elements,function(i){return i.name&&!form[i.name];});m.forEach(function(i){i.parentNode.classList.add("miss");});if(m.length){m[0].focus();return;}send();});
+$("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");document.documentElement.lang=kr?"ko":"en";try{localStorage.setItem("lang",kr?"ko":"en");}catch(e){}if(at.v==="work")renderWork(at.w);else if(at.v==="list")renderList();});
+$("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.parentNode.classList.remove("miss");$("contact").querySelector(".hint").textContent="";e.target.parentNode.classList.toggle("full",!!e.target.value.trim());fitSlots();}});
+$("contact").addEventListener("submit",function(e){e.preventDefault();const m=[].filter.call(e.target.elements,function(i){return i.name&&(!form[i.name]||(i.name==="email"&&!/^\S+@\S+\.\S+$/.test(form.email)));});m.forEach(function(i){i.parentNode.classList.add("miss");});if(m.length){$("contact").querySelector(".hint").textContent=form[m[0].name]?"That email looks incomplete.":"Fill in the yellow "+(m.length>1?"blanks":"blank")+" first.";m[0].focus();return;}send();});
 addEventListener("scroll",function(){if(at.v!=="work")return;const left=document.documentElement.scrollHeight-innerHeight-scrollY;sea.level(left<innerHeight*.42?.50:-.25);},{passive:true});
 addEventListener("keydown",function(e){if(e.key==="Escape"){if(at.v==="work")go(at.r);else if(at.v!=="home")go("home");}});
+try{if(localStorage.getItem("lang")==="ko"&&!kr)$("lang").click();}catch(e){}
 addEventListener("hashchange",render);render();Paper.back();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlots);
 })();
 </script>
