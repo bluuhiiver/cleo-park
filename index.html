@@ -86,17 +86,23 @@ main section.show{display:block}
 #work .pics img{display:block;width:100%;height:auto}
 #work figure{margin:0}#work figcaption{margin-top:9px;color:var(--soft);font-size:15px}#work .pics.duo{grid-template-columns:repeat(2,1fr);align-items:start}#work .pics .wide{grid-column:1/-1}
 #work .pics.three{grid-template-columns:repeat(3,1fr)}
-#work .pics.small{grid-template-columns:clamp(58px,7vw,84px) minmax(0,440px);gap:clamp(18px,2.4vw,34px);align-items:start}
-#work .pics.narrow{max-width:640px}
+#work .pics.narrow{max-width:640px}#work .pics.small{max-width:clamp(112px,12vw,156px)}
 #work iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 #work .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(60px,9vw,120px);font-family:var(--serif);font-size:var(--big);letter-spacing:-.022em}#work .more button{padding:.2em 0;color:var(--soft);transition:color .5s}#work .more .next{color:var(--blue)}
 #work .more button:hover{color:var(--ink)}
 #about h2{font-size:clamp(38px,5.4vw,84px);max-width:13em;text-wrap:balance}#about h2:lang(ko){line-height:1.14}
 #about .find{margin-top:1em;font-family:var(--serif);font-style:italic;font-size:clamp(27px,2.9vw,46px);letter-spacing:-.015em;color:var(--blue)}#about .find a{display:inline-block;margin-right:.9em;padding:.15em 0;border-bottom:1px solid transparent}
-#about .rows{list-style:none;padding:0;margin-top:clamp(44px,6vw,84px)}#about .rows+.rows{margin-top:clamp(28px,3.4vw,48px)}
+#about .rows{list-style:none;padding:0;margin-top:clamp(44px,6vw,84px)}#about .tl+.rows{margin-top:clamp(28px,3.4vw,48px)}
 #about .rows li{display:grid;grid-template-columns:10.5em 1.5fr 1fr;gap:0 24px;align-items:baseline;padding:.34em 0;font-size:16px;color:var(--soft)}
 #about .rows b,#about .rows button{font-family:var(--serif);font-weight:400;font-size:clamp(23px,1.9vw,29px);letter-spacing:-.015em;line-height:1.2;color:var(--ink);transition:color .3s}#about .rows em{font-style:normal}#about .rows button{padding:.12em 0}
-@media(hover:hover){#about .rows button:hover{color:var(--blue)}#about .find a:hover{border-color:currentColor}}
+/* a timeline: one bar per thing, newest first, years across the top */
+#about .tl{list-style:none;padding:0;margin-top:clamp(44px,6vw,84px)}#about .tl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);column-gap:28px;align-items:stretch}
+#about .tl .who_{padding:.62em 0;font-size:16px;color:var(--soft)}#about .tl b,#about .tl button{display:block;text-align:left;font-family:var(--serif);font-weight:400;font-size:clamp(23px,1.9vw,29px);letter-spacing:-.015em;line-height:1.16;color:var(--ink);transition:color .3s}#about .tl .h{line-height:0;-webkit-text-stroke-width:.036em;letter-spacing:-.02em}#about .tl em{font-style:normal;display:block;margin-top:.2em;font-size:15px;line-height:1.4}
+#about .tl .tr{position:relative;background:repeating-linear-gradient(90deg,#e3e6ec 0 1px,transparent 1px 20%)}#about .tl .yr{height:30px;font-size:14px;color:var(--soft)}#about .tl .yr i{position:absolute;top:0;font-style:normal;padding-left:7px}
+#about .tl .tr u{position:absolute;top:50%;height:7px;margin-top:-3.5px;border-radius:7px;min-width:7px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}#about .tl.in u{transform:none}
+#about .tl u.study{background:#a9b9d6}#about .tl u.about_{background:none;border-radius:0;background:radial-gradient(circle at 3.5px 50%,var(--blue) 2.1px,transparent 2.6px) 0 50%/11px 7px repeat-x}#about .tl u.now{border-radius:7px 0 0 7px;background:linear-gradient(90deg,var(--blue) 0 40%,rgba(18,58,120,.12))}
+@media(max-width:700px){#about .tl li{grid-template-columns:1fr}#about .tl .who_{padding:.95em 0 .35em}#about .tl .tr:not(.yr){height:17px}#about .tl li:first-child>span:first-child{display:none}#about .tl .yr{height:24px}}
+@media(hover:hover){#about .tl button:hover{color:var(--blue)}#about .rows button:hover{color:var(--blue)}#about .find a:hover{border-color:currentColor}}
 @media(max-width:700px){#about .rows li{grid-template-columns:1fr;padding:.6em 0}#about .rows em{margin-top:2px}#about .rows span{font-size:14px}}
 /* contact */
 #contact{min-height:100svh;padding:clamp(170px,27vh,300px) var(--x) 0;font-family:var(--serif);font-size:clamp(29px,min(4.6vw,7.8vh),76px);font-weight:400;letter-spacing:-.025em;line-height:1.3}#contact .slot{cursor:text}#contact .slot i{font-family:Inter,sans-serif}#contact .sig{font-family:"Pinyon Script",var(--serif);font-size:clamp(58px,9vw,150px);letter-spacing:0;line-height:1.05;display:block}#contact .hint{display:block;min-height:1.6em;margin-top:.7em;font-family:Inter,"Pretendard Variable",sans-serif;font-size:16px;letter-spacing:-.01em;line-height:1.5;color:#8a5a00}
@@ -170,8 +176,7 @@ const WORKS = [
    tags:["Print Traffic","DCP","Subtitles","Interviews"],
    gallery:"single",
    images:[
-     {src:"assets/riiff-logo.webp", w:275, h:285, alt:"Flickers, Rhode Island International Film Festival, logo.", cap:0},
-     {src:"assets/riiff-interview-5.webp", w:1558, h:414, alt:"Video call between filmmaker Blake and Cleo Park, both on screen.", cap:["Interviewing directors over video call","감독·프로듀서 화상 인터뷰"]}
+     {src:"assets/riiff-logo.webp", w:275, h:285, alt:"Flickers, Rhode Island International Film Festival, logo.", cap:0}
    ]},
 
   {id:"gujiff", hook:"Led the rebrand and brought in 180+ paid guests", hookKr:"리브랜딩 총괄, 유료 관객 누적 180명+", no:"02", code:"CP–02", cat:"Film & Festival", krtitle:"GUJIff 독립영화 상영회",
@@ -513,11 +518,16 @@ const ME_={
   facts:[["Languages","Korean, English, Chinese, a little French","언어","한국어, 영어, 중국어, 프랑스어 조금"],["Tools","Premiere Pro, Photoshop, Figma, Apps Script","도구","프리미어 프로, 포토샵, 피그마, 앱스 스크립트"]]};
 function renderAbout(){
   const row=function(y,a,b,go){return '<li><span>'+esc(y)+'</span>'+(go?'<button data-go="'+go+'">'+hg(a)+'</button>':'<b>'+hg(a)+'</b>')+'<em>'+esc(b)+'</em></li>';};
-  const key=function(w){const p=w.year.split("–"),e=p[1];return p.length<2?w.year:!e||e==="Present"?"9999":e.length<4?w.year.slice(0,4)+"."+e:e;};
+  /* months since 2022.01; a plain year has no months on record, so its bar is dotted */
+  const Y0=2022,YN=5,mo=function(t,end){const p=t.split(".");return (+p[0]-Y0)*12+(p[1]?+p[1]-(end?0:1):(end?12:0));};
+  const span=function(y){const p=y.split("–");if(p.length<2)return [mo(y),mo(y,1),"about_"];if(!p[1]||p[1]==="Present")return [mo(p[0]),YN*12,"now"];return [mo(p[0]),mo(p[1].length<4?p[0].slice(0,4)+"."+p[1]:p[1],1),""];};
+  const all=WORKS.map(function(w){return {y:w.year,d:when(w),n:name(w),t:ko(w.tag),go:roomOf(w)+"/"+w.id};}).concat(ME_.more.map(function(m,i){return {y:m[0],d:m[0],n:kr?m[3]:m[1],t:kr?m[4]:m[2],c:i===1?"":" study"};}));
+  all.forEach(function(o){o.s=span(o.y);});all.sort(function(a,b){return b.s[0]-a.s[0]||b.s[1]-a.s[1];});
+  const pc=function(m){return (m/YN/12*100).toFixed(2)+"%";};
+  const tl='<ul class="tl"><li aria-hidden="true"><span></span><span class="tr yr">'+[0,1,2,3,4].map(function(i){return '<i style="left:'+i*20+'%">'+(Y0+i)+'</i>';}).join("")+'</span></li>'+all.map(function(o,i){return '<li><div class="who_">'+(o.go?'<button data-go="'+o.go+'">'+hg(o.n)+'</button>':'<b>'+hg(o.n)+'</b>')+'<em>'+esc(o.t)+', <span style="white-space:nowrap">'+esc(o.d)+'</span></em></div><span class="tr"><u class="'+o.s[2]+(o.c||"")+'" style="left:'+pc(o.s[0])+';width:'+pc(o.s[1]-o.s[0])+';transition-delay:'+(i*.06).toFixed(2)+'s"></u></span></li>';}).join("")+'</ul>';
   $("about").innerHTML='<h2>'+hg(ME_.line[kr?1:0])+'</h2>'
     +'<p class="find"><a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:bluuhiiver@gmail.com">Email</a></p>'
-    +'<ul class="rows">'+WORKS.slice().sort(function(a,b){return key(a)<key(b)?1:-1;}).map(function(w){return row(when(w),name(w),ko(w.tag),roomOf(w)+"/"+w.id);}).join("")+'</ul>'
-    +'<ul class="rows">'+ME_.more.map(function(m){return row(m[0],kr?m[3]:m[1],kr?m[4]:m[2]);}).join("")+'</ul>'
+    +tl
     +'<ul class="rows facts"'+(kr?' lang="ko"':'')+'>'+ME_.facts.map(function(m){return row(kr?m[2]:m[0],kr?m[3]:m[1],"");}).join("")+'</ul>';
   uncover("about");
 }
