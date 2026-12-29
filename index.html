@@ -155,6 +155,7 @@ const WORKS = [
    tags:["Print Traffic","DCP","Subtitles","Interviews"],
    gallery:"single",
    images:[
+     {src:"assets/riiff-interview-2.webp", w:1558, h:414, alt:"Video call between filmmaker Blake and a smiling Cleo Park.", cap:["Interviewing directors over video call","감독·프로듀서 화상 인터뷰"]}
    ]},
 
   {id:"gujiff", hook:"Led the rebrand and brought in 180+ paid guests", hookKr:"리브랜딩 총괄, 유료 관객 누적 180명+", no:"02", code:"CP–02", cat:"Film & Festival", krtitle:"GUJIff 독립영화 상영회",
@@ -326,11 +327,10 @@ void main(){
  vec2 w=vec2(fb(q*2.2+vec2(T*.05,T*.035)),fb(q*2.2+vec2(5.2-T*.04,1.3+T*.05)))-.47;
  float chg=mx*(1.-mx)*4.*(1.-step(.5,duA)*step(.5,duB));
  vec2 wv=w*(.016+.12*chg);
- /* touch: a tap sends rings across the water, a drag wakes the plankton */
+ /* touch: a tap makes the ripples under it glint, a drag wakes the plankton */
  float DD=R.x>R.y?R.y/800.:R.x/390.;float glow=0.,ring=0.;
  for(int i=0;i<28;i++){vec4 k=Q[i];float a=T-k.z;if(k.w>0.&&a<4.){vec2 v=(px-k.xy)/DD;v.y*=2.3;float r=length(v);
-  if(k.w>1.5){float e=0.;for(int j=0;j<3;j++){float b=a-float(j)*.32;if(b>0.){float z=(r-6.-b*120.)/(6.+b*9.);e+=exp(-z*z)*exp(-b*1.35)*(1.-float(j)*.28);}}
-   ring+=e;wv+=v/(r+1.)*e*.020;glow+=exp(-r*r/900.)*exp(-a*2.2)*.9;}
+  if(k.w>1.5){if(r<220.)ring+=exp(-r*r/3400.)*exp(-a*1.5)*smoothstep(0.,.12,a);}
   else if(r<160.){float z=20.+a*16.;glow+=exp(-r*r/(z*z))*exp(-a*.95)*k.w*.85;}}}
  vec2 sf=surf(px.x);float D1=R.x>R.y?R.y/800.:R.x/390.;float dp=sf.x-px.y;
  vec3 a=lay(A,px,wv,asA,duA,dp),b=lay(Bt,px,wv,asB,duB,dp);
@@ -350,7 +350,7 @@ void main(){
   float glnt=smoothstep(1.00,1.34,r1+r2);c+=(vec3(.80,.90,1.)*glnt*1.7+vec3(.035,.062,.105))*path*ME;}
  vec2 bp=px/R.y;float bb=bub(bp+3.7,41.,3.2)+.7*bub(bp+9.1,67.,4.2);c+=vec3(.30,.42,.58)*bb*EN*.35*smoothstep(6.,24.,y)*exp(-y/200.);
  if(glow+ring>.002){vec2 pc=ec*vec2(2.6,3.6);float s1=texture2D(Rp,pc+vec2(T*.02,-T*.015)).r,s2=texture2D(Rp,pc*1.31+vec2(-T*.017,T*.022)+.23).r;
-  float sp=smoothstep(.92,1.26,s1+s2);glow=min(glow,1.5);c+=vec3(.06,.46,1.)*glow*(.46+1.3*sp)+vec3(.50,.92,1.)*sp*sp*glow*1.9+vec3(.20,.42,.72)*min(ring,1.2)*(.75+1.8*sp);}
+  float sp=smoothstep(.92,1.26,s1+s2);glow=min(glow,1.5);c+=vec3(.06,.46,1.)*glow*(.46+1.3*sp)+vec3(.50,.92,1.)*sp*sp*glow*1.9+vec3(.55,.86,1.)*sp*sp*min(ring,1.)*1.5;}
  c=mix(vec3(1.),c,wash);
  float gr=(h(px+fract(T)*91.)-.5)*.022;c+=gr*(1.-smoothstep(.85,1.,c.r));
  gl_FragColor=vec4(c,1.);}`;
