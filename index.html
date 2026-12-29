@@ -30,7 +30,7 @@
 @font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Serif";font-style:italic;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Pinyon Script";src:url(assets/fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Grandiflora One";src:url(assets/fonts/grandiflora.woff2?v=3fbbbb51) format("woff2");font-display:swap;unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7AF}
+@font-face{font-family:"Grandiflora One";src:url(assets/fonts/grandiflora.woff2?v=6e4a781a) format("woff2");font-display:swap;unicode-range:U+1100-11FF,U+3000-318F,U+AC00-D7AF}
 :root{--ko:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--serif:"Instrument Serif","Grandiflora One","Pretendard Variable",Georgia,serif;--ink:#0d0d0d;--soft:#767676;--blue:#123a78;--x:clamp(20px,2.6vw,40px);--big:clamp(27px,2.45vw,40px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:#fff;-webkit-text-size-adjust:100%}
@@ -86,6 +86,7 @@ main section.show{display:block}
 #work .pics img{display:block;width:100%;height:auto}
 #work figure{margin:0}#work figcaption{margin-top:9px;color:var(--soft);font-size:15px}#work .pics.duo{grid-template-columns:repeat(2,1fr);align-items:start}#work .pics .wide{grid-column:1/-1}
 #work .pics.three{grid-template-columns:repeat(3,1fr)}
+#work .pics.small{grid-template-columns:clamp(58px,7vw,84px) minmax(0,440px);gap:clamp(18px,2.4vw,34px);align-items:start}
 #work .pics.narrow{max-width:640px}
 #work iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 #work .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(60px,9vw,120px);font-family:var(--serif);font-size:var(--big);letter-spacing:-.022em}#work .more button{padding:.2em 0;color:var(--soft);transition:color .5s}#work .more .next{color:var(--blue)}
@@ -169,6 +170,7 @@ const WORKS = [
    tags:["Print Traffic","DCP","Subtitles","Interviews"],
    gallery:"single",
    images:[
+     {src:"assets/riiff-logo.webp", w:275, h:285, alt:"Flickers, Rhode Island International Film Festival, logo.", cap:0},
      {src:"assets/riiff-interview-5.webp", w:1558, h:414, alt:"Video call between filmmaker Blake and Cleo Park, both on screen.", cap:["Interviewing directors over video call","감독·프로듀서 화상 인터뷰"]}
    ]},
 
@@ -246,11 +248,11 @@ const WORKS = [
    title:"Galaxy Corporation", tag:"Greater China Business Development", year:"2026.11–Present",
    lead:["MACH 33 Hong Kong put robots and human models on one runway at Harbour City. I wrote the event safety plan, made the guest directions, mobile invitations and RSVP form in Chinese and English, and mapped the press coverage by region afterwards.",
      "On partnerships, I contacted robot companies and studied the companion robot market for possible joint projects. For an Asia-Pacific collaboration proposal to a global coffee brand, I built the benchmark deck on artist tie-ins across the region and a brand risk review.",
-     "I also mapped 61 K-POP artists from Greater China, tracked 20 of them every weekday for buzz, ad deals and reputation risk, and drafted and revised contracts in Korean and English."],
+     "I wrote collaboration proposals that introduce the company’s own artists to beauty and wellness brands, built on their following in Greater China. I also researched 61 K-POP artists from the region, and drafted and revised contracts in Korean and English."],
    sub:["로봇과 모델이 한 런웨이에 선 홍콩 MACH 33에서 행사 안전 계획서를 쓰고, 오시는 길 안내와 모바일 초청장, 참석 신청 폼을 중문·영문으로 만들었습니다. 행사 후에는 국가별 보도를 모아 정리했습니다.",
      "로봇 회사들과 컨택하며 반려로봇 시장과 공동 사업 가능성을 조사했습니다. 글로벌 커피 브랜드와의 아시아 태평양 콜라보 제안에서는 아티스트 협업 사례 벤치마크 자료와 브랜드 리스크 분석을 만들었습니다.",
-     "중화권 출신 K-POP 아티스트 61명의 현황을 정리하고, 그중 20명의 화제성·광고·여론 리스크를 평일마다 추적했습니다. 계약서는 국문 초안부터 영문 수정까지 작업했습니다."],
-   stats:[["61","ARTISTS MAPPED"],["20","TRACKED DAILY"]],
+     "소속 아티스트의 중화권 진출을 위해 뷰티·웰니스 브랜드 협업 제안서를 썼습니다. 중화권 출신 K-POP 아티스트 61명의 현황도 조사해 정리했습니다. 계약서는 국문 초안부터 영문 수정까지 작업했습니다."],
+   stats:[["61","ARTISTS RESEARCHED"],["3","ARTISTS PITCHED"]],
    tags:["Contracts","K-POP","CN Market","Research"],
    images:[{src:"assets/galaxy-mach33-poster.webp", w:1020, h:1441, alt:"Poster for MACH 33, Physical AI Fashion Show, Hong Kong: a helmeted figure in thermal colours.", cap:["MACH 33 Hong Kong, 2026.11.16","MACH 33 홍콩, 2026.11.16"]}]},
 
@@ -489,12 +491,12 @@ const hg=function(t){return esc(t).replace(/[가-힣]+(?: [가-힣]+)*/g,'<span 
 /* Korean for the small print */
 const KO={"Print & Traffic Intern":"프린트 트래픽 인턴","Marketing Lead, Rebranding TF Lead":"마케팅팀장, 리브랜딩 TF 팀장","Producer":"프로듀서","Line Producer":"라인 프로듀서","Production Assistant":"제작부","Line PD":"라인 PD","Greater China Business Development":"중화권 사업개발","Growth Hacking Intern":"그로스해킹 인턴","Global Brand AE Intern":"글로벌 브랜드 AE 인턴","Director":"디렉터","Content Lead":"콘텐츠제작팀장","Director, camera and editor":"연출, 촬영, 편집",
   "SHORTS / WK":"주당 단편","REMOTE INTERN":"원격 인턴","PAID GUESTS":"유료 관객","CREW":"제작진","BUDGET":"예산","SHOOT CUT":"촬영 단축","EU AFFILIATES":"유럽 어필리에이트","CHALLENGE GOAL":"챌린지 목표 대비","RETURN RATE":"콘텐츠 회수율","COUNTRIES":"국가","TEAM":"팀원","EPISODE 1":"에피소드 1 공개 예정","VIEWS":"조회수","SOCIAL REACH":"SNS 노출",
-  "ARTISTS MAPPED":"중화권 아티스트 조사","TRACKED DAILY":"평일 추적","61":"61명","20":"20명","20+":"20편+","5 mo":"5개월","180+":"180명+","35":"35명","18":"18명","15":"15명","~₩16M":"약 1,600만 원","5d → 3d":"5일 → 3일","~7,000":"약 7,000명","26":"26개국","4":"4명","300K":"30만"};
+  "ARTISTS RESEARCHED":"중화권 아티스트 조사","ARTISTS PITCHED":"소속 아티스트 협업 제안","61":"61명","3":"3명","20+":"20편+","5 mo":"5개월","180+":"180명+","35":"35명","18":"18명","15":"15명","~₩16M":"약 1,600만 원","5d → 3d":"5일 → 3일","~7,000":"약 7,000명","26":"26개국","4":"4명","300K":"30만"};
 const ko=function(t){return kr&&KO[t]||t;},when=function(w){return kr?w.year.replace("Present","현재"):w.year;};
 const FILMKR=["alien","horizon","nine"],SHORT={gujiff:"GUJIff",irumi:"Irumi",jbs:"JBS",xdinary:"Xdinary Heroes"};
 const name=function(w){return !kr?w.title:FILMKR.indexOf(w.id)>=0?w.krtitle:SHORT[w.id]||w.title;};
 const also=function(w){return kr&&w.krtitle&&FILMKR.indexOf(w.id)<0?w.krtitle:"";};
-function pics(im){return im.length?'<div class="pics'+(im.some(function(i){return i.wide;})?' duo':im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+'">'+im.map(function(i){return '<figure'+(i.wide?' class="wide"':'')+'><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy" decoding="async">'+(i.cap?'<figcaption>'+esc(i.cap[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
+function pics(im){return im.length?'<div class="pics'+(im.some(function(i){return i.wide;})?' duo':im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+(/logo/.test(im[0].src)?' small':'')+'">'+im.map(function(i){return '<figure'+(i.wide?' class="wide"':'')+'><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy" decoding="async">'+(i.cap?'<figcaption>'+esc(i.cap[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
 function vids(w){const v=w.video?[].concat(w.video):[];return v.length?'<div class="pics'+(v.length>1?' duo':'')+'">'+v.map(function(x){return '<figure><iframe src="'+(x.vimeo?'https://player.vimeo.com/video/'+esc(x.vimeo)+'&dnt=1':'https://www.youtube-nocookie.com/embed/'+esc(x.id))+'" title="'+esc(x.title)+'" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+(x.note?'<figcaption>'+esc(x.note[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
 /* a line shows as soon as the water has dropped below it */
 let uncoverId=0,wet=1;
