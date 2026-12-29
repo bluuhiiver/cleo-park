@@ -107,22 +107,9 @@ html.view-locked,html.view-locked body{overflow:hidden}
 .home-index::before{content:"";position:absolute;inset:0;border:1px solid rgba(13,13,13,.045);border-radius:50%}
 .home-index::after{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;margin-left:-.5px;background:rgba(13,13,13,.035)}
 .home-index span{display:block;line-height:1;text-align:center;margin-top:-.02em;position:relative;left:-.026em;top:.036em;will-change:transform,opacity,filter}
-.home-wrap{position:relative;z-index:2}
-.egg-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
-/* v20 · passionfruit hint — a real whole purple passionfruit (white → multiply) rests on the period of “everywhere.”, breathing softly */
-.egg-dot{position:relative;display:inline-block;cursor:pointer;border-radius:50%;outline:none;padding:.34em;margin:-.34em;transition:color .4s ease;touch-action:manipulation}
-.egg-whole{position:absolute;left:50%;bottom:.40em;width:.76em;height:.76em;margin-left:-.38em;pointer-events:none;mix-blend-mode:multiply;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:50% 84%;will-change:transform,opacity;animation:eggWholeBreath 2.8s ease-in-out infinite;transition:opacity .32s ease .16s,transform .5s cubic-bezier(.2,.8,.2,1) .16s}
-.egg-dot:hover .egg-whole,.egg-dot:focus-visible .egg-whole{animation-play-state:paused;transform:rotate(-4deg) scale(1.13)}
-@keyframes eggWholeBreath{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(-2deg) scale(1.07)}}
-.view-home.egg-on .egg-dot{color:#6B2F5E}
-.view-home.egg-on .egg-whole{opacity:0;transform:scale(.1) rotate(26deg);transition:opacity .16s ease,transform .2s cubic-bezier(.4,0,.8,.4);animation:none}
-@media (prefers-reduced-motion:reduce){.egg-whole{animation:none}}
+/* v21 · the home text stack sits above the passionfruit film (film = z-index 1) */
+.home-wrap{position:relative;z-index:5}
 .hero-pill{position:relative}
-.egg-toggle{position:fixed;right:clamp(14px,3vw,40px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;border-radius:999px;border:1px solid rgba(190,128,0,.28);background:rgba(255,251,240,.84);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#6b4a05;box-shadow:0 12px 26px -16px rgba(160,100,0,.4);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .25s,color .25s;pointer-events:none}
-.egg-toggle.show{opacity:1;transform:none;pointer-events:auto}
-.egg-toggle:hover{border-color:#E89600;color:#3b2902}
-.egg-toggle i{width:8px;height:8px;border-radius:50%;background:#FFB800;box-shadow:0 0 0 3px rgba(255,184,0,.24);font-style:normal}
-.egg-toggle b{font-weight:600;letter-spacing:.06em}
 .home-foot{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:0 0 calc(22px + env(safe-area-inset-bottom));font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b6b6b}
 .stage1-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .stage1-links a{color:#5a5a5a;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s ease,border-color .25s ease}
@@ -539,11 +526,27 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .fold-skip:active{transform:scale(.97)}
 .view-contact.is-folding .ct-print{opacity:0;filter:none;visibility:hidden}
 
-/* ============ v20 · Screen 2 · real passionfruit burst film (4s, white → multiply) full-bleed over the home text ============ */
-.egg-video{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:20;pointer-events:none;mix-blend-mode:multiply;background:transparent;opacity:0;transition:opacity .4s ease;will-change:opacity}
-.egg-video.on{opacity:1}
-.egg-video[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.egg-video{transition:opacity .4s ease}}
+/* ============ v21 · Screen 2 · passionfruit film plays by itself BEHIND the text (white → multiply, z-index 1) ============ */
+.pf-film{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:transparent;opacity:0;transform:translate3d(0,var(--pf-y,0px),0);will-change:opacity,transform;backface-visibility:hidden;-webkit-user-select:none;user-select:none}
+.pf-film[hidden]{display:none!important}
+/* phone portrait: never blow a 16:9 film up to fill 390×844 — keep it 140vw wide, 16:9, centred in the upper half */
+@media (max-width:640px){
+  .pf-film{inset:auto;top:calc(env(safe-area-inset-top,0px) + 9svh);left:50%;right:auto;width:140vw;max-width:140vw;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;transform:translate3d(-50%,var(--pf-y,0px),0)}
+}
+
+/* v21 · keep the Home text stack crisp while the film passes behind it — a quiet white halo + frosted pills (invisible on the white page) */
+.home-statement{text-shadow:0 1px 16px rgba(255,255,255,.92),0 0 4px rgba(255,255,255,.55)}
+.home-intro{text-shadow:0 0 1px #fff,0 0 10px #fff,0 0 18px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.9)}
+.gate-pill{background:rgba(255,255,255,.55)}
+.gate-pill.is-match{background:rgba(232,241,255,.74)}
+.hero-pill{background:rgba(255,255,255,.58)}
+
+/* ============ v21 · Screen 3 (archive) · the juice that ran off Home keeps going: a thin passionfruit-gold wash soaking in from the top, dissolving to pure white ============ */
+.view-chapter{background:linear-gradient(180deg, rgba(255,198,42,.17) 0px, rgba(255,206,62,.115) 76px, rgba(255,214,88,.07) 150px, rgba(255,232,160,.028) 286px, rgba(255,255,255,0) 430px) no-repeat, var(--paper);background-attachment:scroll}
+.view-chapter .topnav{background:rgba(255,255,255,.72)}
+@media (max-width:640px){
+  .view-chapter{background:linear-gradient(180deg, rgba(255,198,42,.16) 0px, rgba(255,208,66,.10) 70px, rgba(255,216,92,.05) 150px, rgba(255,232,160,.02) 260px, rgba(255,255,255,0) 380px) no-repeat, var(--paper)}
+}
 
 
 /* full-bleed screens: no reserved white scrollbar strip */
@@ -609,8 +612,8 @@ html:has(#viewContact:not([hidden])){scrollbar-gutter:auto;overflow:hidden}
 <!-- ===== Screen 2 · Home · statement alone + 3 chapters ===== -->
 <section class="view view-home" id="viewHome" data-view="home" aria-label="Home" hidden>
   <div class="home-index" aria-hidden="true"><span id="homeIndexNum">01</span></div>
-  <video class="egg-video" id="pfVideo" src="assets/passionfruit-pop.mp4?v=20" poster="assets/passionfruit-pop-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden></video>
-  <button class="egg-toggle" id="eggToggle" type="button" aria-label="Passionfruit mode — reset to cobalt" hidden><i aria-hidden="true"></i>Passionfruit · on <b>— Reset</b></button>
+  <!-- v21 · passionfruit film: drops and bursts by itself the moment Home opens, sits behind the text (z-index 1), the last frame stays -->
+  <video class="pf-film" id="pfVideo" src="assets/passionfruit-drop.mp4?v=21" poster="assets/passionfruit-drop-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" hidden></video>
   <div class="home-wrap">
     <header class="home-top">
       <button class="home-brand" id="homeBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
@@ -892,7 +895,7 @@ function swapText(el, text){
 /* ================= MASTHEAD / HERO ================= */
 function renderHero(){
   const hp='<button type="button" class="hero-pill" id="heroPersp"><span class="hero-ptext" id="heroPerspText"></span><span class="hero-pcycle" aria-hidden="true">⇄</span></button>';
-  heroSub.innerHTML='<span class="hl-line">I work across '+hp+',</span><span class="hl-line">between Seoul and<span class="hl-tail"> everywhere<span class="egg-dot" id="eggDot" role="button" tabindex="0" aria-label="Passionfruit — a hidden note"><img class="egg-whole" id="eggWhole" src="assets/passionfruit-whole.jpg?v=20" alt="" aria-hidden="true" draggable="false" decoding="async">.</span></span></span>';
+  heroSub.innerHTML='<span class="hl-line">I work across '+hp+',</span><span class="hl-line">between Seoul and<span class="hl-tail"> everywhere.</span></span>';
   const pt=$("heroPerspText");
   if(pt) pt.textContent=PERSPECTIVES[persp].label;
   const hpEl=$("heroPersp");
@@ -924,7 +927,7 @@ function spawnRipple(btn, e){
   setTimeout(function(){ try{ s.remove(); }catch(_){} }, 720);
 }
 
-/* ================= v16 · HOME · magnetic gate pills, index mark, passionfruit egg ================= */
+/* ================= v16 · HOME · magnetic gate pills, index mark ================= */
 const homeIndexNum=$("homeIndexNum");
 function setIndexMark(i, animate){
   if(!homeIndexNum) return;
@@ -976,86 +979,55 @@ function setIndexMark(i, animate){
   });
 })();
 
-/* v20 · passionfruit easter egg — a real whole purple passionfruit rests on the period of “everywhere.”
-   (assets/passionfruit-whole.jpg, white → multiply, soft breathing pulse). Clicking the period pops the real 4s film
-   (assets/passionfruit-pop.mp4, 1024×576, white background → mix-blend-mode:multiply) full-bleed over Screen 2: the
-   fruit bursts and the golden pulp + seeds run down the glass. On “ended” the last dripping frame stays frozen on
-   screen (no loop, no seek). Clicking the period again / “PASSIONFRUIT · ON — RESET” fades the film out over 0.4s,
-   rewinds it to 0 and the whole fruit comes back. */
-const egg = (function(){
-  const v=$("pfVideo"), viewHome=$("viewHome"), tog=$("eggToggle");
-  function dotEl(){ return document.getElementById("eggDot"); }
-  function wholeEl(){ return document.getElementById("eggWhole"); }
-  if(!v || !viewHome) return {toggle:function(){}, off:function(){}, isOn:function(){ return false; }, info:function(){ return {}; }};
-  let active=false, toggleTimer=0, hideTimer=0;
+/* v21 · Screen 2 · the passionfruit film plays BY ITSELF the moment Home opens — no hidden fruit, no click, no replay button.
+   assets/passionfruit-drop.mp4 (1280×720, pure white → mix-blend-mode:multiply) sits at z-index:1 BEHIND the statement:
+   the fruit falls from the sky, hits the floor and bursts, the pulp and seeds pour out and the shell rolls away to the right.
+   Played once from 0 to the end; the final frame (pulp puddle + shell at the right edge) simply stays on screen — no loop.
+   Leaving Home parks the layer; coming back replays it from the top. */
+const PF_START = 0;        /* s — the film starts at the very beginning (the fall) */
+const pfFilm = (function(){
+  const v=$("pfVideo"), home=$("viewHome");
+  const noop={start:function(){}, stop:function(){}, info:function(){ return {}; }};
+  if(!v || !home) return noop;
   v.loop=false;
   try{ v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute("playsinline",""); v.setAttribute("webkit-playsinline",""); }catch(_){}
-  try{ v.pause(); }catch(_){}
-  function showToggle(delay){
-    clearTimeout(toggleTimer);
-    toggleTimer=setTimeout(function(){
-      if(!active || !tog) return;
-      tog.hidden=false;
-      requestAnimationFrame(function(){ tog.classList.add("show"); });
-    }, delay==null?5000:delay);
-  }
+  let active=false, parkTimer=0;
+
+  function park(){ v.style.transition="none"; v.style.opacity="0"; v.style.setProperty("--pf-y","0px"); }
   function start(){
-    clearTimeout(hideTimer); hideTimer=0;
+    if(active) return;
     active=true;
-    viewHome.classList.add("egg-on");
-    const d0=dotEl(); if(d0) d0.setAttribute("aria-pressed","true");
+    clearTimeout(parkTimer);
     v.hidden=false;
-    void v.offsetWidth;
-    v.classList.remove("ended");
-    v.classList.add("on");
+    park();
     try{ v.pause(); }catch(_){}
-    try{ v.currentTime=0; }catch(_){}
-    let pr=null;
-    try{ pr=v.play(); }catch(_){}
-    if(pr && pr.catch) pr.catch(function(){ /* blocked playback → poster frame stays; the reset button lets the visitor retry */ });
-    showToggle(4500);
+    try{ v.currentTime=PF_START; }catch(_){}
+    v.style.transition="opacity .5s ease";
+    let p=null; try{ p=v.play(); }catch(_){}
+    if(p && p.catch) p.catch(function(){ /* blocked → the poster frame stays visible */ });
+    requestAnimationFrame(function(){ if(active) v.style.opacity="1"; });
   }
-  function off(){
+  function stop(){
     if(!active) return;
     active=false;
-    clearTimeout(toggleTimer);
-    viewHome.classList.remove("egg-on");
-    const d1=dotEl(); if(d1) d1.removeAttribute("aria-pressed");
-    if(tog) tog.classList.remove("show");
-    v.classList.remove("on");                 /* opacity → 0 over 0.4s */
-    clearTimeout(hideTimer);
-    hideTimer=setTimeout(function(){
-      if(active) return;
-      try{ v.pause(); }catch(_){}
-      try{ v.currentTime=0; }catch(_){}
-      v.hidden=true;
-      if(tog) tog.hidden=true;
-    }, 430);
+    try{ v.pause(); }catch(_){}
+    try{ v.currentTime=PF_START; }catch(_){}
+    park();
+    clearTimeout(parkTimer);
+    parkTimer=setTimeout(function(){ if(!active) v.hidden=true; }, 60);
   }
-  v.addEventListener("ended", function(){
-    if(!active) return;
-    v.classList.add("ended");                 /* last dripping frame stays on screen for good */
-    if(tog){ tog.hidden=false; requestAnimationFrame(function(){ tog.classList.add("show"); }); }
-  });
-  v.addEventListener("error", function(){ if(active && tog){ tog.hidden=false; requestAnimationFrame(function(){ tog.classList.add("show"); }); } });
-  function toggle(){
-    if(active){ off(); return; }
-    start();
+  function info(){
+    const cs=getComputedStyle(v);
+    const r=v.getBoundingClientRect();
+    return {on:active, start:PF_START, hidden:v.hidden, ct:+v.currentTime.toFixed(2), dur:+(v.duration||0).toFixed(2), rs:v.readyState, paused:v.paused, ended:v.ended,
+      op:+cs.opacity, z:cs.zIndex, blend:cs.mixBlendMode, fit:cs.objectFit, pos:cs.position, loop:v.loop, muted:v.muted,
+      src:(v.currentSrc||"").split("/").pop(), w:v.videoWidth, h:v.videoHeight,
+      box:{x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}};
   }
-  if(tog) tog.addEventListener("click", function(){ off(); });
-  return {toggle:toggle, off:off, isOn:function(){ return active; }, play:start,
-    info:function(){
-      let wr=null, dr=null;
-      try{ const w=wholeEl(); if(w){ const r=w.getBoundingClientRect(); wr={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),op:+getComputedStyle(w).opacity,blend:getComputedStyle(w).mixBlendMode,src:(w.currentSrc||"").split("/").pop()}; } }catch(_){}
-      try{ const d=dotEl(); if(d){ const r=d.getBoundingClientRect(); dr={x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}; } }catch(_){}
-      const cs=getComputedStyle(v);
-      return {on:active, readyState:v.readyState, currentTime:+v.currentTime.toFixed(2), duration:+(v.duration||0).toFixed(2),
-        ended:v.ended, paused:v.paused, opacity:+cs.opacity, blend:cs.mixBlendMode, fit:cs.objectFit, z:cs.zIndex,
-        cls:v.className, hidden:v.hidden, src:(v.currentSrc||"").split('/').pop(), loop:v.loop, muted:v.muted,
-        whole:wr, dot:dr, toggleHidden:tog?tog.hidden:null, toggleShown:tog?tog.classList.contains("show"):null};
-    }};
+  const api={start:start, stop:stop, info:info};
+  try{ window.__pfFilm = api; }catch(_){}
+  return api;
 })();
-try{ window.__egg = egg; }catch(_){}
 
 /* ================= INDEX LIST ================= */
 function galleryHtml(w){
@@ -2109,9 +2081,6 @@ document.addEventListener("keydown", function(e){
     if(e.key==="Escape"){ closeLightbox(); return; }
     if(e.key==="Tab"){ e.preventDefault(); lbClose.focus(); return; }
   }
-  if(e.key==="Escape" && state.view==="home" && egg.isOn && egg.isOn()){
-    egg.off(); return;
-  }
   if(e.key==="Escape" && state.open){
     state.open=null;
     V3LIST.querySelectorAll(".v3-item").forEach(function(it){
@@ -2148,18 +2117,11 @@ function applyPersp(animate){
   });
 }
 heroSub.addEventListener("click", function(e){
-  const dot=e.target.closest("#eggDot");
-  if(dot){ egg.toggle(dot); return; }
   const hp=e.target.closest("#heroPersp");
   if(!hp) return;
   spawnRipple(hp, e);
   persp=(persp+1)%PERSPECTIVES.length;
   applyPersp(true);
-});
-heroSub.addEventListener("keydown", function(e){
-  const dot=e.target.closest && e.target.closest("#eggDot");
-  if(!dot) return;
-  if(e.key==="Enter" || e.key===" "){ e.preventDefault(); egg.toggle(dot); }
 });
 
 /* ================= CHAPTER RENDER ================= */
@@ -2794,7 +2756,7 @@ function revealView(name){
   if(name!=="chapter") document.title="Cleo Park — Portfolio";
   updateProgress();
   if(name==="opening") film.start(); else film.stop();
-  if(name!=="home"){ try{ egg.off(); }catch(_){} }
+  try{ if(name==="home") pfFilm.start(); else pfFilm.stop(); }catch(_){}
   try{
     if(name==="contact"){ if(oceanVideo){ if(contactState==="sent"){ oceanPlayFromStart(); } else { const p=oceanVideo.play(); if(p && p.catch) p.catch(function(){}); } } }
     else {
@@ -2839,6 +2801,7 @@ function routeTransition(prev, next){
     views.opening.classList.remove("entering","unspool");
     void views.opening.offsetWidth;
     views.opening.classList.add("zooming");
+    try{ pfFilm.start(); }catch(_){}
     /* the white frame interior blooms into the Home page (fade in, slight settle) */
     if(views.home.animate){
       views.home.animate(
