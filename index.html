@@ -70,7 +70,7 @@ main section.show{display:block}
 #work h2,#about h2{font-family:var(--serif);font-size:clamp(44px,7vw,112px);font-weight:400;letter-spacing:-.032em;line-height:.98;max-width:14em}
 #work .line{margin-top:.7em;font-family:var(--serif);font-style:italic;font-size:var(--big);letter-spacing:-.015em;line-height:1.2;color:var(--blue)}#work [lang=ko].line{font-style:normal}
 #work .who{color:var(--soft);font-size:17px;margin-top:10px}
-#work .txt{margin-top:clamp(34px,5vw,64px);max-width:36em;font-size:clamp(17px,1.35vw,20px);line-height:1.62;letter-spacing:-.012em}
+#work .watch{margin-top:clamp(40px,6vw,70px)}#work .watch a{border-bottom:1px solid currentColor;padding:.1em 0}#work .txt{margin-top:clamp(34px,5vw,64px);max-width:36em;font-size:clamp(17px,1.35vw,20px);line-height:1.62;letter-spacing:-.012em}
 #work .txt p+p{margin-top:.9em}
 #work .nums{display:flex;flex-wrap:wrap;gap:18px clamp(30px,5vw,72px);margin-top:clamp(34px,5vw,60px)}
 #work .nums b{display:block;font-family:var(--serif);font-size:clamp(44px,5vw,76px);font-weight:400;letter-spacing:-.03em;line-height:1}
@@ -222,7 +222,7 @@ const WORKS = [
    sub:"제작진 15명 규모 단편영화의 제작부로, 촬영 현장 진행을 돕고 부서 사이의 진행 상황과 요청을 전달했습니다.",
    stats:[["15","CREW"]],
    tags:["Production","Short Film"],
-   video:{id:"mWWmQar99_c", title:"9 Exchanges, short film"}},
+   watch:"https://youtu.be/mWWmQar99_c"},
 
   {id:"xdinary", hook:"Official live clip · JYP Entertainment", hookKr:"공식 라이브 클립 · JYP엔터테인먼트", no:"05", code:"CP–05", cat:"Film & Festival", krtitle:"엑스디너리 히어로즈",
    title:"Xdinary Heroes — “Obsessed with Youth”", tag:"Line PD", year:"2026",
@@ -276,10 +276,10 @@ const WORKS = [
 
   {id:"jbs", hook:"Sketch comedy for campus TV", hookKr:"대학방송국 스케치코미디", cat:"Projects", krtitle:"JBS, 서울시립대 대학방송국",
    title:"JBS, Campus Broadcasting", tag:"Director, camera and editor", year:"2022.04–12",
-   lead:"Planned, shot and edited the sketch comedy “Sirip-dae Special” for the station’s annual show, and made a documentary as producer and camera. I also filmed and helped edit two variety series.",
-   sub:"방송제에 올린 스케치코미디 〈시립대 특〉을 기획·촬영·편집했고, 다큐멘터리는 PD 겸 ENG로 만들었습니다. 예능 〈찌릿저스〉와 〈챌린저스〉는 촬영과 보조 편집을 맡았습니다.",
+   lead:"Planned, shot and edited the sketch comedy “Sirip-dae Special” for the station’s annual show, and made a documentary as producer and camera. I also filmed and helped edit the variety series “Challengers”.",
+   sub:"방송제에 올린 스케치코미디 〈시립대 특〉을 기획·촬영·편집했고, 다큐멘터리는 PD 겸 ENG로 만들었습니다. 예능 〈챌린저스〉는 촬영과 보조 편집을 맡았습니다.",
    stats:[],
-   video:[{id:"acHF5GqVtEg", title:"Sirip-dae Special, sketch comedy", note:["Sirip-dae Special","시립대 특"]},{id:"1jlXAOEvdAk", title:"JBS variety show, episode 1", note:["Variety show, episode 1","찌릿저스 ep.1"]}]}
+   video:[{id:"acHF5GqVtEg", title:"Sirip-dae Special, sketch comedy", note:["Sirip-dae Special","시립대 특"]},{id:"1jlXAOEvdAk", title:"JBS variety show, episode 1", note:["Challengers, episode 1","챌린저스 ep.1"]}]}
 ];
 
 
@@ -478,7 +478,7 @@ function renderWork(w){
   $("work").innerHTML='<h2>'+hg(name(w))+'</h2><p class="line"'+(kr?' lang="ko"':'')+'>'+hg(kr?w.hookKr:w.hook)+'</p><p class="who">'+esc(w.tag)+', '+esc(w.year)+'</p>'
     +'<div class="txt"'+(kr?' lang="ko"':'')+'>'+ps.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'
     +(w.stats.length?'<div class="nums">'+w.stats.map(function(s){return '<div><b>'+esc(s[0])+'</b><span>'+esc(s[1].charAt(0)+s[1].slice(1).toLowerCase())+'</span></div>';}).join('')+'</div>':'')
-    +vids(w)+pics(w.first||[])+pics(im)+pics(w.more||[])
+    +(w.watch?'<p class="line watch"><a href="'+esc(w.watch)+'" target="_blank" rel="noopener noreferrer">'+hg(kr?'유튜브에서 영화 보기':'Watch the film on YouTube')+'</a></p>':'')+(w.video&&w.video.vimeo?pics(im)+vids(w):vids(w)+pics(w.first||[])+pics(im))+pics(w.more||[])
     +'<div class="more"><button data-go="'+at.r+'">'+(kr?'목록으로':'Back')+'</button>'+(n!==w?'<button class="next" data-go="'+at.r+'/'+n.id+'">'+(kr?'다음, ':'Next, ')+hg(name(n))+'</button>':'<button class="next" data-go="contact">Contact</button>')+'</div>';
   uncover("work");if(n!==w&&(n.images||[])[0])new Image().src=n.images[0].src;
 }
