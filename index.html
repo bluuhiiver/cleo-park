@@ -242,7 +242,7 @@ const ROOM={film:"Film & Festival",growth:"Global & Growth",games:"Games"};
 /* ---------- sea ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt,Pf,Nm;uniform float asP,pA,nA,nH;
+uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt,Pf,Nm;uniform float asP,pA,nA,nH,SM;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
@@ -262,7 +262,10 @@ vec3 lay(sampler2D s,vec2 px,vec2 wv,float ai,float du,float top,float f){
  float ab=B.z/B.w,below=(top-px.y)/B.w;vec2 sc=ab>ai?vec2(1.,ai/ab):vec2(ab/ai,1.);
  float still_=smoothstep(0.,.22,below);
  vec2 q=vec2((px.x/B.z-.5+wv.x*still_)*sc.x+.5,(below-wv.y*still_)*sc.y+.016);
- vec3 z=texture2D(s,q).rgb;vec3 c=sea(z,mix(.80,1.16,smoothstep(0.,.42,below)));
+ vec3 z=texture2D(s,q).rgb;
+ /* no film yet, or film not allowed: let the still photograph flow */
+ if(SM>.5){vec2 F=vec2(.010,.030)*(.15+below)+wv*.9*still_;float p=fract(T/7.),p2=fract(p+.5);z=mix(texture2D(s,q-F*(p-.5)).rgb,texture2D(s,q-F*(p2-.5)+vec2(.013,0.)).rgb,abs(2.*p-1.));}
+ vec3 c=sea(z,mix(.80,1.16,smoothstep(0.,.42,below)));
  vec3 up=wall(px);
  if(nA>.003){
   vec2 a=nm(px);up=mix(up,ink(a),max(a.x,a.y)*nA);
@@ -301,11 +304,12 @@ const sea=(function(){
   gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-  const U={};['R','B','T','LV','DK','mx','night','asA','asB','asP','pA','nA','nH','Nm','Pf','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
+  const U={};['R','B','T','LV','DK','mx','night','asA','asB','asP','pA','nA','nH','SM','Nm','Pf','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
   function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]);});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255]));return t;}
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
   const S={sea:vid("assets/sea-horizon.mp4",true,1,'auto'),pop:vid(innerWidth>innerHeight?"assets/passionfruit-drop.mp4":"assets/passionfruit-drop-mobile.mp4",false,0,'metadata')};
+  const sp=new Image();sp.onload=function(){if(S.sea.film)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.sea.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,sp);S.sea.as=sp.naturalWidth/sp.naturalHeight;S.sea.ok=true;};sp.src="assets/sea-still.webp";
   function play(o){const p=o.el.play();if(p&&p.catch)p.catch(function(){});}
   play(S.sea);addEventListener('pointerdown',function(){play(S.sea);},{once:true});
   let cur=S.sea,nxt=null,want=S.sea,mx=0,dur=1.5,reel=[S.sea],ri=0,rt=0;
@@ -333,12 +337,12 @@ const sea=(function(){
   addEventListener('resize',function(){size();name();});size();
   let px=-9999,py=-9999,tx=-9999,ty=-9999,me=0,mt=0;
   addEventListener('pointermove',function(e){tx=e.clientX*D;ty=(H-e.clientY)*D;if(px<-999){px=tx;py=ty;}mt=1;},{passive:true});
-  function up(o){if(o.v&&o.el.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,o.el);o.as=o.el.videoWidth/o.el.videoHeight;o.ok=true;}}
+  function up(o){if(o.v&&o.el.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,o.el);o.as=o.el.videoWidth/o.el.videoHeight;o.ok=o.film=true;}}
   function up0(o){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);up(o);}
   let last=0,T=0;const ez=function(x){return x*x*(3-2*x);};
   function fr(ts){
     requestAnimationFrame(fr);let dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!still)T+=dt;
-    if(!nxt&&want!==cur&&want.el.readyState>=2){nxt=want;mx=0;}
+    if(!nxt&&want!==cur&&(want===S.sea?want.ok:want.el.readyState>=2)){nxt=want;mx=0;}
     if(nxt){mx+=dt/dur;if(mx>=1){if(cur!==S.sea)cur.el.pause();cur=nxt;nxt=null;mx=0;}}
         if(lv>.56)pT=0;pA+=(pT-pA)*Math.min(1,dt*1.8);nA+=(nT-nA)*Math.min(1,dt*(nT?2.2:3.2));if(still)nA=nT;nH+=(nHT-nH)*Math.min(1,dt*7);
     if(reel.length>1&&!nxt&&cur===want){rt+=dt;if(rt>2.6){rt=0;ri=(ri+1)%reel.length;want=reel[ri];dur=1.7;}}
@@ -349,8 +353,8 @@ const sea=(function(){
     const b=nxt||cur;gl.viewport(0,0,cv.width,cv.height);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.t);up(cur);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,b.t);if(b!==cur)up(b);
     gl.uniform1i(U.A,0);gl.uniform1i(U.Bt,1);gl.uniform2f(U.R,cv.width,cv.height);const PH=Math.max(W>H?1.12:1.10,L+.04);gl.uniform4f(U.B,0,cv.height*(L-PH),cv.width,cv.height*PH);
-    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,S.pop.t);if(pA>.004)up(S.pop);gl.uniform1i(U.Pf,2);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,nt);gl.uniform1i(U.Nm,3);gl.uniform1f(U.nA,nA);gl.uniform1f(U.nH,nH);gl.uniform1f(U.asP,S.pop.as);gl.uniform1f(U.pA,S.pop.ok?pA:0);
-    gl.uniform1f(U.T,T);gl.uniform1f(U.LV,L);gl.uniform1f(U.DK,dk);gl.uniform1f(U.mx,nxt?ez(mx):0);gl.uniform1f(U.night,ng);
+    gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,S.pop.t);if(pA>.004)up(S.pop);gl.uniform1i(U.Pf,2);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,nt);gl.uniform1i(U.Nm,3);gl.uniform1f(U.nA,nA);gl.uniform1f(U.nH,nH);gl.uniform1f(U.SM,S.sea.film?0:1);gl.uniform1f(U.asP,S.pop.as);gl.uniform1f(U.pA,S.pop.ok?pA:0);
+    gl.uniform1f(U.T,T);gl.uniform1f(U.LV,S.sea.ok?L:-.3);gl.uniform1f(U.DK,dk);gl.uniform1f(U.mx,nxt?ez(mx):0);gl.uniform1f(U.night,ng);
     gl.uniform1f(U.asA,cur.as);gl.uniform1f(U.asB,b.as);gl.uniform1f(U.duA,cur.du);gl.uniform1f(U.duB,b.du);
     gl.uniform2f(U.M,px,py);gl.uniform1f(U.ME,still?0:me);
     gl.drawArrays(gl.TRIANGLES,0,3);
