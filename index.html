@@ -562,12 +562,12 @@ const Paper=(function(){
   fc.addEventListener("click",function(){if(end)end();});
   return {lay:lay,fold:fold,stop:stop,back:back_};
 })();
-/* The letter is delivered by FormSubmit. "Sent" is shown only when the service confirms it; otherwise the visitor gets a mail link. */
-const POST="https://formsubmit.co/ajax/bluuhiiver@gmail.com";
+/* The letter is delivered by Web3Forms (the key is public by design and only mails Cleo). "Sent" is shown only when the service confirms it; otherwise the visitor gets a mail link. */
+const POST="https://api.web3forms.com/submit",KEY="23d177f8-4b99-4898-967b-e43598a9f2c2";
 function deliver(){
   const stop=new AbortController();setTimeout(function(){stop.abort();},12000);
   return fetch(POST,{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
-    body:JSON.stringify({name:form.name,company:form.company,email:form.email,"let's talk about":form.what,_subject:"Letter from "+form.name+" ("+form.company+")",_template:"table"})})
+    body:JSON.stringify({access_key:KEY,name:form.name,company:form.company,email:form.email,"let's talk about":form.what,subject:"Letter from "+form.name+" ("+form.company+")",from_name:"Cleo Park site",replyto:form.email})})
     .then(function(r){return r.json().then(function(d){return r.ok&&String(d.success)==="true";});}).catch(function(){return false;});
 }
 function send(){
