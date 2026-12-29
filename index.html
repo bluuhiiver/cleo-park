@@ -98,6 +98,9 @@ body.paper{--blue:#1d46c6}
 #contact .links>*{margin-right:1.1em;display:inline-block;padding:6px 0}#contact .links>*:hover{color:var(--ink)}
 @media(max-width:700px){.nav{gap:0 24px;flex-direction:column}#work .pics.three{grid-template-columns:1fr}#list ol{padding-top:34vh}#contact{padding-top:178px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+/* no WebGL: a still sea that keeps out of the way of the text */
+.nogl{background:none!important}.nogl::before{content:"";position:fixed;left:0;right:0;bottom:0;height:70svh;z-index:-1;pointer-events:none;background:url(assets/sea-poster.jpg) top center/cover no-repeat;clip-path:polygon(0 1.2%,8% .5%,18% .2%,30% .9%,42% 1.5%,55% 1.1%,67% .3%,78% .4%,89% 1.2%,100% .7%,100% 100%,0 100%);transition:height 1.6s cubic-bezier(.4,0,.2,1),opacity .8s}
+.nogl.deep::before{height:104svh}.nogl.reading::before{height:0;opacity:0}.nogl.paper::before{opacity:0}.nogl:not(.paper):has(#contact.sent.show)::before{height:46svh;opacity:1}
 </style>
 </head>
 <body>
