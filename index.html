@@ -268,6 +268,7 @@ const sea=(function(){
   const S={sea:vid("assets/sea-cobalt.mp4",true,1,'auto'),boat:vid("assets/sos-ocean-boat.mp4",true,1,'none'),pop:vid("assets/passionfruit-drop.mp4",false,-1,'metadata'),
     };
   function play(o){const p=o.el.play();if(p&&p.catch)p.catch(function(){});}
+  addEventListener('load',function(){setTimeout(function(){S.boat.el.preload='auto';S.boat.el.load();S.pop.el.preload='auto';},1500);});
   play(S.sea);addEventListener('pointerdown',function(){play(S.sea);},{once:true});
   let cur=S.sea,nxt=null,want=S.sea,mx=0,dur=1.5,reel=[S.sea],ri=0,rt=0;
   let lv=.30,lvT=.68,lvV=0,dk=0,dkT=0,ng=0,ngT=0;
@@ -282,7 +283,7 @@ const sea=(function(){
   let last=0,T=0;const ez=function(x){return x*x*(3-2*x);};
   function fr(ts){
     requestAnimationFrame(fr);let dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!still)T+=dt;
-    if(!nxt&&want!==cur&&(want.ok||want.v)){nxt=want;mx=0;}
+    if(!nxt&&want!==cur&&(want.v?want.el.readyState>=2:want.ok)){nxt=want;mx=0;}
     if(nxt){mx+=dt/dur;if(mx>=1){if(cur.v&&cur!==S.sea)cur.el.pause();cur=nxt;nxt=null;mx=0;}}
     if(reel.length>1&&!nxt&&cur===want){rt+=dt;if(rt>2.6){rt=0;ri=(ri+1)%reel.length;want=reel[ri];dur=1.7;}}
     lvV+=((lvT-lv)*1.35-lvV*2.32)*dt;lv+=lvV*dt;if(still)lv=lvT;
