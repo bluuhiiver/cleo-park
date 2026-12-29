@@ -324,8 +324,6 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .stage.is-folding .sheetline{opacity:0;filter:blur(2px);transform:translateY(-4px)}
 .stage.is-folding .sheet{animation:sheetOut .42s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes sheetOut{0%{opacity:1;transform:scale(1) rotate(0deg)}100%{opacity:0;transform:scale(.86) rotate(-1.2deg)}}
-.origami-mesh{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:60;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.origami-mesh[hidden]{display:none!important}
 
 .env-scene{position:absolute;inset:0;z-index:5;display:flex;align-items:stretch;justify-content:center}
 .envelope{width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(13,13,13,.08);border-radius:6px;padding:clamp(22px,3.1vw,38px) clamp(22px,3.2vw,40px) clamp(20px,2.8vw,32px);transform:rotate(-1.5deg);animation:sentIn .72s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
@@ -434,9 +432,24 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 }
 
 
-/* ============ v16 · Screen 4 · full-bleed cotton paper → origami boat on SZA-blue ocean → Sent to Cleo ============ */
+/* ============ v18 · Screen 4 · full-bleed cotton paper → real SZA·SOS ocean film → Sent to Cleo over the sea ============ */
 .view-contact{position:relative;width:100%;height:100svh;min-height:100svh;overflow:hidden;display:block;background:#fff}
-.ct-paper{position:absolute;inset:0;width:100vw;height:100svh;overflow:hidden;color:var(--ink);
+/* the live sea — fixed full-bleed real footage (lapping water + small cotton boat, slow zoom-out) beneath the cotton paper */
+.ocean-video{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:0;background:#0e2f57;pointer-events:none;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1);will-change:opacity}
+.view-contact.is-sent .ocean-video{opacity:1}
+/* soft navy cinematic grade — keeps the white header, title and footer crisp on the pale sky & deep sea without boxing them */
+.ocean-scrim{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s ease;will-change:opacity;
+  background:
+    radial-gradient(62% 25% at 50% 24%, rgba(8,30,62,.40) 0%, rgba(8,30,62,.24) 46%, rgba(8,30,62,0) 80%),
+    linear-gradient(180deg, rgba(8,30,62,.58) 0%, rgba(8,30,62,.42) 9%, rgba(8,30,62,.22) 18%, rgba(8,30,62,.06) 27%, rgba(8,30,62,0) 36%),
+    linear-gradient(0deg, rgba(8,30,62,.56) 0%, rgba(8,30,62,.34) 9%, rgba(8,30,62,0) 22%)}
+.view-contact.is-sent .ocean-scrim{opacity:1}
+/* one soft breath of white mist as the cotton paper dissolves (~0.9s) */
+.ct-mist{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(120% 92% at 50% 46%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.86) 36%, rgba(255,255,255,.48) 68%, rgba(255,255,255,.10) 100%)}
+.view-contact.is-sent .ct-mist{animation:ctMist 1.05s cubic-bezier(.4,0,.25,1) both}
+@keyframes ctMist{0%{opacity:0}30%{opacity:.92}100%{opacity:0}}
+/* the cotton paper itself is now a pure background layer, so it can dissolve without taking the header / footer with it */
+.ct-paper{position:absolute;inset:0;width:100vw;height:100svh;overflow:hidden;z-index:3;pointer-events:none;transform-origin:50% 46%;opacity:1;filter:blur(0);transform:scale(1);
   background-color:#F8F6F1;
   background-image:
     radial-gradient(125% 95% at 50% 42%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.76) 40%, rgba(255,255,255,.48) 72%, rgba(255,255,255,.24) 100%),
@@ -444,17 +457,20 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
     url("assets/contact-paper-relief.jpg?v=14");
   background-size: 100% 100%, 100% 100%, cover;
   background-position: center, center, 50% 46%;
-  background-repeat: no-repeat, no-repeat, no-repeat}
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  transition:opacity .9s cubic-bezier(.38,0,.22,1),filter .9s cubic-bezier(.38,0,.22,1),transform .9s cubic-bezier(.38,0,.22,1);will-change:opacity,filter,transform}
 .ct-paper::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("assets/contact-paper-cotton.jpg?v=16");background-size:cover;background-repeat:no-repeat;opacity:.16;mix-blend-mode:multiply}
-.ct-print{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) clamp(18px,3.4vw,54px) calc(18px + env(safe-area-inset-bottom));transition:opacity .2s ease,filter .2s ease;will-change:opacity}
-.view-contact.is-folding .ct-print{opacity:0;filter:blur(3px)}
+.view-contact.is-sent .ct-paper{opacity:0;filter:blur(22px);transform:scale(1.045)}
+.ct-print{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) clamp(18px,3.4vw,54px) calc(18px + env(safe-area-inset-bottom))}
+.view-contact .ct-main{transition:opacity .5s ease,filter .5s ease;will-change:opacity}
+.view-contact.is-sent .ct-main{opacity:0;filter:blur(9px);pointer-events:none}
 .view-contact .ct-eyebrow{transition:opacity .35s ease}
 .view-contact.is-sent .ct-eyebrow{opacity:0}
-.ct-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5d5d;min-height:30px}
+.ct-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d5d5d;min-height:30px;transition:color .7s ease}
 .ct-meta{display:inline-flex;align-items:center;gap:6px;color:#444;text-decoration:none;border-bottom:1px solid transparent;padding:6px 0;min-height:32px;transition:color .25s ease,border-color .25s ease;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;white-space:nowrap}
 .ct-meta:hover{color:var(--accent);border-color:var(--accent)}
-.ct-meta .ar{color:var(--accent)}
-.ct-brand{font-weight:600;color:var(--ink);letter-spacing:.16em}
+.ct-meta .ar{color:var(--accent);transition:color .7s ease}
+.ct-brand{font-weight:600;color:var(--ink);letter-spacing:.16em;transition:color .7s ease}
 .ct-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(8px,2vh,26px) 0;position:relative}
 .ct-eyebrow{display:flex;justify-content:space-between;align-items:baseline;width:100%;max-width:1080px;gap:8px 22px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#7c7c7c}
 .ct-eyebrow-links{display:flex;gap:6px 18px;flex-wrap:wrap}
@@ -465,41 +481,53 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .view-contact .sheet{background:none;border:0;border-radius:0;box-shadow:none;padding:0;min-height:0;transform-origin:50% 50%;display:block;overflow:visible}
 .view-contact .stage[data-state="sent"] .sheet{display:none}
 .view-contact .sheetline{position:relative;z-index:2;margin:0 auto;max-width:min(980px,94%);font-size:clamp(22px,3.05vw,46px);font-weight:600;line-height:1.72;letter-spacing:-.028em;color:var(--accent);text-align:center;transition:color .4s ease,opacity .3s ease,filter .3s ease}
-.view-contact .env-scene{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.2vh,34px);padding:0 clamp(16px,4vw,56px);text-align:center;pointer-events:none}
+/* v18 · Sent to Cleo — floating directly over the calm upper sky / sea, no paper box */
+.view-contact .env-scene{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(8px,1.6vh,18px);padding:clamp(96px,18.5vh,186px) clamp(16px,4vw,56px) 0;text-align:center;pointer-events:none;opacity:1;transition:opacity .45s ease}
 .view-contact .env-scene[hidden]{display:none!important}
-.view-contact .envelope{background:none;border:0;border-radius:0;box-shadow:none;padding:0;width:100%;max-width:1200px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,26px);transform:none;animation:sentRise .95s cubic-bezier(.22,1,.36,1) both}
-@keyframes sentRise{0%{opacity:0;transform:translateY(36px) scale(.97)}100%{opacity:1;transform:none}}
+.view-contact .envelope{background:none;border:0;border-radius:0;box-shadow:none;padding:0;width:100%;max-width:1300px;min-height:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,20px);opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .45s ease,transform .45s ease,filter .45s ease;will-change:opacity,transform,filter}
+.view-contact.is-sent-title .envelope{opacity:1;transform:none;filter:blur(0);transition:opacity 1.7s cubic-bezier(.22,1,.36,1),transform 1.7s cubic-bezier(.22,1,.36,1),filter 1.7s cubic-bezier(.22,1,.36,1)}
 .view-contact .env-window{min-height:0;padding:0;display:block}
-.view-contact .env-title{font-family:var(--serif);font-weight:400;font-size:clamp(58px,11.5vw,196px);line-height:.94;letter-spacing:-.03em;color:var(--ink);display:inline-block}
-.view-contact .env-title::after{content:"";display:block;width:clamp(48px,6vw,88px);height:3px;background:var(--accent);margin:clamp(14px,2.4vh,28px) auto 0}
-.view-contact .env-foot{display:flex;align-items:center;justify-content:center;gap:10px;color:#6f6f6f}
-.view-contact .env-mark{width:26px;height:26px;border:1.5px solid #6f6f6f;border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:8px;font-weight:600}
+.view-contact .env-title{font-family:var(--serif);font-weight:400;font-size:clamp(60px,10vw,176px);line-height:.94;letter-spacing:-.028em;color:#FFFFFF;text-shadow:0 2px 24px rgba(10,39,80,.45);display:inline-block;white-space:nowrap}
+.view-contact .env-title::after{content:"";display:block;width:clamp(48px,6vw,88px);height:3px;border-radius:2px;background:rgba(255,255,255,.9);margin:clamp(12px,2vh,22px) auto 0;box-shadow:0 2px 18px rgba(10,39,80,.35)}
+.view-contact .env-foot{display:flex;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.86);text-shadow:0 1px 14px rgba(10,39,80,.45)}
+.view-contact .env-mark{width:26px;height:26px;border:1.5px solid rgba(255,255,255,.86);border-radius:6px;display:grid;place-items:center;font-family:var(--mono);font-size:8px;font-weight:600}
 .view-contact .env-addr{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.view-contact .env-actions{position:relative;margin:0;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;pointer-events:auto}
+.view-contact .env-actions{position:relative;margin:0;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;pointer-events:auto;opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s ease}
+.view-contact.is-sent-title .env-actions{opacity:1;transform:none;transition:opacity 1.2s cubic-bezier(.22,1,.36,1) .62s,transform 1.2s cubic-bezier(.22,1,.36,1) .62s}
 .view-contact .env-actions[hidden]{display:none!important}
-.view-contact .env-actions a,.view-contact .env-actions button{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:#3d3d3d;border-bottom:1px solid #b9b9b9;padding:10px 0;min-height:38px;display:inline-flex;align-items:center;gap:6px;transition:color .25s,border-color .25s;text-decoration:none}
-.view-contact .env-actions a:hover,.view-contact .env-actions button:hover{color:var(--accent);border-color:var(--accent)}
-/* v17 · quiet mono Skip control — shown only while the 18s fold is playing */
-.fold-skip{position:fixed;right:clamp(14px,2.6vw,36px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;min-height:36px;border-radius:999px;border:1px solid rgba(13,13,13,.10);background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.12em;color:#1a1a1a;opacity:.65;transition:opacity .3s ease,border-color .25s ease,color .25s ease;touch-action:manipulation}
-.fold-skip[hidden]{display:none!important}
-.fold-skip:hover,.fold-skip:focus-visible{opacity:1;border-color:rgba(13,13,13,.26)}
-.fold-skip:active{transform:scale(.97)}
+.view-contact .env-actions a,.view-contact .env-actions button{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:rgba(255,255,255,.96);border-bottom:1px solid rgba(255,255,255,.5);padding:10px 0;min-height:38px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;text-shadow:0 1px 12px rgba(10,39,80,.5);transition:color .25s,border-color .25s;cursor:pointer}
+.view-contact .env-actions a:hover,.view-contact .env-actions button:hover,.view-contact .env-actions a:focus-visible,.view-contact .env-actions button:focus-visible{color:#fff;border-color:#fff}
 .ct-foot{margin-top:0}
-.view-contact .v3-strip{margin-top:clamp(6px,1.2vh,14px);border-top:1px solid rgba(13,13,13,.24);border-bottom:1px solid rgba(13,13,13,.1);padding:11px 0;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:0;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:#333}
-.view-contact .v3-strip span+span{padding-left:20px;border-left:1px solid rgba(13,13,13,.14)}
+.view-contact .v3-strip{margin-top:clamp(6px,1.2vh,14px);border-top:1px solid rgba(13,13,13,.24);border-bottom:1px solid rgba(13,13,13,.1);padding:11px 0;display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:0;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:#333;transition:color .7s ease,border-color .7s ease}
+.view-contact .v3-strip span+span{padding-left:20px;border-left:1px solid rgba(13,13,13,.14);transition:border-color .7s ease}
 .view-contact .v3-strip span:last-child{text-align:right}
-.view-contact .foot{margin-top:10px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f}
+.view-contact .foot{margin-top:10px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f;transition:color .7s ease}
+.view-contact .foot a{transition:color .25s ease,border-color .25s ease}
+/* v18 · over the sea the header & footer flip to clean translucent white so they read perfectly on the film */
+.view-contact.is-sent .ct-head{color:rgba(255,255,255,.85)}
+.view-contact.is-sent .ct-meta{color:rgba(255,255,255,.85);border-bottom-color:transparent;text-shadow:0 1px 12px rgba(10,39,80,.4)}
+.view-contact.is-sent .ct-meta:hover{color:#fff;border-color:#fff}
+.view-contact.is-sent .ct-meta .ar{color:rgba(255,255,255,.85)}
+.view-contact.is-sent .ct-brand{color:rgba(255,255,255,.9)}
+.view-contact.is-sent .ct-foot .v3-strip{color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.34);border-bottom-color:rgba(255,255,255,.16)}
+.view-contact.is-sent .ct-foot .v3-strip span+span{border-left-color:rgba(255,255,255,.26)}
+.view-contact.is-sent .ct-foot .foot{color:rgba(255,255,255,.72)}
+.view-contact.is-sent .ct-foot .foot a{color:rgba(255,255,255,.85);border-bottom-color:rgba(255,255,255,.34)}
+.view-contact.is-sent .ct-foot .foot a:hover{color:#fff;border-color:#fff}
 @media (max-width:640px){
   .view-contact .v3-strip{grid-template-columns:1fr;gap:5px}
   .view-contact .v3-strip span+span{padding-left:0;border-left:0}
   .view-contact .v3-strip span:last-child{text-align:left}
   .view-contact .sheetline{font-size:22px;line-height:1.66;max-width:100%}
   .view-contact .ct-eyebrow-links{display:none}
-  .view-contact .env-title{font-size:clamp(56px,17vw,96px)}
+  .view-contact .env-scene{padding-top:clamp(88px,17vh,150px)}
+  .view-contact .env-title{font-size:clamp(54px,15.6vw,96px)}
   .view-contact .ct-main{padding:6px 0}
   .ct-foot .foot-links{gap:4px 12px}
 }
 
+/* full-bleed screens: no reserved white scrollbar strip */
+html:has(#viewContact:not([hidden])){scrollbar-gutter:auto;overflow:hidden}
 .op-motto{position:absolute;z-index:2;left:0;right:0;top:20%;text-align:center;pointer-events:none;font-family:var(--serif);font-style:italic;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
 .view-opening.unspool .op-motto,.view-opening.zooming .op-motto{opacity:0;transition:opacity .18s ease}
 .home-intro{margin-top:clamp(18px,2.2vw,28px);font-size:clamp(15px,1.4vw,19px);line-height:1.5;color:#4a4a4a;text-wrap:balance}
@@ -518,10 +546,9 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 .lang b{font-weight:500}
 .lang[data-lang="en"] .l-en,.lang[data-lang="kr"] .l-kr{color:var(--accent);font-weight:600;border-bottom:1.5px solid var(--accent)}
 .gate-pill.is-match{border-color:var(--accent);color:var(--accent);background:rgba(0,71,255,.05)}
-.view-contact .env-title{font-size:clamp(52px,9vw,150px)}
 .view-contact .env-actions{align-items:center}
-.view-contact .env-actions a.env-primary{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:13px;min-height:46px}
-.view-contact .env-actions a.env-primary:hover{background:var(--accent-deep);color:#fff}
+.view-contact .env-actions a.env-primary{background:#fff;color:var(--accent);text-shadow:none;border:0;border-radius:999px;padding:12px 24px;font-size:13px;min-height:46px}
+.view-contact .env-actions a.env-primary:hover{background:var(--accent-soft);color:var(--accent-deep)}
 .view-contact .env-addr{text-transform:none;letter-spacing:.02em;font-size:13px}
 @media (min-width:820px){.spec-points{margin-top:0;font-size:17px}.v3-hook{font-size:15px}}
 @media (max-width:640px){
@@ -544,8 +571,6 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<canvas class="origami-mesh" id="origamiCanvas" aria-hidden="true" hidden></canvas>
-<button class="fold-skip" id="foldSkip" type="button" aria-label="Skip the fold animation" hidden>Skip →</button>
 
 <!-- ===== Screen 1 · Opening · pure-white living film ribbon ===== -->
 <section class="view view-opening" id="viewOpening" data-view="opening" aria-label="Opening — click to enter">
@@ -566,7 +591,7 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 <section class="view view-home" id="viewHome" data-view="home" aria-label="Home" hidden>
   <div class="home-index" aria-hidden="true"><span id="homeIndexNum">01</span></div>
   <canvas class="egg-canvas" id="eggCanvas" aria-hidden="true"></canvas>
-  <button class="egg-toggle" id="eggToggle" type="button" aria-label="Passionfruit mode — return to cobalt" hidden><i aria-hidden="true"></i>Passionfruit · on <b>— back to cobalt</b></button>
+  <button class="egg-toggle" id="eggToggle" type="button" aria-label="Passionfruit mode — reset to cobalt" hidden><i aria-hidden="true"></i>Passionfruit · on <b>— Reset</b></button>
   <div class="home-wrap">
     <header class="home-top">
       <button class="home-brand" id="homeBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
@@ -622,57 +647,60 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
   </footer>
 </section>
 
-<!-- ===== Screen 4 · Contact · full-bleed cotton paper → origami boat on rising ocean → Sent to Cleo ===== -->
+<!-- ===== Screen 4 · Contact · full-bleed cotton paper → live SZA·SOS ocean film → Sent to Cleo over the sea ===== -->
 <section class="view view-contact" id="viewContact" data-view="contact" aria-label="Contact" hidden>
-  <div class="ct-paper" id="ctPaper">
-    <div class="ct-print" id="ctPrint">
-      <header class="ct-head">
-        <button class="ct-meta ct-back" id="ctBack" type="button" aria-label="Back to chapters"><span class="ar" aria-hidden="true">←</span> Chapters</button>
-        <button class="ct-meta ct-brand" id="ctBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
-        <a class="ct-meta ct-mail" href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
-      </header>
-      <main class="ct-main">
-        <div class="ct-eyebrow">
-          <span>CONTACT — SAY HELLO</span>
-          <span class="ct-eyebrow-links">
-            <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
-            <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </span>
-        </div>
-        <div class="stage" id="stage" data-state="form" data-phase="form">
-          <div class="paper-wrap" id="paperWrap">
-            <div class="sheet" id="sheetCard">
-              <p class="sheetline" id="sheetLine"></p>
-            </div>
+  <!-- v18 · the real sea: lapping water + small cotton paper boat, slowly zooming out (muted, looping, 2.1MB) -->
+  <video class="ocean-video" id="oceanVideo" src="assets/sos-ocean-boat.mp4?v=18" autoplay muted loop playsinline preload="auto" poster="assets/sos-ocean-boat-poster.jpg" aria-hidden="true" tabindex="-1"></video>
+  <div class="ocean-scrim" id="oceanScrim" aria-hidden="true"></div>
+  <div class="ct-mist" id="ctMist" aria-hidden="true"></div>
+  <div class="ct-paper" id="ctPaper" aria-hidden="true"></div>
+  <div class="ct-print" id="ctPrint">
+    <header class="ct-head">
+      <button class="ct-meta ct-back" id="ctBack" type="button" aria-label="Back to chapters"><span class="ar" aria-hidden="true">←</span> Chapters</button>
+      <button class="ct-meta ct-brand" id="ctBrand" type="button" aria-label="Cleo Park — back to opening">CLEO PARK</button>
+      <a class="ct-meta ct-mail" href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
+    </header>
+    <main class="ct-main">
+      <div class="ct-eyebrow">
+        <span>CONTACT — SAY HELLO</span>
+        <span class="ct-eyebrow-links">
+          <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
+          <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </span>
+      </div>
+      <div class="stage" id="stage" data-state="form" data-phase="form">
+        <div class="paper-wrap" id="paperWrap">
+          <div class="sheet" id="sheetCard">
+            <p class="sheetline" id="sheetLine"></p>
           </div>
         </div>
-        <div class="env-scene" id="envScene" hidden>
-          <div class="envelope" id="envelope" role="img" aria-label="Almost there — send it from your mail app">
-            <div class="env-window"><span class="env-title" id="envTitle">Almost there</span></div>
-            <div class="env-foot"><span class="env-mark" aria-hidden="true">CP</span><span class="env-addr">Your note is ready. Press send in your mail app.</span></div>
-          </div>
-          <div class="env-actions" id="envActions" hidden>
-            <a class="env-primary" id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail →</a>
-            <button type="button" id="envCopy">Copy</button>
-            <button type="button" id="envRewrite">Write again</button>
-          </div>
-        </div>
-      </main>
-      <footer class="ct-foot">
-        <section class="v3-strip" aria-label="Education, languages and tools">
-          <span>Univ. of Seoul · NEIU · LFS ’27</span>
-          <span>EN · CN · FR</span>
-          <span>Figma · Premiere · Sheets</span>
-        </section>
-        <footer class="foot">
-          <span>© 2026 CLEO PARK</span>
-          <span class="foot-links">
-            <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
-            <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
-            <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </span>
-        </footer>
+      </div>
+    </main>
+    <footer class="ct-foot">
+      <section class="v3-strip" aria-label="Education, languages and tools">
+        <span>Univ. of Seoul · NEIU · LFS ’27</span>
+        <span>EN · CN · FR</span>
+        <span>Figma · Premiere · Sheets</span>
+      </section>
+      <footer class="foot">
+        <span>© 2026 CLEO PARK</span>
+        <span class="foot-links">
+          <a href="mailto:bluuhiiver@gmail.com">bluuhiiver@gmail.com</a>
+          <a href="https://www.instagram.com/bluuhiiver/" target="_blank" rel="noopener noreferrer">Instagram · @bluuhiiver</a>
+          <a href="https://www.linkedin.com/in/chaeeun-park-96193b33a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </span>
       </footer>
+    </footer>
+  </div>
+  <div class="env-scene" id="envScene" hidden>
+    <div class="envelope" id="envelope" role="img" aria-label="Almost there — send it from your mail app">
+      <div class="env-window"><span class="env-title" id="envTitle">Almost there</span></div>
+      <div class="env-foot"><span class="env-mark" aria-hidden="true">CP</span><span class="env-addr">Your note is ready. Press send in your mail app.</span></div>
+    </div>
+    <div class="env-actions" id="envActions" hidden>
+      <a class="env-primary" id="envMailto" href="mailto:bluuhiiver@gmail.com">Open in Mail →</a>
+      <button type="button" id="envCopy">Copy</button>
+      <button type="button" id="envRewrite">Write again</button>
     </div>
   </div>
 </section>
@@ -929,15 +957,18 @@ function setIndexMark(i, animate){
   });
 })();
 
-/* v16 · passionfruit easter egg — translucent clear gold watercolour + dark seed dots bursting from the period of “everywhere.” */
+/* v18 · passionfruit easter egg — a crisp “팡!” pop: a radial shockwave ring (scale 0.2→3.6 in 420ms) + 20 gold juice blobs &
+   24 seed dots flung out in every direction with a fast, springy deceleration — then kept rich and permanent on the Home
+   background until the period “.” is clicked again or the Reset toggle is pressed. */
 const egg = (function(){
   const cv=$("eggCanvas");
   const viewHome=$("viewHome"), tog=$("eggToggle");
   if(!cv || !cv.getContext) return {on:function(){}, off:function(){}, isOn:function(){return false;}};
   const ctx=cv.getContext("2d");
+  const TAU=Math.PI*2;
   let W=0,H=0,DPR=1;
-  let active=false, rafId=0, t0=0, tm=0, master=1, fadeStep=null;
-  let blobs=[], seeds=[], pulps=[], streak=[];
+  let active=false, rafId=0, t0=0, tm=0, master=1;
+  let blobs=[], seeds=[], pulps=[], rings=[];
   let ox=0, oy=0, toggleTimer=0;
   function rnd(a,b){ return a+Math.random()*(b-a); }
   function layout(){
@@ -946,53 +977,106 @@ const egg = (function(){
     const pw=Math.round(W*DPR), ph=Math.round(H*DPR);
     if(cv.width!==pw || cv.height!==ph){ cv.width=pw; cv.height=ph; }
   }
+  /* fast launch → springy settle: quart-out plus a small decaying overshoot (elastic feeling) */
+  function springOut(x){
+    x=Math.max(0,Math.min(1,x));
+    const u=1-x;
+    return (1 - u*u*u*u) + Math.sin(x*Math.PI*2.6)*0.055*u*u;
+  }
   function build(px, py){
     ox=px; oy=py;
     const S=Math.min(W,H), BIG=Math.max(W,H);
-    blobs=[]; seeds=[]; pulps=[]; streak=[];
-    const NB=15;
+    blobs=[]; seeds=[]; pulps=[]; rings=[];
+    /* 20 gold juice blobs — an even 360° pop out of the dot (one big central wash blooms right on it) */
+    const NB=20;
     for(let i=0;i<NB;i++){
-      /* spread like juice splashing from the dot: a wide fan centred slightly downward + a couple of big washes */
-      const a=(i===0) ? rnd(0,6.28) : ((-0.5 + (i/(NB-1)))*Math.PI*1.42 - 0.25 + rnd(-0.25,0.25));
-      const dist=rnd(0.10,0.62)*BIG*(i===0?0.12:1);
+      const central=(i===0);
+      const a=central ? rnd(0,TAU) : (i/NB)*TAU + rnd(-0.20,0.20) + 0.22;
+      const dist=(central ? rnd(0.04,0.08) : rnd(0.15,0.68))*BIG;
       blobs.push({
         a:a, d:dist,
-        r:(i===0? rnd(0.34,0.46) : rnd(0.13,0.33))*BIG,
-        delay:rnd(0,0.16),
-        grow:rnd(0.75,1.25),
+        r:(central ? rnd(0.30,0.40) : rnd(0.085,0.25))*BIG,
+        dur:rnd(0.46,0.80),            /* flight time to the resting radius */
+        grow:rnd(0.55,1.50),           /* watercolour bloom time after landing */
         hue:rnd(0,1),
-        al:rnd(0.085,0.175),
+        al:central ? rnd(0.20,0.26) : rnd(0.155,0.29),
         p1:rnd(0,6.28), p2:rnd(0,6.28), p3:rnd(0,6.28),
-        wa:rnd(0.008,0.03), wf:rnd(0.5,1.1), wp:rnd(0,6.28)
+        wa:rnd(0.005,0.016), wf:rnd(0.5,1.05), wp:rnd(0,6.28)
       });
     }
-    const NS=17;
+    /* 24 dark seeds — flung faster & further, spinning down as they land; every resting spot is kept inside the
+       viewport (clamped like splatter against the page edge) so all 24 seed marks stay visible on the page */
+    const NS=24, pad=18;
     for(let i=0;i<NS;i++){
-      const a=rnd(0,6.28), d=rnd(0.05,0.5)*BIG;
+      const a=(i/NS)*TAU + rnd(-0.18,0.18) + 0.12;
+      const dist=rnd(0.12,0.70)*BIG;
+      let tx=px+Math.cos(a)*dist, ty=py+Math.sin(a)*dist*0.82;
+      tx=Math.max(pad, Math.min(W-pad, tx)); ty=Math.max(pad, Math.min(H-pad, ty));
       seeds.push({
-        a:a, d:d, delay:rnd(0.02,0.24),
-        rx:rnd(2.6,6.0)*(S/760), ry:rnd(1.6,3.3)*(S/760),
-        rot:rnd(0,3.14), wr:rnd(-0.6,0.6), wp:rnd(0,6.28),
-        al:rnd(0.5,0.76), tone:rnd(0,1)
+        dx:tx-px, dy:ty-py, dur:rnd(0.50,0.92),
+        rx:rnd(2.4,5.8)*(S/760), ry:rnd(1.5,3.2)*(S/760),
+        rot:rnd(0,3.14), wr:rnd(-7,7), wp:rnd(0,6.28),
+        al:rnd(0.62,0.88), tone:rnd(0,1)
       });
     }
-    for(let i=0;i<34;i++){
-      const a=rnd(0,6.28), d=rnd(0.04,0.55)*BIG;
-      pulps.push({a:a, d:d, delay:rnd(0,0.3), r:rnd(1.4,4.6)*(S/760), al:rnd(0.25,0.55)});
+    /* gold pulp droplets that fly with the juice */
+    for(let i=0;i<30;i++){
+      const a=rnd(0,TAU), d=rnd(0.06,0.58)*BIG;
+      pulps.push({a:a, d:d, dur:rnd(0.42,0.78), r:rnd(1.6,4.8)*(S/760), al:rnd(0.34,0.68)});
     }
+    /* shockwave rings: scale 0.2 → 3.6 in 420ms (crisp bright leading ring + a softer trailing echo) */
+    rings=[
+      {delay:0.000, dur:0.420, from:0.2, to:3.6, lw:0.052, al:0.95, soft:0.26},
+      {delay:0.055, dur:0.420, from:0.2, to:2.6, lw:0.030, al:0.55, soft:0.14}
+    ];
   }
-  function blobPath(bx, by, r, b, tm){
+  function blobPath(bx, by, r, b, t){
     const N=26;
     ctx.beginPath();
     for(let j=0;j<=N;j++){
-      const a=j/N*Math.PI*2;
-      const rad=r*(1 + 0.16*Math.sin(3*a+b.p1+tm*0.35) + 0.10*Math.sin(5*a+b.p2-tm*0.25) + 0.05*Math.sin(8*a+b.p3));
+      const a=j/N*TAU;
+      const rad=r*(1 + 0.16*Math.sin(3*a+b.p1+t*0.35) + 0.10*Math.sin(5*a+b.p2-t*0.25) + 0.05*Math.sin(8*a+b.p3));
       const x=bx+Math.cos(a)*rad, y=by+Math.sin(a)*rad*0.9;
       if(j===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     }
     ctx.closePath();
   }
-  function draw(tm){
+  function drawRings(t){
+    if(!rings.length) return;
+    const base=Math.max(64, Math.min(W,H)*0.17);
+    for(let i=0;i<rings.length;i++){
+      const rg=rings[i], age=t-rg.delay;
+      if(age<0 || age>rg.dur) continue;
+      const p=age/rg.dur;                              /* 0 → 1 over 420ms */
+      const e=1-Math.pow(1-p,2.2);                     /* quick burst out */
+      const scale=rg.from+(rg.to-rg.from)*e;           /* 0.2 → 3.6 */
+      const r=base*scale;
+      const fade=Math.pow(1-p,1.25);
+      ctx.save();
+      ctx.globalCompositeOperation="source-over";
+      /* soft gold halo just behind the leading edge */
+      ctx.beginPath(); ctx.arc(ox,oy,r*1.015,0,TAU);
+      ctx.strokeStyle="rgba(255,184,0,"+(rg.soft*fade).toFixed(3)+")";
+      ctx.lineWidth=Math.max(1.2, base*rg.lw*1.9*(1-0.55*p)); ctx.stroke();
+      /* crisp bright leading ring */
+      ctx.beginPath(); ctx.arc(ox,oy,r,0,TAU);
+      ctx.strokeStyle="rgba(255,214,60,"+(rg.al*fade).toFixed(3)+")";
+      ctx.lineWidth=Math.max(1.0, base*rg.lw*(1-0.45*p)); ctx.stroke();
+      ctx.restore();
+    }
+    /* white-gold pop flash right at the dot (first ~150ms) */
+    if(t<0.16){
+      const f=1-t/0.16;
+      const fr=base*1.05*(0.5+0.5*Math.min(1, t/0.05));
+      const g=ctx.createRadialGradient(ox,oy,0,ox,oy,fr);
+      g.addColorStop(0,"rgba(255,244,180,"+(0.9*f).toFixed(3)+")");
+      g.addColorStop(0.42,"rgba(255,206,44,"+(0.42*f).toFixed(3)+")");
+      g.addColorStop(1,"rgba(255,184,0,0)");
+      ctx.save(); ctx.globalCompositeOperation="source-over"; ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(ox,oy,fr,0,TAU); ctx.fill(); ctx.restore();
+    }
+  }
+  function draw(t){
     if(W<2||H<2) return;
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.clearRect(0,0,W,H);
@@ -1000,54 +1084,57 @@ const egg = (function(){
     const S=Math.min(W,H), BIG=Math.max(W,H);
     ctx.save();
     ctx.globalAlpha=master;
-    /* soft gold washes — watercolour multiply so overlaps pool to a richer amber over the white page */
+    /* soft gold washes — watercolour multiply so overlaps pool to a richer amber over the white page (and the ink stays ink) */
     ctx.globalCompositeOperation="multiply";
     for(let i=0;i<blobs.length;i++){
-      const b=blobs[i], age=tm-b.delay;
-      if(age<0) continue;
-      const g=1-Math.pow(1-Math.min(1,age/b.grow),3);
-      const wob=Math.sin(tm*b.wf+b.wp)*b.wa*BIG;
-      const bx=ox+Math.cos(b.a)*b.d*g + wob, by=oy+Math.sin(b.a)*b.d*g*0.82 - wob*0.6;
-      const rr=b.r*(0.12+0.88*g)*(1+0.015*Math.sin(tm*0.8+b.p1));
-      const c0r=255, c0g=Math.round(196+20*(1-b.hue)), c0b=Math.round(44+70*b.hue);
-      const c1r=245, c1g=Math.round(160+10*b.hue), c1b=Math.round(11+20*b.hue);
+      const b=blobs[i];
+      const fly=springOut(t/b.dur);
+      const g=1-Math.pow(1-Math.min(1,t/b.grow),3);
+      const wob=Math.sin(t*b.wf+b.wp)*b.wa*BIG;
+      const bx=ox+Math.cos(b.a)*b.d*fly + wob, by=oy+Math.sin(b.a)*b.d*fly*0.82 - wob*0.6;
+      const rr=b.r*(0.16+0.84*g)*(1+0.015*Math.sin(t*0.8+b.p1));
+      const c0r=255, c0g=Math.round(206+18*(1-b.hue)), c0b=Math.round(58+72*b.hue);
+      const c1r=244, c1g=Math.round(152+14*b.hue), c1b=Math.round(6+22*b.hue);
       const grad=ctx.createRadialGradient(bx,by,0,bx,by,rr*1.06);
-      grad.addColorStop(0,"rgba("+c0r+","+c0g+","+c0b+","+(b.al*g*1.06).toFixed(3)+")");
-      grad.addColorStop(0.55,"rgba(255,184,0,"+(b.al*g*0.94).toFixed(3)+")");
-      grad.addColorStop(0.86,"rgba("+c1r+","+c1g+","+c1b+","+(b.al*g*0.58).toFixed(3)+")");
+      grad.addColorStop(0,"rgba("+c0r+","+c0g+","+c0b+","+(b.al*g*1.12).toFixed(3)+")");
+      grad.addColorStop(0.55,"rgba(255,184,0,"+(b.al*g*1.0).toFixed(3)+")");
+      grad.addColorStop(0.86,"rgba("+c1r+","+c1g+","+c1b+","+(b.al*g*0.66).toFixed(3)+")");
       grad.addColorStop(1,"rgba("+c1r+","+c1g+","+c1b+",0)");
-      blobPath(bx,by,rr,b,tm);
+      blobPath(bx,by,rr,b,t);
       ctx.fillStyle=grad; ctx.fill();
       /* watercolour rim pooling */
-      ctx.strokeStyle="rgba(226,138,6,"+(0.14*g).toFixed(3)+")";
-      ctx.lineWidth=1.6; ctx.stroke();
+      ctx.strokeStyle="rgba(224,134,4,"+(0.22*g).toFixed(3)+")";
+      ctx.lineWidth=1.7; ctx.stroke();
     }
     ctx.globalCompositeOperation="source-over";
     /* golden pulp droplets */
     for(let i=0;i<pulps.length;i++){
-      const p=pulps[i], age=tm-p.delay;
-      if(age<0) continue;
-      const g=1-Math.pow(1-Math.min(1,age/0.7),3);
-      const x=ox+Math.cos(p.a)*p.d*g, y=oy+Math.sin(p.a)*p.d*g*0.82;
-      ctx.beginPath(); ctx.arc(x,y,p.r*(0.4+0.6*g),0,6.283);
-      ctx.fillStyle="rgba(255,190,26,"+(p.al*g).toFixed(3)+")"; ctx.fill();
+      const p=pulps[i];
+      const k=springOut(t/p.dur);
+      const g=Math.min(1, t/(p.dur+0.05));
+      const x=ox+Math.cos(p.a)*p.d*k, y=oy+Math.sin(p.a)*p.d*k*0.82;
+      ctx.beginPath(); ctx.arc(x,y,p.r*(0.35+0.65*g),0,TAU);
+      ctx.fillStyle="rgba(255,196,28,"+(p.al*Math.min(1,t/0.05)).toFixed(3)+")"; ctx.fill();
     }
-    /* dark seeds */
+    /* the “팡!” shockwave ring */
+    drawRings(t);
+    /* dark seeds — stay as permanent splatter marks */
     for(let i=0;i<seeds.length;i++){
-      const s=seeds[i], age=tm-s.delay;
-      if(age<0) continue;
-      const g=1-Math.pow(1-Math.min(1,age/0.65),3);
-      const x=ox+Math.cos(s.a)*s.d*g, y=oy+Math.sin(s.a)*s.d*g*0.82;
-      const rot=s.rot+s.wr*tm+s.wp;
+      const s=seeds[i];
+      const k=springOut(t/s.dur);
+      const g=Math.min(1, t/(s.dur+0.05));
+      const x=ox+s.dx*k, y=oy+s.dy*k;
+      const spin=1-Math.pow(1-Math.min(1,t/0.9),2);      /* spin fast, settle */
+      const rot=s.rot+s.wr*spin*0.9+s.wp;
       ctx.save();
       ctx.translate(x,y); ctx.rotate(rot);
-      ctx.scale(1, 0.45+0.55*Math.min(1,age/0.4));
-      const dark=s.tone>0.5 ? "44,31,6" : "62,44,8";
-      ctx.beginPath(); ctx.arc(0,0,s.rx,0,6.283);
+      ctx.scale(1, 0.42+0.58*Math.min(1,t/0.28));
+      const dark=s.tone>0.5 ? "42,28,4" : "66,46,6";
+      ctx.beginPath(); ctx.arc(0,0,s.rx,0,TAU);
       ctx.fillStyle="rgba("+dark+","+(s.al*g).toFixed(3)+")"; ctx.fill();
       /* tiny wet highlight */
-      ctx.beginPath(); ctx.arc(-s.rx*0.28,-s.ry*0.35,Math.max(0.7,s.rx*0.2),0,6.283);
-      ctx.fillStyle="rgba(255,224,120,"+(0.34*g).toFixed(3)+")"; ctx.fill();
+      ctx.beginPath(); ctx.arc(-s.rx*0.28,-s.ry*0.35,Math.max(0.7,s.rx*0.2),0,TAU);
+      ctx.fillStyle="rgba(255,228,130,"+(0.42*g).toFixed(3)+")"; ctx.fill();
       ctx.restore();
     }
     ctx.restore();
@@ -1062,7 +1149,6 @@ const egg = (function(){
   }
   function start(px,py){
     layout();
-    if(active){ /* re-burst from new point */ }
     build(px,py);
     active=true; master=1; t0=0; tm=0;
     viewHome.classList.add("egg-on");
@@ -1101,7 +1187,16 @@ const egg = (function(){
   }
   window.addEventListener("resize", function(){ if(active){ layout(); if(reduceMQ.matches) draw(Math.max(4,tm)); } });
   if(tog) tog.addEventListener("click", function(){ off(); });
-  return {toggle:toggle, off:off, isOn:function(){ return active; }, info:function(){ return {on:active, tm:tm, master:master, blobs:blobs.length, seeds:seeds.length, w:W, h:H}; }};
+  /* deterministic frame for verification: freeze the live burst at t seconds (e.g. 0.2 = mid “팡!” ring) */
+  function setT(t){
+    if(!blobs.length) return 0;
+    if(rafId) cancelAnimationFrame(rafId); rafId=0;
+    active=true; master=1; tm=Math.max(0,+t||0);
+    viewHome.classList.add("egg-on");
+    draw(tm); return tm;
+  }
+  return {toggle:toggle, off:off, setT:setT, isOn:function(){ return active; },
+    info:function(){ return {on:active, tm:+tm.toFixed(3), master:master, blobs:blobs.length, seeds:seeds.length, pulps:pulps.length, rings:rings.length, ringMs:420, w:W, h:H, ox:Math.round(ox), oy:Math.round(oy)}; }};
 })();
 try{ window.__egg = egg; }catch(_){}
 
@@ -1334,879 +1429,66 @@ function setSheetInert(on){
     try{ sheetCard.inert = false; }catch(_){}
   }
 }
-let foldTimers=[];
-function clearFold(){
-  foldTimers.forEach(clearTimeout); foldTimers=[];
+/* ================= v18 · SCREEN 4 · COTTON SHEET → LIVE SZA·SOS OCEAN FILM → SENT TO CLEO OVER THE SEA =================
+   No canvas, no low-poly boat, no static photo. The real lapping sea + small cotton-paper boat (assets/sos-ocean-boat.mp4)
+   sits fixed, full-bleed, beneath the cotton paper. Pressing ✓ dissolves the paper in a white mist (~0.9s) to reveal the
+   moving sea (playing from frame 0, slow zoom-out); ~2.2s in, “Sent to Cleo” + actions fade in over the calm upper sky,
+   and the sea never leaves (it keeps looping) until “Write again” fades the video out and brings the cotton sheet back. */
+let sentTimers=[];
+function clearSent(){ sentTimers.forEach(clearTimeout); sentTimers=[]; }
+const oceanVideo=$("oceanVideo");
+if(oceanVideo) oceanVideo.muted = true;   /* guarantees autoplay on every mobile browser */
+function oceanPlayFromStart(){
+  if(!oceanVideo) return;
+  try{ oceanVideo.currentTime=0; }catch(_){}
+  try{ const p=oceanVideo.play(); if(p && p.catch) p.catch(function(){}); }catch(_){}
+}
+function oceanPause(){
+  if(!oceanVideo) return;
+  try{ oceanVideo.pause(); }catch(_){}
+  try{ oceanVideo.currentTime=0; }catch(_){}
 }
 function showEnvelope(){
+  if(contactState!=="sent") return;
   stage.dataset.state="sent";
   stage.dataset.phase="sent";
-  setSkip(false);
   const vc=$("viewContact");
   vc.classList.remove("is-folding");
   vc.classList.add("is-sent");
   envScene.hidden=false; envActions.hidden=false;
-  const env=envScene.querySelector(".envelope");
-  env.style.animation="none"; void env.offsetWidth; env.style.animation="";
+  void envScene.offsetWidth;
+  requestAnimationFrame(function(){ vc.classList.add("is-sent-title"); });
 }
-/* ================= v17 · SCREEN 4 · FULL-BLEED COTTON SHEET → ORIGAMI PAPER BOAT ON A FULL-VIEWPORT OCEAN → SENT TO CLEO =================
-   One continuous 60fps <canvas> sequence (18s slow-cinema tempo), zero jumps / zero layer swaps:
-   Stage 1 (t 0.00–0.19 / 0–3.5s)   entire printed cotton page shrinks from full-bleed into a centred tactile sheet and folds in half (top → down)
-   Stage 2 (t 0.19–0.42 / 3.5–7.5s)  top corners hinge inward to meet at the centre line, bottom front & back rims flip up → crisp origami hat (cobalt rim on cuff)
-   Stage 3 (t 0.42–0.61 / 7.5–11.0s) hat opens into a diamond and folds outward into a 3D cotton-paper boat (cobalt stripe on hull edge)
-   Stage 4 (t 0.61–1.00 / 11–18s)   the SZA · SOS sea rises from the bottom edge to fill the whole viewport (t 0.25–0.85); the finished boat lowers onto the
-             water line at y≈58%, bobs gently, sails slowly right leaving V-wake ripples and an inverted reflection; the ocean dissolves as the
-             “Sent to Cleo” card rises in (DOM). A quiet “Skip →” control lets hurried visitors jump straight to the card. */
-const origami = (function(){
-  const cv = $("origamiCanvas");
-  if(!cv || !cv.getContext) return {play:function(){}, stop:function(){}, setT:function(){}, resize:function(){}, info:function(){ return {}; }};
-  let ctx = cv.getContext("2d");
-  const DURATION = 18000;   /* v17 · slow cinema tempo — 18s from full-bleed sheet to Sent to Cleo */
-  const DUR = DURATION;
-  const WATER_Y = 0.58;     /* v17 · water surface line (y ≈ 58% of the viewport) */
-  const PI=Math.PI, D2R=PI/180, TAU=PI*2;
-  const clamp=function(x,a,b){ return x<a?a:(x>b?b:x); };
-  const ss=function(x){ x=clamp(x,0,1); return x*x*(3-2*x); };
-  const eio=function(x){ x=clamp(x,0,1); return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
-  const eo=function(x){ x=clamp(x,0,1); return 1-Math.pow(1-x,3); };
-  const lerp=function(a,b,t){ return a+(b-a)*t; };
-  const ph=function(t,a,b){ return clamp((t-a)/(b-a),0,1); };
-
-  let W=0,H=0,DPR=1,CAM=1700,P=280,HH=1.32,zoomBoat=1.5,landK=1;
-  let playing=false, hasFrame=false, rafId=0, startTs=0, tNow=0, sentCb=null, sentFired=false;
-  let curT=0;                     /* latest rendered t (for resize redraw) */
-
-  /* ---------- textures ---------- */
-  const COTTON = new Image(); let cotReady=false;
-  COTTON.onload=function(){ cotReady=true; buildPaperTex(); };
-  COTTON.src="assets/contact-paper-cotton.jpg?v=16";
-  const PAPER = document.createElement("canvas"); PAPER.width=512; PAPER.height=512;
-  let paperReady=false;
-  buildPaperTex();
-  function buildPaperTex(){
-    const c=PAPER.getContext("2d");
-    c.clearRect(0,0,512,512);
-    /* bright white cotton paper with a whisper of fibre grain (no visible tiling) */
-    c.fillStyle="#FAF9F6"; c.fillRect(0,0,512,512);
-    for(let i=0;i<5200;i++){
-      const x=Math.random()*512, y=Math.random()*512, l=0.5+Math.random()*1.8;
-      c.fillStyle=(i%2)?"rgba(118,114,104,0.055)":"rgba(255,255,255,0.10)";
-      c.fillRect(x,y,l,l);
-    }
-    paperReady=true;
-    if(hasFrame && !cv.hidden) render();
-  }
-  let PRINT=null, PW=0, PH=0;
-  /* ---------- build the printed cotton sheet texture from the live DOM layout (for the fold-away first frames) ---------- */
-  function buildPrint(){
-    const dpr=Math.min(window.devicePixelRatio||1, 2);
-    PW=Math.round(W*dpr); PH=Math.round(H*dpr);
-    PRINT=document.createElement("canvas"); PRINT.width=PW; PRINT.height=PH;
-    const c=PRINT.getContext("2d");
-    c.setTransform(dpr,0,0,dpr,0,0);
-    /* paper base: warm white cotton + fibre tile + radial white wash (same recipe as .ct-paper) */
-    c.fillStyle="#FBFAF7"; c.fillRect(0,0,W,H);
-    /* faint cotton grain (no tiling pattern) */
-    c.save();
-    for(let i=0;i<2600;i++){
-      const gx=Math.random()*W, gy=Math.random()*H, gl=0.6+Math.random()*2.2;
-      c.fillStyle=(i%2)?"rgba(120,116,104,0.05)":"rgba(255,255,255,0.08)";
-      c.fillRect(gx, gy, gl, gl);
-    }
-    c.restore();
-    c.save();
-    const g=c.createRadialGradient(W*0.5,H*0.42,10,W*0.5,H*0.42,Math.max(W,H)*0.78);
-    g.addColorStop(0,"rgba(255,255,255,0.55)"); g.addColorStop(0.45,"rgba(255,255,255,0.34)"); g.addColorStop(0.78,"rgba(247,245,240,0.16)"); g.addColorStop(1,"rgba(236,233,225,0.22)");
-    c.fillStyle=g; c.fillRect(0,0,W,H);
-    c.restore();
-
-    const vc=document.getElementById("viewContact");
-    if(!vc) return;
-    function stamp(el, right){
-      if(!el) return;
-      const r=el.getBoundingClientRect();
-      if(r.width<1 || r.bottom<-20 || r.top>H+20) return;
-      const cs=getComputedStyle(el);
-      let txt=(el.textContent||"").replace(/\s+/g," ").trim();
-      if(!txt) return;
-      if(cs.textTransform==="uppercase") txt=txt.toUpperCase();
-      c.save();
-      c.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
-      c.fillStyle=cs.color;
-      try{ c.letterSpacing=cs.letterSpacing; }catch(_){}
-      c.textBaseline="middle";
-      if(right){ c.textAlign="right"; c.fillText(txt, r.right, r.top+r.height/2); }
-      else { c.textAlign="left"; c.fillText(txt, r.left, r.top+r.height/2); }
-      c.restore();
-    }
-    stamp(document.getElementById("ctBack"), false);
-    stamp(document.getElementById("ctBrand"), false);
-    stamp(document.getElementById("ctMail"), true);
-    const eb=vc.querySelector(".ct-eyebrow > span");
-    if(eb) stamp(eb, false);
-    [].forEach.call(vc.querySelectorAll(".ct-eyebrow-links a"), function(a){ stamp(a, false); });
-    /* footer strip + foot, with their printed hairlines */
-    const strip=vc.querySelector(".v3-strip");
-    if(strip){
-      const r=strip.getBoundingClientRect();
-      c.fillStyle="rgba(13,13,13,0.24)"; c.fillRect(r.left, r.top, r.width, 1);
-      c.fillStyle="rgba(13,13,13,0.10)"; c.fillRect(r.left, r.bottom-1, r.width, 1);
-    }
-    const spans=vc.querySelectorAll(".v3-strip span");
-    [].forEach.call(spans, function(sp,i){ stamp(sp, i===spans.length-1); });
-    const foot=vc.querySelector(".foot");
-    if(foot){
-      const kids=foot.children;
-      if(kids[0]) stamp(kids[0], false);
-      if(kids[1]) [].forEach.call(kids[1].querySelectorAll("a"), function(a){ stamp(a, false); });
-    }
-    /* the sentence with its cobalt pill slots */
-    const sl=document.getElementById("sheetLine");
-    if(sl){
-      const r=sl.getBoundingClientRect();
-      const cs=getComputedStyle(sl);
-      const fs=parseFloat(cs.fontSize)||28;
-      c.save();
-      c.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
-      try{ c.letterSpacing=cs.letterSpacing; }catch(_){}
-      c.textBaseline="alphabetic";
-      c.textAlign="left";
-      const maxW=Math.max(200, Math.min(r.width||W*0.6, 980));
-      const cx0=(r.left+r.right)/2, top=r.top;
-      const lh=fs*1.72;
-      const spW=c.measureText(" ").width*1.05;
-      const badgeD=fs*0.46*1.72;
-      const tokens=[];
-      function word(t){ tokens.push({t:t, slot:null}); }
-      function slot(key, num, val){ tokens.push({t:(val&&val.trim())?val.trim():"", slot:{key:key, num:num, filled:!!(val&&val.trim())}}); }
-      word("I'm"); slot("name","❶",form.name); word("from"); slot("company","❷",form.company); word(","); word("reach"); word("me"); word("at"); slot("email","❸",form.email); word(","); word("let's"); word("talk"); word("about"); slot("reason","❹",form.reason); word(".");
-      function tw(tok){
-        if(!tok.slot) return c.measureText(tok.t).width;
-        const lab=tok.t || (FIELDS[tok.slot.key]?FIELDS[tok.slot.key].label:"");
-        return fs*0.10 + fs*0.10 + badgeD + fs*0.24 + c.measureText(lab).width + fs*0.26;
-      }
-      tokens.forEach(function(tk){ tk.w=tw(tk); });
-      /* greedy wrap, centred lines */
-      const lines=[]; let cur=[], cw=0;
-      tokens.forEach(function(tk){
-        const add=(cur.length? spW:0)+tk.w;
-        if(cur.length && cw+add>maxW){ lines.push({toks:cur, w:cw}); cur=[]; cw=0; }
-        cw += (cur.length? spW:0) + tk.w;
-        cur.push(tk);
-      });
-      if(cur.length) lines.push({toks:cur, w:cw});
-      const col=cs.color||"rgb(0,71,255)";
-      lines.forEach(function(ln, li){
-        let x=cx0 - ln.w/2;
-        const base=top + li*lh + fs*1.12;
-        ln.toks.forEach(function(tk, ti){
-          if(ti>0) x+=spW;
-          if(!tk.slot){
-            c.fillStyle=col; c.textAlign="left"; c.textBaseline="alphabetic";
-            c.fillText(tk.t, x, base);
-          }else{
-            const lab=tk.t || (FIELDS[tk.slot.key]?FIELDS[tk.slot.key].label:"");
-            const wval=c.measureText(lab).width;
-            const bh=fs*1.28, by=base-fs*1.00;
-            /* pill */
-            c.fillStyle=tk.slot.filled? "rgba(0,71,255,0.16)" : "rgba(0,71,255,0.09)";
-            roundRect(c, x, by, tk.w, bh, fs*0.24); c.fill();
-            /* badge */
-            const bx=x+fs*0.13+badgeD/2, byc=by+bh/2;
-            c.fillStyle="rgb(0,71,255)"; c.beginPath(); c.arc(bx, byc, badgeD/2, 0, TAU); c.fill();
-            c.fillStyle="#fff"; c.font="600 "+(fs*0.46)+"px 'JetBrains Mono',monospace"; c.textAlign="center"; c.textBaseline="middle";
-            c.fillText(tk.slot.num, bx, byc+0.5);
-            /* value text */
-            c.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
-            try{ c.letterSpacing=cs.letterSpacing; }catch(_){}
-            c.fillStyle=col; c.textAlign="left"; c.textBaseline="alphabetic";
-            c.fillText(lab, x+fs*0.13+badgeD+fs*0.24, base);
-          }
-          x+=tk.w;
-        });
-        /* little cobalt check pill at the end of the last line */
-        if(li===lines.length-1){
-          const pw=fs*0.62, ph=fs*0.62, px=x+spW*0.9, py=base-fs*0.62;
-          c.fillStyle="rgba(0,71,255,0.14)"; roundRect(c, px, py, pw*1.5, ph, ph/2); c.fill();
-          c.strokeStyle="rgba(0,71,255,0.75)"; c.lineWidth=Math.max(1.6,fs*0.055); c.lineCap="round"; c.lineJoin="round";
-          c.beginPath(); c.moveTo(px+pw*0.32, py+ph*0.52); c.lineTo(px+pw*0.52, py+ph*0.72); c.lineTo(px+pw*0.9, py+ph*0.3); c.stroke();
-        }
-      });
-      c.restore();
-    }
-  }
-  function roundRect(c, x, y, w, h, r){
-    r=Math.min(r, w/2, h/2);
-    c.beginPath();
-    c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.arcTo(x+w,y,x+w,y+r,r); c.lineTo(x+w,y+h-r); c.arcTo(x+w,y+h,x+w-r,y+h,r);
-    c.lineTo(x+r,y+h); c.arcTo(x,y+h,x,y+h-r,r); c.lineTo(x,y+r); c.arcTo(x,y,x+r,y,r); c.closePath();
-  }
-  const COT_IMG=COTTON;
-
-  function layout(){
-    const vw=Math.max(1,window.innerWidth||1), vh=Math.max(1,window.innerHeight||1);
-    DPR=Math.min(window.devicePixelRatio||1, 2);
-    const pw=Math.round(vw*DPR), phh=Math.round(vh*DPR);
-    if(cv.width!==pw || cv.height!==phh){ cv.width=pw; cv.height=phh; }
-    W=vw; H=vh;
-    P=Math.min(0.41*W, 0.303*H);            /* centred tactile sheet (2×2.64 units) */
-    const boatW=2.36*P, boatH=1.72*P;
-    zoomBoat=Math.max(0.5, Math.min(0.60*W/boatW, 0.80*H/boatH));
-    /* v17 · landing scale — the whole boat (sail tip → waterline) must fit above the y≈58% surface with room to descend */
-    landK=Math.min(1, (0.33*H)/(P*zoomBoat));
-  }
-
-  /* ---------- camera ---------- */
-  const cam={cx:0, cy:0, s:1, pitch:0, yaw:0, roll:0, ox:0, oy:0};
-  function p2(x,y,z,c){
-    const cs=c.s;
-    let X=(x-c.cx)*cs, Y=(y-c.cy)*cs, Z=z*cs;
-    /* roll about Z */
-    const cr=Math.cos(c.roll), sr=Math.sin(c.roll);
-    let x1=X*cr - Y*sr, y1=X*sr + Y*cr, z1=Z;
-    /* pitch about X (positive tilts the top away from the viewer) */
-    const cp=Math.cos(c.pitch), sp=Math.sin(c.pitch);
-    let y2=y1*cp - z1*sp, z2=y1*sp + z1*cp, x2=x1;
-    /* yaw about Y */
-    const cy=Math.cos(c.yaw), sy=Math.sin(c.yaw);
-    let x3=x2*cy + z2*sy, z3=-x2*sy + z2*cy;
-    const k=CAM/(CAM - z3);
-    return [c.ox + x3*k, c.oy + y2*k, z3];
-  }
-
-  /* ============================================================
-     PHASE 1 · printed full-bleed sheet → centred sheet → half fold → corners → cuff  (t 0.00 – 0.42)
-     sheet coords: u∈[-1,1], v∈[-HH,HH] (y down), P px per unit
-     ============================================================ */
-  const LIGHT1=[-0.42,-0.55,0.72];   /* world light (y down, z toward viewer) */
-  function norm3(a){ const l=Math.sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2])||1; return [a[0]/l,a[1]/l,a[2]/l]; }
-  const L3=norm3(LIGHT1);
-
-  /* rotate point p around axis through origin o with unit dir d by ang (Rodrigues) */
-  function rotAxis(p, o, d, ang){
-    const vx=p[0]-o[0], vy=p[1]-o[1], vz=p[2]-o[2];
-    const c=Math.cos(ang), s=Math.sin(ang), t=1-c;
-    const dv=d[0]*vx+d[1]*vy+d[2]*vz;
-    const cx=d[1]*vz-d[2]*vy, cy=d[2]*vx-d[0]*vz, cz=d[0]*vy-d[1]*vx;
-    return [o[0]+vx*c+cx*s+d[0]*dv*t, o[1]+vy*c+cy*s+d[1]*dv*t, o[2]+vz*c+cz*s+d[2]*dv*t];
-  }
-  function shadeOf(p0,p1,p2,back){
-    /* screen-space cross → facing; then Lambert on implied normal in z-tilted space (approx via z from projection) */
-    return 1;
-  }
-
-  /* draw a textured triangle: P0,P1,P2 screen pts; T0,T1,T2 their (u,v) sheet coords; tex canvas/img */
-  function drawTexTri(P0,P1,P2, U0,V0,U1,V1,U2,V2, tex, tw, th, shadeDark, backTint){
-    const u1=U1-U0, w1=V1-V0, u2=U2-U0, w2=V2-V0;
-    const X1=P1[0]-P0[0], Y1=P1[1]-P0[1], X2=P2[0]-P0[0], Y2=P2[1]-P0[1];
-    const det=(u1*w2-u2*w1)||1e-6;
-    const m00=(X1*w2-X2*w1)/det, m01=(u1*X2-u2*X1)/det;
-    const m10=(Y1*w2-Y2*w1)/det, m11=(u1*Y2-u2*Y1)/det;
-    const m02=P0[0]-m00*U0-m01*V0, m12=P0[1]-m10*U0-m11*V0;
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.closePath(); ctx.clip();
-    /* tex px → uv : u = tx*(2/tw)-1 ; v = ty*(2*HH/th)-HH */
-    const su=(2/tw), sv=(2*HH/th);
-    const a=m00*su, b=m10*su, c=m01*sv, d=m11*sv;
-    const e=m02 + m00*(-1) + m01*(-HH), f=m12 + m10*(-1) + m11*(-HH);
-    ctx.setTransform(DPR*a, DPR*b, DPR*c, DPR*d, DPR*e, DPR*f);
-    ctx.drawImage(tex,0,0);
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    if(backTint>0){ ctx.fillStyle="rgba(150,170,205,"+backTint.toFixed(3)+")"; ctx.fillRect(0,0,W,H); }
-    if(shadeDark>0){ ctx.fillStyle="rgba(14,22,46,"+shadeDark.toFixed(3)+")"; ctx.fillRect(0,0,W,H); }
-    ctx.restore();
-  }
-  function drawFlatPoly(pts, fill, stroke, lw){
-    ctx.beginPath();
-    for(let i=0;i<pts.length;i++){ if(i===0) ctx.moveTo(pts[i][0],pts[i][1]); else ctx.lineTo(pts[i][0],pts[i][1]); }
-    ctx.closePath();
-    if(fill){ ctx.fillStyle=fill; ctx.fill(); }
-    if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw||1; ctx.stroke(); }
-  }
-
-  function renderPhase1(t){
-    const shr=eio(ph(t,0.00,0.07));       /* 0.0–1.3s · full-bleed cotton page → centred sheet */
-    const sxF=(W*0.5/P)*(1-shr)+1*shr*1;    /* anisotropic shrink: full-bleed (W/2 per unit) → centred sheet (P) */
-    const syF=(H*0.5/(HH*P))*(1-shr)+1*shr;
-    const kx=(W*0.5/P)*(1-shr)+shr, ky=(H*0.5/(HH*P))*(1-shr)+shr;
-    const f1=eio(ph(t,0.07,0.19));        /* 1.3–3.4s · top-half fold 0→π */
-    const f2=eio(ph(t,0.19,0.30));        /* 3.4–5.4s · corner folds */
-    const f3=eio(ph(t,0.30,0.42));        /* 5.4–7.6s · cuff front/back rim fold → paper hat */
-    const phi1=f1*PI, phi2=f2*PI, phi3=f3*PI;
-    const cxs=W*0.5, cys=H*0.5;
-
-    function pin(u,v){ /* sheet coords → centred px (applies shrink factors) */
-      return [u*P*kx, v*P*ky];
-    }
-    function proj1(x,y,z){
-      const k=CAM/(CAM-z);
-      return [cxs + x*k, cys + y*k];
-    }
-    /* fold transforms work in centred-sheet px (only after shrink complete) */
-    function foldTop(u,v){
-      const x=u*P*kx, y=v*P*ky;
-      if(v>=0 || phi1<=0) return [x,y,0];
-      const y2=y*Math.cos(phi1), z2=-y*Math.sin(phi1);
-      return [x,y2,z2];
-    }
-    if(t<0.19){
-      /* --- primary sheet draw: bottom half (printed front) + top half rotating --- */
-      /* bottom half quad */
-      const b0=proj1(...pin(-1,0).concat([0])).slice(0,2);
-      const ptsUV=[[-1,0],[1,0],[1,HH],[-1,HH]].map(function(p){ const xy=pin(p[0],p[1]); return {p:proj1(xy[0],xy[1],0), u:p[0], v:p[1]}; });
-      /* texture mapping: PRINT spans the whole sheet in its pixel grid ; PAPER tile uses the same uv space */
-      function texTri(a,b,c, tex,tw,th, dark, back){
-        drawTexTri(a.p,b.p,c.p, a.u,a.v,b.u,b.v,c.u,c.v, tex,tw,th, dark, back);
-      }
-      const PTW = PRINT? PRINT.width : PAPER.width, PTH = PRINT? PRINT.height : PAPER.height;
-      /* bottom half uses PRINT (printed) */
-      texTri(ptsUV[0],ptsUV[1],ptsUV[2], PRINT||PAPER, PTW, PTH, 0.03, 0);
-      texTri(ptsUV[0],ptsUV[2],ptsUV[3], PRINT||PAPER, PTW, PTH, 0.03, 0);
-      /* top half rotating about v=0 */
-      const topUV=[[-1,-HH],[1,-HH],[1,0],[-1,0]];
-      const top=topUV.map(function(p){
-        const f=foldTop(p[0],p[1]);
-        const k=CAM/(CAM-f[2]);
-        return {p:[cxs+f[0]*k, cys+f[1]*k], u:p[0], v:p[1], z:f[2], nz:Math.sin(phi1)};
-      });
-      /* front visible while phi1<90° (printed), then backside (blank cotton) */
-      const showBack = phi1>PI*0.5;
-      const shade = showBack ? 0.045 : 0.035 + 0.05*Math.sin(phi1);
-      if(!showBack){
-        texTri(top[0],top[1],top[2], PRINT||PAPER, PTW, PTH, shade, 0);
-        texTri(top[0],top[2],top[3], PRINT||PAPER, PTW, PTH, shade, 0);
-      }else{
-        texTri(top[0],top[1],top[2], PAPER, PAPER.width, PAPER.height, shade, 0.02);
-        texTri(top[0],top[2],top[3], PAPER, PAPER.width, PAPER.height, shade, 0.02);
-      }
-      /* fold crease line along v=0 (reveals as the fold starts) */
-      if(phi1>0.02){
-        const a=proj1(...pin(-1,0).concat([0])), b=proj1(...pin(1,0).concat([0]));
-        ctx.strokeStyle="rgba(15,20,30,"+(0.16*Math.min(1,phi1/0.8)).toFixed(3)+")";
-        ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
-      }
-      return;
-    }
-
-    /* --- t ≥ 0.19 : blank half-sheet pieces (hat body + corner flaps + cuff front/back) --- */
-    const tw=PAPER.width, th=PAPER.height;
-    function piece(uvs, fn, dark, tint, lwEdge){
-      const pts=uvs.map(function(uv){
-        const q=fn(uv[0],uv[1]);
-        const k=CAM/(CAM-q[2]);
-        return {p:[cxs+q[0]*k, cys+q[1]*k], u:uv[0], v:uv[1]};
-      });
-      for(let i=1;i<pts.length-1;i++) drawTexTri(pts[0].p,pts[i].p,pts[i+1].p, pts[0].u,pts[0].v,pts[i].u,pts[i].v,pts[i+1].u,pts[i+1].v, PAPER,tw,th, dark, tint);
-      return pts;
-    }
-    /* cuff back rim (flips behind, -z) — draw first */
-    const cuffUV=[[-1,1],[1,1],[1,HH],[-1,HH]];
-    const dCuff=[1,0,0], pCuff=[0,P,0];
-    function cuffBackFn(u,v){ const p=[u*P,v*P,0]; const q=rotAxis(p,pCuff,dCuff,-phi3); return q; }
-    if(phi3>0.02){
-      const cb=piece(cuffUV, cuffBackFn, 0.20, 0.05);
-    }
-    /* hat body triangle [T(0,0), L1(-1,1), R1(1,1)] */
-    piece([[0,0],[-1,1],[1,1]], function(u,v){ return [u*P,v*P,0]; }, 0.04, 0);
-    /* corner flaps: left crease T→L1, right crease T→R1 */
-    const cL_axis=norm3([-1,1,0]);
-    const cR_axis=norm3([1,1,0]);
-    function cornerLFn(u,v){ return rotAxis([u*P,v*P,0],[0,0,0],cL_axis, phi2); }
-    function cornerRFn(u,v){ return rotAxis([u*P,v*P,0],[0,0,0],cR_axis, -phi2); }
-    if(phi2>0.004){
-      piece([[0,0],[-1,0],[-1,1]], cornerLFn, 0.045, 0.02);
-      piece([[0,0],[1,0],[1,1]], cornerRFn, 0.045, 0.02);
-      /* crease hairlines along the diagonal hinges while folding */
-      const a1=cornerLFn(0,0), a2=cornerLFn(-1,1), b1=cornerRFn(0,0), b2=cornerRFn(1,1);
-      const pa=[cxs+a1[0]*CAM/(CAM-a1[2]), cys+a1[1]*CAM/(CAM-a1[2])], pb=[cxs+a2[0]*CAM/(CAM-a2[2]), cys+a2[1]*CAM/(CAM-a2[2])];
-      const pc=[cxs+b1[0]*CAM/(CAM-b1[2]), cys+b1[1]*CAM/(CAM-b1[2])], pd=[cxs+b2[0]*CAM/(CAM-b2[2]), cys+b2[1]*CAM/(CAM-b2[2])];
-      ctx.strokeStyle="rgba(15,20,30,"+(0.18*Math.min(1,phi2/0.8)).toFixed(3)+")"; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]); ctx.moveTo(pc[0],pc[1]); ctx.lineTo(pd[0],pd[1]); ctx.stroke();
-    }
-    /* cuff front rim (flips up toward viewer, +z) */
-    if(phi3>0.004){
-      function cuffFrontFn(u,v){ const p=[u*P,v*P,0]; return rotAxis(p,pCuff,dCuff, phi3); }
-      const cf=piece(cuffUV, cuffFrontFn, 0.05, 0.01);
-      /* razor-thin cobalt inner rim peeking along the cuff's folded edge */
-      const e0=cuffFrontFn(-1,HH), e1=cuffFrontFn(1,HH);
-      const q0=[cxs+e0[0]*CAM/(CAM-e0[2]), cys+e0[1]*CAM/(CAM-e0[2])], q1=[cxs+e1[0]*CAM/(CAM-e1[2]), cys+e1[1]*CAM/(CAM-e1[2])];
-      ctx.strokeStyle="rgba(0,71,255,"+(0.92*Math.min(1,phi3*1.2)).toFixed(3)+")";
-      ctx.lineWidth=2.1; ctx.lineCap="round";
-      ctx.beginPath(); ctx.moveTo(q0[0],q0[1]); ctx.lineTo(q1[0],q1[1]); ctx.stroke();
-      ctx.lineCap="butt";
-    }
-  }
-
-  /* ============================================================
-     PHASE 2 · 10-facet folding mesh : HAT → DIAMOND → 3D BOAT → float & sail  (t 0.42 – 1.00)
-     local coords: x right, y DOWN, z toward viewer (units = sheet units; centred px scale P)
-     ============================================================ */
-  /* vertex ids reused across facets (boat local coords, y down) */
-  const BV={
-    ST:[0,-1.00,0.02], SLf:[-0.42,0.04,0.30], SRf:[0.42,0.04,0.30], SfM:[0,0.06,0.34],
-    SLb:[-0.42,0.04,-0.24], SRb:[0.42,0.04,-0.24], SbM:[0,0.06,-0.28],
-    TL:[-1.18,-0.28,0.02], TR:[1.18,-0.28,0.02], DL:[-0.44,0.05,0.30], DR:[0.44,0.05,0.30],
-    KL:[-0.34,0.56,0.18], KR:[0.34,0.56,0.18], KC:[0,0.64,0.22], DC:[0,0.03,0.30],
-    TLb:[-1.18,-0.28,-0.14], TRb:[1.18,-0.28,-0.14], KB:[0,0.60,-0.18], Mb:[0,-0.28,-0.15]
-  };
-  /* diamond key vertices (flat) */
-  const D_T=[0,0,0], D_C=[0,1,0], D_L=[-1,1,0], D_R=[1,1,0], D_B=[0,2,0];
-  const D_C2=[0,1,-0.02], D_B2=[0,2,-0.02];
-  const H_T=[0,0,0], H_C=[0,1,0], H_L1=[-1,1,0], H_R1=[1,1,0];
-  const H_T2=[0,0,0.008], H_C2=[0,1,0.008];
-  /* HAT key vertices for cuff front (band v 0.68..1) */
-  const H_c0=[-1,1,0.012], H_c1=[1,1,0.012], H_c2=[1,0.68,0.012], H_c3=[-1,0.68,0.012];
-  const HB=[-0.5,0.6,-0.03], HB2=[0.5,0.6,-0.03], HB3=[0,0.9,-0.03];
-
-  /* facets: hat[3] , diam[3] , boat[3] (boat uses BV ids) */
-  const F=[
-    /*0 A  paper cloth / sail front-left */ {hat:[H_T2,H_C2,H_L1], diam:[D_T,D_C,D_L],       boat:["ST","SfM","SLf"],  kind:"sail"},
-    /*1 B  sail front-right */               {hat:[H_T2,H_R1,H_C2], diam:[D_T,D_R,D_C],       boat:["ST","SRf","SfM"],  kind:"sail"},
-    /*2 C1 hull upper-left */                {hat:[H_T,H_L1,H_C],   diam:[D_T,D_L,D_C2],      boat:["TL","DL","KC"],    kind:"hull"},
-    /*3 D1 hull upper-right */               {hat:[H_T,H_C,H_R1],   diam:[D_T,D_C2,D_R],      boat:["TR","KC","DR"],    kind:"hull"},
-    /*4 F1 hull lower-left */                {hat:[H_c0,H_c1,H_c2], diam:[D_L,D_C,D_B],       boat:["DL","KL","KC"],    kind:"hull"},
-    /*5 F2 hull lower-right */               {hat:[H_c0,H_c2,H_c3], diam:[D_C,D_R,D_B],       boat:["DR","KR","KC"],    kind:"hull"},
-    /*6 G1 hull centre-left */               {hat:[HB,HB2,HB3],     diam:[D_L,D_C2,D_B2],     boat:["DL","DC","KC"],    kind:"hull"},
-    /*7 G2 hull centre-right */              {hat:[HB,HB3,HB2],     diam:[D_C2,D_R,D_B2],     boat:["DC","DR","KC"],    kind:"hull"},
-    /*8 H1 hull interior left */             {hat:[HB,HB2,HB3],     diam:[HB,HB2,HB3],        boat:["TLb","Mb","KB"],   kind:"inner"},
-    /*9 H2 hull interior right */            {hat:[HB,HB3,HB2],     diam:[HB,HB3,HB2],        boat:["Mb","TRb","KB"],   kind:"inner"}
-  ];
-
-  /* ---------- ocean · real SZA · SOS sea photograph, rising from the bottom with Ken Burns drift ---------- */
-  const OCEAN_IMG=new Image();
-  let oceanReady=false;
-  OCEAN_IMG.onload=function(){ oceanReady=true; if(hasFrame && !cv.hidden) render(); };
-  OCEAN_IMG.src="assets/sza-sos-ocean.jpg?v=16";
-
-  const OCEAN_RATIO = 756/1344;
-  /* v17 · shared geometry for the SZA·SOS sea — on portrait screens the 16:9 photo is scaled up so it covers the full 100svh once risen */
-  function oceanGeom(st){
-    const kb=clamp((st.rise),0,1);
-    const zoom=1.0 + 0.10*kb + 0.012*Math.sin(st.tm*0.33);
-    let iw=W*zoom, ih=iw*OCEAN_RATIO;
-    if(ih < H){ ih=H*zoom; iw=ih/OCEAN_RATIO; }
-    const dx=-(iw-W)*0.5 + Math.sin(st.tm*0.24)*W*0.016 - (kb-0.5)*W*0.035;
-    const dy=st.topY - 0.12*ih + Math.sin(st.tm*0.42)*3.5;
-    return {iw:iw, ih:ih, dx:dx, dy:dy};
-  }
-
-  function drawOceanPhoto(st, fade, clipBox){
-    const topY=st.topY;
-    if(topY>=H-1) return;
-    const og=oceanGeom(st);
-    const iw=og.iw, ih=og.ih, dx=og.dx, dy=og.dy;
-    ctx.save();
-    ctx.globalAlpha=fade;
-    if(clipBox){ ctx.beginPath(); ctx.rect(clipBox.x0, clipBox.y0, clipBox.x1-clipBox.x0, clipBox.y1-clipBox.y0); ctx.clip(); }
-    else { ctx.beginPath(); ctx.rect(0, topY, W, H-topY); ctx.clip(); }
-    if(oceanReady){
-      ctx.imageSmoothingEnabled=true;
-      ctx.imageSmoothingQuality="high";
-      ctx.drawImage(OCEAN_IMG, dx, dy, iw, ih);
-    }else{
-      const g=ctx.createLinearGradient(0,topY,0,H);
-      g.addColorStop(0,"rgb(120,170,215)"); g.addColorStop(0.5,"rgb(27,86,152)"); g.addColorStop(1,"rgb(15,58,115)");
-      ctx.fillStyle=g; ctx.fillRect(0,topY,W,H-topY);
-    }
-    if(!clipBox){
-      /* soft feathered top edge melting the tide into the pure white paper (no cutout line) */
-      const fh=Math.min(120, (H-topY)*0.42)+18;
-      const fg=ctx.createLinearGradient(0, topY-1, 0, topY+fh);
-      fg.addColorStop(0,"rgba(255,255,255,1)");
-      fg.addColorStop(0.30,"rgba(255,255,255,0.86)");
-      fg.addColorStop(0.62,"rgba(255,255,255,0.42)");
-      fg.addColorStop(0.86,"rgba(255,255,255,0.12)");
-      fg.addColorStop(1,"rgba(255,255,255,0)");
-      ctx.fillStyle=fg; ctx.fillRect(0, topY-1, W, fh+1);
-    }
-    ctx.restore();
-  }
-
-  /* ---------- boat draw ---------- */
-  function boatStateAt(t){
-    /* returns camera & geometry parameters for phase 2 at t (v17 · 18s slow cinema tempo) */
-    const u1=eio(ph(t,0.42,0.50));      /* 7.6–9.0s · hat opens into the diamond */
-    const u2=eio(ph(t,0.50,0.61));      /* 9.0–11.0s · diamond folds out into the 3D cotton boat */
-    /* world times for bobbing / sailing */
-    const tm = (curT * DUR) / 1000;
-    const sailP = eio(ph(t,0.61,0.97)); /* 11.0–17.5s · slow sail to the right */
-    const settle = eio(ph(t,0.61,0.71)); /* 11.0–12.8s · gentle descent onto the sea surface */
-    const rise = eio(ph(t,0.25,0.85));  /* 4.5–15.3s · tide rises from the bottom edge to fill 100svh */
-    const topY = lerp(H+2, 0, rise);
-    const floatY = H*WATER_Y;           /* water surface line at y ≈ 58% of the viewport */
-    /* bobbing amplitude rises as the boat touches the water (t ~0.66 → 0.74) */
-    const onWater = ss(ph(t,0.66,0.74));
-    /* boat waterline local y ≈ 0.30 */
-    const sBase = P * (1 + (zoomBoat*landK-1)*u2) * (1 - 0.10*ss(ph(t,0.90,1.0)));
-    const cyAnchor = lerp( lerp(0, 1.0, u1), -0.14, u2 );
-    const bobY = Math.sin(tm*1.30)*0.020*onWater + Math.sin(tm*2.05+1.0)*0.007*onWater;
-    const pitch = 0.20*ss(ph(t,0.42,0.61)) + 0.016*Math.sin(tm*1.15+0.4)*onWater + 0.006*Math.sin(tm*1.90)*onWater;
-    const roll  = 0.028*Math.sin(tm*1.05+0.2)*onWater + 0.010*Math.sin(tm*1.70+1.2)*onWater;
-    const yaw   = 0.20*ss(ph(t,0.44,0.64)) - 0.26*ss(ph(t,0.66,0.96));
-    /* anchor on screen */
-    const sxShip = lerp(W*0.5, W*0.64, sailP);
-    const syCentered = H*0.5;
-    /* boat waterline (local y=0.30 relative to cyAnchor -0.14 → +0.44 units) lands on floatY */
-    const wlOffsetPx = (0.44)*sBase; /* rough (perspective k≈1) */
-    const syFloat = floatY - wlOffsetPx;
-    /* the finished boat hovers just above the water, then lowers onto the surface (≈10% viewport descent) */
-    const syHover = syFloat - H*0.105;
-    const ox = sxShip;
-    const oy = lerp(lerp(syCentered, syHover, u2), syFloat, settle);
-    return {u1:u1, u2:u2, rise:rise, topY:topY, horizonY:topY, floatY:floatY, onWater:onWater, sailP:sailP,
-            sBase:sBase, cyAnchor:cyAnchor+bobY, pitch:pitch, roll:roll, yaw:yaw, ox:ox, oy:oy, tm:tm};
-  }
-
-  function triNormalZ(a,b,c){
-    const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
-    const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
-    const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
-    const nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
-    return [nx/nl, ny/nl, nz/nl];
-  }
-  function mixV(a,b,t){ return [lerp(a[0],b[0],t), lerp(a[1],b[1],t), lerp(a[2],b[2],t)]; }
-
-  /* draws the paper-boat mesh into ctx (or given context via closure `g`) for time t */
-  function drawBoat(t, st){
-    const cam2={cx:0, cy:st.cyAnchor, s:st.sBase, pitch:st.pitch, yaw:st.yaw, roll:st.roll, ox:st.ox, oy:st.oy};
-    /* build facet vertex world positions */
-    const list=[];
-    for(let fi=0; fi<F.length; fi++){
-      const f=F[fi];
-      const V=[];
-      for(let k=0;k<3;k++){
-        let local;
-        if(t<0.54){ local=mixV(f.hat[k], f.diam[k], st.u1); }
-        else { local=mixV(f.diam[k], BV[f.boat[k]], st.u2); }
-        V.push(local);
-      }
-      /* screen project */
-      const P2=V.map(function(p){ return p2(p[0],p[1],p[2],cam2); });
-      /* normal in local (rotated) space: approximate by projecting 3D triangle */
-      const n=triNormalZ(V[0],V[1],V[2]);
-      /* rotate normal with camera rotations */
-      let nx=n[0], ny=n[1], nz=n[2];
-      const cr=Math.cos(st.roll), sr=Math.sin(st.roll);
-      let x1=nx*cr-ny*sr, y1=nx*sr+ny*cr;
-      const cp=Math.cos(st.pitch), sp=Math.sin(st.pitch);
-      let y2=y1*cp-nz*sp, z2=y1*sp+nz*cp;
-      const cyw=Math.cos(st.yaw), syw=Math.sin(st.yaw);
-      let x3=x1*cyw+z2*syw, z3=-x1*syw+z2*cyw;
-      /* lambert */
-      const lam=Math.abs(x3*L3[0] + y2*L3[1] + z3*L3[2]);
-      const back = n[2] < 0 ? 1 : 0;  /* approximate */
-      const shade=0.60 + 0.40*Math.pow(lam,0.9);
-      const dark=clamp((1-shade)*0.95 + (f.kind==="inner" ? 0.26 : 0), 0, 0.6) + (f.kind==="sailb" ? 0.16 : 0);
-      const depth=(P2[0][2]+P2[1][2]+P2[2][2])/3 + (f.kind==="inner" ? -60 : 0) + (f.kind==="sailb" ? -30 : 0);
-      list.push({fi:fi, P:P2, V:V, dark:dark, depth:depth, kind:f.kind});
-    }
-    list.sort(function(a,b){ return a.depth - b.depth; });
-
-    ctx.save();
-    for(let li=0; li<list.length; li++){
-      const q=list[li], pts=q.P;
-      /* soft drop shadow under lifted facets */
-      ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.lineTo(pts[1][0],pts[1][1]); ctx.lineTo(pts[2][0],pts[2][1]); ctx.closePath();
-      ctx.save();
-      ctx.clip();
-      /* cotton paper texture mapped from local (x,y) coords: tex px = (x+1.3)*512/2.6 */
-      const v0=q.V[0], v1=q.V[1], v2=q.V[2];
-      const u1=v1[0]-v0[0], w1=v1[1]-v0[1], u2=v2[0]-v0[0], w2=v2[1]-v0[1];
-      const X1=pts[1][0]-pts[0][0], Y1=pts[1][1]-pts[0][1], X2=pts[2][0]-pts[0][0], Y2=pts[2][1]-pts[0][1];
-      const det=(u1*w2-u2*w1)||1e-6;
-      const m00=(X1*w2-X2*w1)/det, m01=(u1*X2-u2*X1)/det;
-      const m10=(Y1*w2-Y2*w1)/det, m11=(u1*Y2-u2*Y1)/det;
-      const m02=pts[0][0]-m00*v0[0]-m01*v0[1], m12=pts[0][1]-m10*v0[0]-m11*v0[1];
-      if(paperReady){
-        const TWp=512, S=2.6/TWp;
-        ctx.setTransform(DPR*m00*S, DPR*m10*S, DPR*m01*S, DPR*m11*S, DPR*(m02+m00*(-1.3)+m01*(-1.3)), DPR*(m12+m10*(-1.3)+m11*(-1.3)));
-        ctx.drawImage(PAPER,0,0);
-        ctx.setTransform(DPR,0,0,DPR,0,0);
-      }else{
-        ctx.fillStyle="rgb("+Math.round(250*(1-q.dark))+","+Math.round(249*(1-q.dark))+","+Math.round(245*(1-q.dark))+")";
-        ctx.fillRect(0,0,W,H);
-      }
-      if(q.dark>0.004){
-        ctx.fillStyle="rgba(12,22,44,"+q.dark.toFixed(3)+")";
-        ctx.fillRect(0,0,W,H);
-      }
-      ctx.restore();
-      /* crisp crease hairlines */
-      ctx.lineJoin="round";
-      const ea=0.16*ss(ph(t,0.46,0.56));
-      if(ea>0.004){
-        ctx.strokeStyle="rgba(15,22,36,"+ea.toFixed(3)+")"; ctx.lineWidth=0.9;
-        ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); ctx.lineTo(pts[1][0],pts[1][1]); ctx.lineTo(pts[2][0],pts[2][1]); ctx.closePath(); ctx.stroke();
-      }
-    }
-    /* cobalt rim still peeking along the cuff edge as the hat opens into the diamond */
-    if(st.u1<0.98){
-      const a1=mixV(F[5].hat[2], F[5].diam[2], st.u1); /* H_c3 → D_B */
-      const a2=mixV(F[5].hat[1], F[5].diam[1], st.u1); /* H_c2 → D_R */
-      const q1=p2(a1[0],a1[1],a1[2],cam2), q2=p2(a2[0],a2[1],a2[2],cam2);
-      ctx.strokeStyle="rgba(0,71,255,"+(0.92*(1-st.u1)).toFixed(3)+")";
-      ctx.lineWidth=2.1; ctx.lineCap="round";
-      ctx.beginPath(); ctx.moveTo(q1[0],q1[1]); ctx.lineTo(q2[0],q2[1]); ctx.stroke();
-      ctx.lineCap="butt";
-    }
-    /* cobalt accents: razor-thin #0047FF stripe along the hull edge (gunwale) and sail base */
-    const glow=t<0.54 ? 0 : ss(clamp((st.u2-0.80)/0.20,0,1));
-    if(glow>0.02){
-      const pj=function(x,y,z){ return p2(x,y,z,cam2); };
-      ctx.lineCap="round"; ctx.lineJoin="round";
-      ctx.strokeStyle="rgba(0,71,255,"+(0.95*glow).toFixed(3)+")";
-      ctx.lineWidth=Math.max(1.2, 2.0*(st.sBase/(P*1.4)));
-      /* hull rim: TL → DL → (deck center front) → DR → TR ; use front deck line via SfM/DL/DR and tips */
-      function poly(ptsArr){ ctx.beginPath(); for(let i=0;i<ptsArr.length;i++){ const p=pj(ptsArr[i][0],ptsArr[i][1],ptsArr[i][2]); if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); } ctx.stroke(); }
-      /* gunwale edge along tips and deck */
-      poly([BV.TL, BV.DL, BV.SfM, BV.DR, BV.TR]);
-      /* keel edge */
-      ctx.strokeStyle="rgba(0,71,255,"+(0.55*glow).toFixed(3)+")";
-      ctx.lineWidth=1.2;
-      poly([BV.KL, BV.KC, BV.KR]);
-      /* sail ridge */
-      ctx.strokeStyle="rgba(0,71,255,"+(0.8*glow).toFixed(3)+")";
-      ctx.lineWidth=1.5;
-      poly([BV.ST, BV.SfM]);
-    }
-    ctx.restore();
-  }
-
-  /* ---------- reflection + wake ---------- */
-  let shipCv=null, shipCtx=null, shipBlur=null, blurCtx=null;
-  function drawReflection(t, st, fade){
-    if(!shipCv){ shipCv=document.createElement("canvas"); shipBlur=document.createElement("canvas"); }
-    if(shipCv.width!==cv.width || shipCv.height!==cv.height){
-      shipCv.width=cv.width; shipCv.height=cv.height; shipBlur.width=cv.width; shipBlur.height=cv.height;
-      shipCtx=shipCv.getContext("2d"); blurCtx=shipBlur.getContext("2d");
-    }
-    const mainCtx=ctx;
-    ctx=shipCtx;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.clearRect(0,0,W,H);
-    drawBoat(t, st);
-    ctx=mainCtx;
-    /* soft blurred copy so the mirror image shimmers like wet ink instead of sharp paper */
-    blurCtx.setTransform(1,0,0,1,0,0);
-    blurCtx.clearRect(0,0,shipBlur.width,shipBlur.height);
-    try{ blurCtx.filter="blur("+(2.2*DPR).toFixed(1)+"px) saturate(.85)"; }catch(_){}
-    blurCtx.drawImage(shipCv,0,0);
-    try{ blurCtx.filter="none"; }catch(_){}
-
-    const onWater=st.onWater;
-    if(onWater<0.02) return;
-    const fy=st.floatY;
-    const bx0=Math.max(0, Math.round(st.ox - 1.30*st.sBase));
-    const bx1=Math.min(W, Math.round(st.ox + 1.30*st.sBase));
-    const width=bx1-bx0;
-    if(width<10) return;
-    const N=34;
-    const maxH=Math.min(H-fy, 1.05*st.sBase);
-    if(maxH<6) return;
-    const dh=maxH/N;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(bx0-14, fy+1, width+28, maxH+4); ctx.clip();
-    for(let k=0;k<N;k++){
-      const srcYtop=fy - (k+1)*dh*1.35, dstY=fy+1 + k*dh;
-      if(srcYtop<0) break;
-      const wob=Math.sin(k*0.38 - st.tm*3.2 + Math.sin(k*0.17+st.tm*0.7)*1.4) * (0.5 + k*0.17) * (0.5+0.5*st.onWater);
-      const a=(0.34*fade*onWater)*Math.pow(1-k/N, 1.6);
-      if(a<0.005) continue;
-      ctx.globalAlpha=a;
-      ctx.drawImage(shipBlur,
-        Math.round((bx0)*DPR), Math.round(srcYtop*DPR), Math.round(width*DPR), Math.max(1,Math.round(dh*1.35*DPR)),
-        bx0+wob, dstY, width, dh+2);
-    }
-    ctx.restore();
-  }
-
-  function drawWake(t, st, fade){
-    const onW=st.onWater;
-    if(onW<0.05) return;
-    const fy=st.floatY;
-    ctx.save();
-    ctx.globalAlpha=fade*onW;
-    ctx.lineCap="round"; ctx.lineJoin="round";
-    /* expanding V-wake trailing left behind the sailing boat (analytic path history) */
-    const baseX=W*0.5, endX=W*0.64;
-    for(let k=1;k<=12;k++){
-      const tk=t - k*0.020;
-      if(tk<0.61) break;
-      const sp=eo(clamp((tk-0.61)/0.36,0,1));
-      const px=lerp(baseX, endX, sp);
-      const grow=k*1.0;
-      const a=clamp(0.72*(1-k/13), 0, 1);
-      ctx.strokeStyle="rgba(246,251,255,"+a.toFixed(3)+")";
-      ctx.lineWidth=1.6+1.1*(1-k/13);
-      /* upper arm (sweeps back toward the horizon) */
-      ctx.beginPath();
-      ctx.moveTo(px-4, fy+7);
-      ctx.quadraticCurveTo(px-8-11*grow, fy+3+1.1*grow, px-12-19*grow, fy+1+2.2*grow);
-      ctx.stroke();
-      /* lower arm (sweeps back toward the viewer) */
-      ctx.strokeStyle="rgba(232,246,255,"+(a*0.85).toFixed(3)+")";
-      ctx.beginPath();
-      ctx.moveTo(px-4, fy+8);
-      ctx.quadraticCurveTo(px-8-12*grow, fy+14+3.4*grow, px-12-20*grow, fy+24+7.6*grow);
-      ctx.stroke();
-    }
-    /* soft white foam collar around hull + gentle expanding rings */
-    const grd=ctx.createRadialGradient(st.ox, fy+5, 4, st.ox, fy+5, st.sBase*1.22);
-    grd.addColorStop(0,"rgba(244,251,255,0.62)");
-    grd.addColorStop(0.42,"rgba(222,242,255,0.24)");
-    grd.addColorStop(1,"rgba(220,240,255,0)");
-    ctx.fillStyle=grd;
-    ctx.beginPath(); ctx.ellipse(st.ox, fy+6, st.sBase*1.22, st.sBase*0.20, 0, 0, TAU); ctx.fill();
-    for(let r=0;r<3;r++){
-      const ph2=(st.tm*0.42 + r/3)%1;
-      ctx.strokeStyle="rgba(235,246,255,"+(0.36*(1-ph2)).toFixed(3)+")";
-      ctx.lineWidth=1.3;
-      ctx.beginPath(); ctx.ellipse(st.ox, fy+5, st.sBase*(0.55+ph2*0.95), st.sBase*(0.09+ph2*0.16), 0,0,TAU); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  /* ============================================================
-     master frame
-     ============================================================ */
-  function render(){
-    if(W<2||H<2) return;
-    hasFrame=true;
-    const t=clamp(tNow,0,1); curT=t;
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.clearRect(0,0,W,H);
-    ctx.imageSmoothingEnabled=true;
-
-    /* fade of the whole canvas during the handover to “Sent to Cleo” (t 0.88 → 1.0) */
-    const masterFade = 1 - ss(ph(t,0.885,0.995));
-
-    if(t<0.42){
-      renderPhase1(t);
-      /* the tide starts rising from the bottom while the paper is still folding (t 0.25+) */
-      if(t>0.25){
-        const st=boatStateAt(t);
-        drawOceanPhoto(st, 1, null);
-      }
-      return;
-    }
-
-    const st=boatStateAt(t);
-    /* real SZA·SOS ocean photograph rising from the bottom (Ken Burns drift, feathered into white) */
-    drawOceanPhoto(st, masterFade, null);
-    ctx.save();
-    ctx.globalAlpha=masterFade;
-    drawBoat(t, st);
-    ctx.restore();
-    /* submerge the hull bottom under the waterline: re-draw the same photograph clipped to the hull box below floatY */
-    if(st.onWater>0.05 && st.topY<H){
-      const y0=st.floatY+1;
-      if(y0<H){
-        const bx0=Math.max(0, st.ox - 1.08*st.sBase), bx1=Math.min(W, st.ox + 1.08*st.sBase);
-        ctx.save();
-        ctx.globalAlpha=1;
-        ctx.beginPath(); ctx.rect(bx0, y0, bx1-bx0, H-y0); ctx.clip();
-        ctx.globalAlpha=0.80*st.onWater*masterFade;
-        /* redraw photo pixels inside the clip at reduced alpha */
-        const og=oceanGeom(st);
-        if(oceanReady) ctx.drawImage(OCEAN_IMG, og.dx, og.dy, og.iw, og.ih);
-        ctx.globalAlpha=0.55*st.onWater*masterFade;
-        const wg=ctx.createLinearGradient(0,y0-3,0,y0+10);
-        wg.addColorStop(0,"rgba(220,240,255,0)"); wg.addColorStop(0.5,"rgba(236,248,255,0.60)"); wg.addColorStop(1,"rgba(220,240,255,0)");
-        ctx.fillStyle=wg; ctx.fillRect(bx0, y0-3, bx1-bx0, 13);
-        ctx.restore();
-      }
-    }
-    if(t>=0.655){
-      drawReflection(t, st, masterFade);
-    }
-    if(t>=0.665){
-      drawWake(t, st, masterFade);
-    }
-  }
-
-  function step(ts){
-    if(!playing) return;
-    rafId=requestAnimationFrame(step);
-    tNow=clamp((ts-startTs)/DUR, 0, 1);
-    if(!sentFired && tNow>=0.885){ sentFired=true; if(sentCb) sentCb(); }
-    render();
-    if(tNow>=1){ playing=false; rafId=0; cv.hidden=true; cv.style.opacity=""; }
-  }
-  function stop(){
-    playing=false;
-    if(rafId) cancelAnimationFrame(rafId);
-    rafId=0; cv.hidden=true; hasFrame=false; tNow=0; sentFired=false; cv.style.opacity="";
-  }
-  function play(opts){
-    opts=opts||{};
-    stop();
-    sentCb=opts.onSent||null; sentFired=false;
-    layout();
-    buildPrint();
-    cv.hidden=false;
-    playing=true; hasFrame=false;
-    startTs=performance.now(); tNow=0;
-    rafId=requestAnimationFrame(step);
-  }
-  /* deterministic frame for verification: forces progress t∈[0,1] and pauses playback */
-  function setT(t){
-    if(rafId) cancelAnimationFrame(rafId); rafId=0; playing=false;
-    layout(); if(!PRINT) buildPrint();
-    try{ document.getElementById("viewContact").classList.add("is-folding"); }catch(_){}
-    cv.hidden=false; hasFrame=true;
-    tNow=clamp(+t||0,0,1); render(); return tNow;
-  }
-  function resize(){ layout(); if(hasFrame && !cv.hidden) render(); }
-  function info(){ return {playing:playing, t:+tNow.toFixed(3), hidden:cv.hidden, w:W, h:H, dpr:DPR, P:+P.toFixed(1), zoomBoat:+zoomBoat.toFixed(2), landK:+landK.toFixed(2), DURATION:DURATION, dur:DURATION, paperReady:paperReady}; }
-
-  window.addEventListener("resize", function(){ if(!cv.hidden) resize(); });
-  return {play:play, stop:stop, setT:setT, resize:resize, info:info, DURATION:DURATION};
-})();
-try{ window.__origami = origami; }catch(_){}
-
-const FOLD_TOTAL_MS=18000;   /* v17 · mirrors origami DURATION — 18s slow cinema fold */
-const skipBtn=$("foldSkip");
-function setSkip(on){ if(!skipBtn) return; skipBtn.hidden=!on; }
-function skipFold(){
-  if(contactState!=="sent") return;
-  clearFold();
-  origami.stop();
-  showEnvelope();
-}
-if(skipBtn) skipBtn.addEventListener("click", skipFold);
 function foldToEnvelope(){
   if(contactState==="sent") return;
   contactState="sent";
   updateEnvelope();
   setSheetInert(true);
-  clearFold();
-  if(reduceMQ.matches){ showEnvelope(); return; }
+  clearSent();
   const vc=$("viewContact");
   stage.dataset.state="fold";
-  stage.dataset.phase="foldA";
+  stage.dataset.phase="fold";
   vc.classList.add("is-folding");
-  origami.play({onSent:function(){
-    stage.dataset.state="sent";
-    stage.dataset.phase="sent";
-    showEnvelope();
-  }});
-  setSkip(true);
-  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldB"; stage.dataset.phase="foldB"; }, 3420));   /* 0.19 · corners */
-  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldC"; stage.dataset.phase="foldC"; }, 7560));   /* 0.42 · diamond */
-  foldTimers.push(setTimeout(function(){ stage.dataset.state="foldD"; stage.dataset.phase="foldD"; }, 10980));  /* 0.61 · boat on the sea */
-  foldTimers.push(setTimeout(function(){ stage.dataset.phase="done"; }, FOLD_TOTAL_MS));
+  oceanPlayFromStart();                       /* the sea starts its slow zoom-out from the top */
+  requestAnimationFrame(function(){
+    vc.classList.add("is-sent");              /* cotton paper + sentence dissolve in white mist (~0.9s) → live sea underneath */
+    sentTimers.push(setTimeout(function(){ stage.dataset.state="sent"; stage.dataset.phase="sent"; }, 640));
+    sentTimers.push(setTimeout(showEnvelope, 2200));   /* ~2.2s after the sea starts: Sent to Cleo floats in over the sky */
+  });
 }
 function rewriteSheet(){
   if(contactState!=="sent") return;
   contactState="form";
-  clearFold();
-  origami.stop();
-  setSkip(false);
-  $("viewContact").classList.remove("is-folding","is-sent");
+  clearSent();
+  const vc=$("viewContact");
+  vc.classList.remove("is-sent-title","is-folding");
+  vc.classList.remove("is-sent");            /* the sea fades out softly while the full-bleed cotton sheet returns */
+  sentTimers.push(setTimeout(function(){
+    envScene.hidden=true; envActions.hidden=true;
+    oceanPause();
+  }, 560));
   stage.dataset.state="form";
   stage.dataset.phase="form";
-  stage.classList.remove("is-folding");
-  envScene.hidden=true; envActions.hidden=true;
   setSheetInert(false);
   sheetCard.classList.remove("unfold"); void sheetCard.offsetWidth; sheetCard.classList.add("unfold");
   requestAnimationFrame(function(){ [].forEach.call(sheetLine.querySelectorAll("input"), fitInput); });
@@ -2927,7 +2209,10 @@ function revealView(name){
   updateProgress();
   if(name==="opening") film.start(); else film.stop();
   if(name!=="home"){ try{ egg.off(); }catch(_){} }
-  try{ if(name!=="contact"){ if(contactState==="sent" && stage.dataset.state==="fold"){ clearFold(); showEnvelope(); } origami.stop(); setSkip(false); } }catch(_){}
+  try{
+    if(name==="contact"){ if(oceanVideo){ const p=oceanVideo.play(); if(p && p.catch) p.catch(function(){}); } }
+    else { if(contactState==="sent" && !$("viewContact").classList.contains("is-sent-title")){ clearSent(); showEnvelope(); } oceanPause(); }
+  }catch(_){}
 }
 function enterAnim(el){
   if(reduceMQ.matches || !el.animate) return;
