@@ -422,7 +422,7 @@ const Paper=(function(){
     return c;
   }
   function lay(){if(tile.complete)sheet(pc);else tile.onload=function(){sheet(pc);};}
-  addEventListener("resize",function(){if(at.v==="contact"&&!raf)sheet(pc);});
+  addEventListener("resize",function(){if(at.v==="contact"&&!document.body.classList.contains("folding"))sheet(pc);});
   function print(c){ /* what is written on the page, onto the paper */
     const x=c.getContext("2d");
     const put=function(el,txt,l,base){const s=getComputedStyle(el);x.font=s.fontStyle+" "+s.fontWeight+" "+s.fontSize+" "+s.fontFamily;if("letterSpacing" in x)x.letterSpacing=s.letterSpacing;x.fillStyle=s.color;x.textBaseline="alphabetic";const m=x.measureText(txt);x.fillText(txt,l,base+((m.fontBoundingBoxAscent||0)-(m.fontBoundingBoxDescent||0))/2);};
@@ -437,11 +437,11 @@ const Paper=(function(){
   function setup(){
     if(gl)return true;gl=fc.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return false;
     const vs="#version 300 es\nin vec3 p;in vec2 t;in float k;out vec2 uv;out vec3 q;out float kk;uniform vec3 S;void main(){uv=t;q=p;kk=k;float w=1.-p.z/S.z;gl_Position=vec4(p.x/(S.x*.5),p.y/(S.y*.5),-p.z/(S.z*3.),w);}";
-    const fs="#version 300 es\nprecision highp float;in vec2 uv;in vec3 q;in float kk;out vec4 o;uniform sampler2D A,B;uniform float al,wl,rf,T;uniform vec3 sl;uniform float dm;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float ux=q.x-sl.y,wv=wl+sl.x*ux+sl.z*ux*ux;vec3 n=normalize(cross(dFdx(q),dFdy(q)));if(n.z<0.)n=-n;vec3 l=normalize(vec3(-.42,.62,.66));float d=dot(n,l)-l.z;float s=clamp(1.+d*(d<0.?.46:.10),.64,1.);vec3 c=(kk>.5?texture(A,uv):texture(B,uv)).rgb;c*=mix(vec3(.84,.91,1.)*s,vec3(s),smoothstep(.5,1.,s));c*=mix(vec3(1.),vec3(.895,.925,.965),dm);float a=al,dp=wv-q.y;if(dp>0.){c=mix(c*vec3(.40,.55,.78),vec3(.045,.105,.23),.35+.5*(1.-exp(-dp/12.)));a*=exp(-dp/13.)*.92;}else c*=mix(vec3(.80,.88,.97),vec3(1.),smoothstep(0.,14.,-dp));o=vec4(c,1.)*a;}";
+    const fs="#version 300 es\nprecision highp float;in vec2 uv;in vec3 q;in float kk;out vec4 o;uniform sampler2D A,B;uniform float al,wl,rf,T;uniform vec3 sl;uniform float dm,ks;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float ux=q.x-sl.y,wv=wl+sl.x*ux+sl.z*ux*ux;vec3 n=normalize(cross(dFdx(q),dFdy(q)));if(n.z<0.)n=-n;vec3 l=normalize(vec3(-.42,.62,.66));float d=dot(n,l)-l.z;float s=clamp(1.+d*(d<0.?.46:.10),.64,1.);vec3 c=(kk>.5?texture(A,uv):texture(B,uv)).rgb;c*=mix(vec3(.84,.91,1.)*s,vec3(s),smoothstep(.5,1.,s));c*=mix(vec3(1.),vec3(.895,.925,.965),dm);float a=al,dp=wv-q.y;if(dp>0.){c=mix(c*vec3(.40,.55,.78),vec3(.045,.105,.23),.35+.5*(1.-exp(-dp/(12.*ks))));a*=exp(-dp/(13.*ks))*.92;}else c*=mix(vec3(.80,.88,.97),vec3(1.),smoothstep(0.,14.*ks,-dp));o=vec4(c,1.)*a;}";
     const mk=function(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;};
     const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,vs));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(P);gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());[["p",3,0],["t",2,12],["k",1,20]].forEach(function(a){const l=gl.getAttribLocation(P,a[0]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,a[1],gl.FLOAT,false,24,a[2]);});
-    G={S:gl.getUniformLocation(P,"S"),A:gl.getUniformLocation(P,"A"),B:gl.getUniformLocation(P,"B"),al:gl.getUniformLocation(P,"al"),wl:gl.getUniformLocation(P,"wl"),sl:gl.getUniformLocation(P,"sl"),dm:gl.getUniformLocation(P,"dm"),rf:gl.getUniformLocation(P,"rf"),T:gl.getUniformLocation(P,"T"),P:P,a:gl.createTexture(),b:gl.createTexture()};
+    G={S:gl.getUniformLocation(P,"S"),A:gl.getUniformLocation(P,"A"),B:gl.getUniformLocation(P,"B"),al:gl.getUniformLocation(P,"al"),wl:gl.getUniformLocation(P,"wl"),sl:gl.getUniformLocation(P,"sl"),dm:gl.getUniformLocation(P,"dm"),ks:gl.getUniformLocation(P,"ks"),rf:gl.getUniformLocation(P,"rf"),T:gl.getUniformLocation(P,"T"),P:P,a:gl.createTexture(),b:gl.createTexture()};
     
     /* water around the hull: shade, and rings when it lands */
     const Q=gl.createProgram();gl.attachShader(Q,mk(gl.VERTEX_SHADER,"#version 300 es\nin vec3 p;out vec2 q;uniform vec4 C;uniform vec2 S;void main(){q=p.xy;gl_Position=vec4((C.xy+p.xy*C.zw)/(S*.5),0.,1.);}"));
@@ -453,7 +453,8 @@ const Paper=(function(){
   const cl=function(x){return x<0?0:x>1?1:x;},E=function(t,a,b){const x=cl((t-a)/(b-a));return x*x*x*(x*(6*x-15)+10);},mix=function(a,b,k){return a+(b-a)*k;},PI=Math.PI;
   const LAND=5.2,T1=6.5;
   /* where the boat is let go: on the water, a little right of centre */
-  function spot(){const l=W>H;return {x:W*(l?.56:.5),w:l?Math.min(W*.27,H*.46):W*.56};}
+  let far=0,farT=0,boat=false;
+  function spot(){const l=W>H,k=far*far*(3-2*far);return {x:W*mix(l?.56:.5,l?.73:.70,k),w:mix(l?Math.min(W*.27,H*.46):W*.56,l?Math.max(74,Math.min(W*.075,118)):62,k)};}
   /* sheet point (x -1..1, s 0..D from the fold), layer 1 front / 0 back, region: b body, l r corners, e edge strip */
   function at3(x,s,f,rg,t,D){
     const th=E(t,.95,1.7)*PI,cr=E(t,rg==="l"?2.0:2.14,rg==="l"?2.55:2.69)*PI,br=E(t,f?2.7:2.8,f?3.2:3.3)*PI,m=E(t,3.25,4.25);
@@ -494,28 +495,38 @@ const Paper=(function(){
     gl.viewport(0,0,fc.width,fc.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(G.S,W,H,Math.max(W,H)*1.9);gl.uniform1i(G.A,0);gl.uniform1i(G.B,1);gl.uniform1f(G.al,1);gl.uniform1f(G.T,t);
     const n=v.length/6,wl=wy;
-    gl.uniform1f(G.al,1);gl.uniform1f(G.rf,0);gl.uniform1f(G.dm,E(t,3.,4.6));gl.uniform1f(G.wl,a>-.2?wl:-1e5);{const e=s2*.7,l=sea.surf(xf-e/W),q=sea.surf(xf+e/W);gl.uniform3f(G.sl,(q-l)*H/(2*e),ox,((q+l)/2-sy)*H/(e*e));}if(a>=0&&!frame.hit){frame.hit=true;sea.splash(xf,.62,.055);sea.splash(xf-.12,-.22,.05);sea.splash(xf+.12,-.22,.05);}if(a<0)frame.hit=false;
+    gl.uniform1f(G.al,1);gl.uniform1f(G.rf,0);gl.uniform1f(G.dm,E(t,3.,4.6));gl.uniform1f(G.ks,Math.min(1,S.w/260));gl.uniform1f(G.wl,a>-.2?wl:-1e5);{const e=s2*.7,l=sea.surf(xf-e/W),q=sea.surf(xf+e/W);gl.uniform3f(G.sl,(q-l)*H/(2*e),ox,((q+l)/2-sy)*H/(e*e));}if(a>=0&&!frame.hit){frame.hit=true;sea.splash(xf,.62,.055);sea.splash(xf-.12,-.22,.05);sea.splash(xf+.12,-.22,.05);}if(a<0)frame.hit=false;
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,n);
   }
-  function stop(){end=null;const b=document.body;b.classList.remove("folding");if(b.classList.contains("afloat")){b.classList.remove("afloat");clearTimeout(stop.t);const x=raf;stop.t=setTimeout(function(){if(raf&&!b.classList.contains("folding")&&!b.classList.contains("afloat")){cancelAnimationFrame(raf);raf=0;}},900);}else{cancelAnimationFrame(raf);raf=0;}}
+  function stop(){const b=document.body;b.classList.remove("folding");
+    if(boat&&!end){farT=at.v==="contact"?far:1;return;}
+    end=null;cancelAnimationFrame(raf);raf=0;}
+  /* kept for this visit: whoever sent a letter finds their boat on the sea, even after a reload */
+  function back_(){let k;try{k=sessionStorage.getItem("boat");}catch(_){}if(!k||still||!setup())return;
+    const go=function(){const c=sheet(document.createElement("canvas"));fc.width=W*D;fc.height=H*D;load(0,G.a,c);load(1,G.b,c);boat=true;far=farT=1;frame.hit=true;document.body.classList.add("afloat");run(40);};
+    if(tile.complete)go();else tile.addEventListener("load",go,{once:true});}
+  let clean=false;
+  function run(t){let last=0;cancelAnimationFrame(raf);const step=function(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;far+=(farT-far)*Math.min(1,dt*.75);
+      const y=sea.surf(spot().x/W);if(y>1.25||y<-.12){if(!clean){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);clean=true;}}else{clean=false;frame(t);}
+      raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
   function fold(done){
-    if(end)return;cancelAnimationFrame(raf);raf=0;clearTimeout(stop.t);
+    if(end)return;cancelAnimationFrame(raf);raf=0;boat=false;far=farT=0;frame.hit=false;document.body.classList.remove("afloat");
     if(still||!setup()){sea.level(AFLOAT());document.body.classList.remove("paper");done();return;}
     const back=sheet(document.createElement("canvas")),front=print(sheet(document.createElement("canvas")));
     fc.width=W*D;fc.height=H*D;load(0,G.a,front);load(1,G.b,back);
     if(document.activeElement)document.activeElement.blur();
     sea.jump(1.32);let tilt=false,last=0,t=0,said=false;
-    const say=function(){if(said)return;said=true;end=null;const b=document.body.classList;b.add("afloat");b.remove("folding","paper");done();};
-    end=function(){t=Math.max(t,T1);sea.jump(AFLOAT());say();};
+    const say=function(){if(said)return;said=true;end=null;boat=true;try{sessionStorage.setItem("boat","1");}catch(_){}const b=document.body.classList;b.add("afloat");b.remove("folding","paper");done();};
+    end=function(){t=Math.max(t,T1);sea.jump(AFLOAT());};
     const step=function(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;
       if(!tilt&&t>1.5){tilt=true;sea.level(AFLOAT(),.42);}
       frame(t);if(!said&&t<T1)document.body.classList.add("folding");
-      if(t>=T1)say();raf=requestAnimationFrame(step);};
+      if(t>=T1){say();run(t);return;}raf=requestAnimationFrame(step);};
     raf=requestAnimationFrame(step);
   }
   addEventListener("resize",function(){if(document.body.classList.contains("afloat")){W=innerWidth;H=innerHeight;fc.width=W*D;fc.height=H*D;}});
   fc.addEventListener("click",function(){if(end)end();});
-  return {lay:lay,fold:fold,stop:stop,frame:frame};
+  return {lay:lay,fold:fold,stop:stop,back:back_};
 })();
 /* POST: address of the form service that delivers the letter. Empty = nothing is delivered, so a published page must not say "sent". */
 const POST="",PREVIEW=!/github\.io$/.test(location.hostname);
@@ -551,7 +562,7 @@ $("contact").addEventListener("input",function(e){if(e.target.name){form[e.targe
 $("contact").addEventListener("submit",function(e){e.preventDefault();const m=[].filter.call(e.target.elements,function(i){return i.name&&!form[i.name];});m.forEach(function(i){i.parentNode.classList.add("miss");});if(m.length){m[0].focus();return;}send();});
 addEventListener("scroll",function(){if(at.v!=="work")return;const left=document.documentElement.scrollHeight-innerHeight-scrollY;sea.level(left<innerHeight*.42?.50:-.25);},{passive:true});
 addEventListener("keydown",function(e){if(e.key==="Escape"){if(at.v==="work")go(at.r);else if(at.v!=="home")go("home");}});
-addEventListener("hashchange",render);render();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlots);
+addEventListener("hashchange",render);render();Paper.back();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlots);
 })();
 </script>
 </body>
