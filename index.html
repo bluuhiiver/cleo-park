@@ -993,8 +993,8 @@ const pfFilm = (function(){
   if(!v || !home) return noop;
   try{
     if(window.matchMedia && window.matchMedia("(max-width:640px)").matches){
-      v.src="assets/passionfruit-drop-mobile.mp4?v=33";
-      v.poster="assets/passionfruit-drop-mobile-poster.jpg?v=33";
+      v.src="assets/passionfruit-drop-mobile.mp4?v=34";
+      v.poster="assets/passionfruit-drop-mobile-poster.jpg?v=34";
       v.load();
     }
   }catch(_){}
@@ -1010,9 +1010,9 @@ const pfFilm = (function(){
     v.hidden=false;
     park();
     try{ v.pause(); }catch(_){}
-    try{ v.currentTime=PF_START; v.playbackRate=0.7; }catch(_){}
+    try{ v.currentTime=PF_START; v.playbackRate=1.0; }catch(_){}
     v.style.transition="opacity .5s ease";
-    let p=null; try{ p=v.play(); v.playbackRate=0.7; }catch(_){}
+    let p=null; try{ p=v.play(); v.playbackRate=1.0; }catch(_){}
     if(p && p.catch) p.catch(function(){ /* blocked → the poster frame stays visible */ });
     requestAnimationFrame(function(){ if(active) v.style.opacity="1"; });
   }
