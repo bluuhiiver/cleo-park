@@ -529,9 +529,9 @@ input.slot-in::placeholder,.slot .slot-in::placeholder,.slot input::placeholder,
 /* ============ v21 · Screen 2 · passionfruit film plays by itself BEHIND the text (white → multiply, z-index 1) ============ */
 .pf-film{position:fixed;inset:0;width:100vw;height:100svh;object-fit:cover;object-position:50% 50%;display:block;z-index:1;pointer-events:none;mix-blend-mode:multiply;background:transparent;opacity:0;transform:translate3d(0,var(--pf-y,0px),0);will-change:opacity,transform;backface-visibility:hidden;-webkit-user-select:none;user-select:none}
 .pf-film[hidden]{display:none!important}
-/* phone portrait: never blow a 16:9 film up to fill 390×844 — keep it 140vw wide, 16:9, centred in the upper half */
+/* phone portrait: full-height bleed so the golden juice drips all the way off the bottom edge with zero horizontal cut line */
 @media (max-width:640px){
-  .pf-film{inset:auto;top:calc(env(safe-area-inset-top,0px) + 9svh);left:50%;right:auto;width:140vw;max-width:140vw;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%;transform:translate3d(-50%,var(--pf-y,0px),0)}
+  .pf-film{inset:0;top:0;left:0;right:0;width:100vw;max-width:100vw;height:100svh;aspect-ratio:auto;object-fit:cover;object-position:50% 42%;transform:translate3d(0,var(--pf-y,0px),0)}
 }
 
 /* v21 · keep the Home text stack crisp while the film passes behind it — a quiet white halo + frosted pills (invisible on the white page) */
