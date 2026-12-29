@@ -50,6 +50,7 @@ body.nogl{background:#fff url(assets/sea-poster.jpg) bottom/100% 55% no-repeat f
 .turning .nav,.turning .nav *{transition:color .55s .75s!important}
 .turning:not(.deep) .nav,.turning:not(.deep) .nav *{transition:color .35s!important}
 .reading .nav{position:absolute}
+.athome,.deep{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.athome{touch-action:pinch-zoom}.deep{touch-action:pan-y pinch-zoom}
 main section{display:none;position:relative;z-index:2}
 main section.show{display:block}
 /* titles in the water */
@@ -117,6 +118,7 @@ body.paper{--blue:#1d46c6}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 /* the strips behind a phone browser's bars: sky above, sea below */
 html:has(body.athome:not(.nogl)),html:has(body.afloat:not(.paper):not(.reading):not(.deep)){background:#03060f linear-gradient(#fff 50%,#03060f 50%) 0 calc(60svh - 1500px)/100% 3000px no-repeat}
+html:has(body.tide:not(.nogl)){background:#03060f linear-gradient(#fff,#fff) 0 0/100% calc(100% - 200px) no-repeat}
 html:has(body.deep:not(.nogl)){background:#040914}
 /* no WebGL: a still sea that keeps out of the way of the text */
 .nogl{background:none!important}.nogl::before{content:"";position:fixed;left:0;right:0;bottom:0;height:70svh;z-index:-1;pointer-events:none;background:url(assets/sea-poster.jpg) top center/cover no-repeat;clip-path:polygon(0 1.2%,8% .5%,18% .2%,30% .9%,42% 1.5%,55% 1.1%,67% .3%,78% .4%,89% 1.2%,100% .7%,100% 100%,0 100%);transition:height 1.6s cubic-bezier(.4,0,.2,1),opacity .8s}
@@ -197,19 +199,19 @@ const WORKS = [
    ]},
 
   {id:"horizon", hook:"Schedule, budget and locations for an 18-person crew", hookKr:"제작진 18명의 일정·예산·로케이션", no:"04", code:"CP–04", cat:"Film & Festival", krtitle:"생각의 지평",
-   title:"Horizon of Thought", tag:"Line Producer", year:"2025",
+   title:"Where the Gaze Meets", tag:"Line Producer", year:"2025",
    lead:"Built the full production timeline and daily call sheets, coordinated an 18-person crew, tracked the budget, scouted locations and ran the set on shoot days.",
    sub:"전체 제작 타임라인과 일자별 콜시트를 만들고 제작진 18명의 일정을 조율했습니다. 예산 시트 작성과 지출 관리, 로케이션 섭외, 촬영일 현장 운영까지 맡았습니다.",
    stats:[["18","CREW"]],
    tags:["Line Producing","Short Film"],
    gallery:"two",
-   video:{vimeo:"1166412729?h=0d3c78e8cc", title:"Horizon of Thought, short film", note:["The film is password protected. Ask me for it.","비밀번호가 걸려 있어요. Contact로 물어봐 주세요."]},
+   video:{vimeo:"1166412729?h=0d3c78e8cc", title:"Where the Gaze Meets, short film", note:["The film is password protected. Ask me for it.","비밀번호가 걸려 있어요. Contact로 물어봐 주세요."]},
    images:[
      {src:"assets/horizon-still-1.webp", w:1920, h:957,
-      alt:"Still from Horizon of Thought: people sitting on a bench under a willow tree in a park.",
+      alt:"Still from Where the Gaze Meets: people sitting on a bench under a willow tree in a park.",
       cap:0},
      {src:"assets/horizon-still-2.webp", w:1600, h:900,
-      alt:"Still from Horizon of Thought: a monitor showing a wall of pinned cards in an office.",
+      alt:"Still from Where the Gaze Meets: a monitor showing a wall of pinned cards in an office.",
       cap:0}
    ]},
 
@@ -284,7 +286,7 @@ const ROOM={film:"Film & Festival",growth:"Global & Growth",projects:"Projects"}
 /* ---------- sea ---------- */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf,Rp;uniform float RK,PX;uniform float SM,EN,DR,HX;
+uniform vec2 R;uniform vec4 B;uniform float T,mx,night,asA,asB,duA,duB;uniform vec2 M;uniform float ME,LV,DK;uniform sampler2D A,Bt;uniform sampler2D Sf,Rp;uniform float RK,PX;uniform float SM,EN,DR,HX;uniform vec4 Q[28];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
@@ -324,6 +326,12 @@ void main(){
  vec2 w=vec2(fb(q*2.2+vec2(T*.05,T*.035)),fb(q*2.2+vec2(5.2-T*.04,1.3+T*.05)))-.47;
  float chg=mx*(1.-mx)*4.*(1.-step(.5,duA)*step(.5,duB));
  vec2 wv=w*(.016+.12*chg);
+ /* touch: a tap sends rings across the water, a drag wakes the plankton */
+ float DD=R.x>R.y?R.y/800.:R.x/390.;float glow=0.,ring=0.;
+ for(int i=0;i<28;i++){vec4 k=Q[i];float a=T-k.z;if(k.w>0.&&a<4.){vec2 v=(px-k.xy)/DD;v.y*=2.3;float r=length(v);
+  if(k.w>1.5){float e=0.;for(int j=0;j<3;j++){float b=a-float(j)*.32;if(b>0.){float z=(r-6.-b*120.)/(6.+b*9.);e+=exp(-z*z)*exp(-b*1.35)*(1.-float(j)*.28);}}
+   ring+=e;wv+=v/(r+1.)*e*.020;glow+=exp(-r*r/900.)*exp(-a*2.2)*.9;}
+  else if(r<160.){float z=20.+a*16.;glow+=exp(-r*r/(z*z))*exp(-a*.95)*k.w*.85;}}}
  vec2 sf=surf(px.x);float D1=R.x>R.y?R.y/800.:R.x/390.;float dp=sf.x-px.y;
  vec3 a=lay(A,px,wv,asA,duA,dp),b=lay(Bt,px,wv,asB,duB,dp);
  float th=fb(q*3.1+9.)*.75+fb(q*11.)*.25;
@@ -341,9 +349,13 @@ void main(){
   vec2 gc=ec*vec2(1.25,1.5);float r1=texture2D(Rp,gc+vec2(T*.021,T*.034)).r,r2=texture2D(Rp,gc*1.13+vec2(-T*.027,T*.019)+.41).r;
   float glnt=smoothstep(1.00,1.34,r1+r2);c+=(vec3(.80,.90,1.)*glnt*1.7+vec3(.035,.062,.105))*path*ME;}
  vec2 bp=px/R.y;float bb=bub(bp+3.7,41.,3.2)+.7*bub(bp+9.1,67.,4.2);c+=vec3(.30,.42,.58)*bb*EN*.35*smoothstep(6.,24.,y)*exp(-y/200.);
+ if(glow+ring>.002){vec2 pc=ec*vec2(2.6,3.6);float s1=texture2D(Rp,pc+vec2(T*.02,-T*.015)).r,s2=texture2D(Rp,pc*1.31+vec2(-T*.017,T*.022)+.23).r;
+  float sp=smoothstep(.92,1.26,s1+s2);glow=min(glow,1.5);c+=vec3(.06,.46,1.)*glow*(.46+1.3*sp)+vec3(.50,.92,1.)*sp*sp*glow*1.9+vec3(.20,.42,.72)*min(ring,1.2)*(.75+1.8*sp);}
  c=mix(vec3(1.),c,wash);
  float gr=(h(px+fract(T)*91.)-.5)*.022;c+=gr*(1.-smoothstep(.85,1.,c.r));
  gl_FragColor=vec4(c,1.);}`;
+/* iPhones zoom the page when a small field, like the film's password box, is tapped; pinch zoom still works there */
+if(/iP(hone|ad|od)/.test(navigator.userAgent))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sea=(function(){
   const cv=document.getElementById('sea'),gl=cv.getContext('webgl',{alpha:false,antialias:false});
@@ -355,7 +367,7 @@ const sea=(function(){
   gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','Sf','Rp','RK','PX','duA','duB','M','ME','A','Bt'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
+  const U={};['R','B','T','LV','DK','mx','night','asA','asB','SM','EN','DR','HX','Sf','Rp','RK','PX','duA','duB','M','ME','A','Bt','Q'].forEach(function(k){U[k]=gl.getUniformLocation(P,k);});
   function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]);});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255]));return t;}
   function vid(src,loop,du,pre){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=loop;v.preload=pre;v.src=src;return {el:v,v:true,t:tex(),as:1.2,du:du,ok:false};}
   function img(src){const i=new Image(),o={el:i,t:tex(),as:1,du:0,ok:false,load:function(){if(!i.src)i.src=src;return o;}};i.onload=function(){gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);o.as=i.naturalWidth/i.naturalHeight;o.ok=true;};return o;}
@@ -394,6 +406,16 @@ const sea=(function(){
   addEventListener('resize',size);size();
   let px=-9999,py=-9999,tx=-9999,ty=-9999,me=0,mt=0;
   addEventListener('pointermove',function(e){tx=e.clientX*D;ty=(H-e.clientY)*D;if(px<-999){px=tx;py=ty;}mt=1;},{passive:true});
+  /* fingers and clicks */
+  const Q=new Float32Array(112);let qi=0,hold=null;
+  function mark(e,k){const i=qi%28*4;qi++;Q[i]=e.clientX*D;Q[i+1]=(H-e.clientY)*D;Q[i+2]=T;Q[i+3]=k;}
+  const wetAt=function(e){return 1-e.clientY/H<at_(e.clientX/W)-.01;};
+  addEventListener('pointerdown',function(e){if(still||e.button>0||e.target.closest('input,iframe'))return;const x=e.clientX/W,s=at_(x);if(s<.03)return;hold={x:e.clientX,y:e.clientY};
+    if(wetAt(e)){mark(e,2);const d=s-(1-e.clientY/H);if(d<.16)splash(x,.26*(1-d/.16),.04);}else splash(x,.34,.035);},{passive:true});
+  addEventListener('pointermove',function(e){if(!hold)return;if(e.pointerType==='mouse'&&!e.buttons){hold=null;return;}const dx=e.clientX-hold.x,dy=e.clientY-hold.y,l=Math.hypot(dx,dy);if(l<13)return;
+    if(wetAt(e)){const n=Math.min(6,Math.max(1,Math.round(l/26)));for(let i=1;i<=n;i++)mark({clientX:hold.x+dx*i/n,clientY:hold.y+dy*i/n},Math.min(1,.45+l/60));}
+    const x=e.clientX/W,d=Math.abs(1-e.clientY/H-at_(x));if(d<.10)splash(x,Math.max(-.12,Math.min(.12,dy*.006)),.035);hold={x:e.clientX,y:e.clientY};},{passive:true});
+  ['pointerup','pointercancel','blur'].forEach(function(n){addEventListener(n,function(){hold=null;});});
   function up(o){if(o.v&&o.el.readyState>=2){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,o.el);o.as=o.el.videoWidth/o.el.videoHeight;o.ok=o.film=true;}}
   function up0(o){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);up(o);}
   let last=0,T=0;const ez=function(x){return x*x*(3-2*x);};
@@ -418,7 +440,7 @@ const sea=(function(){
     water(still?0:dt);gl.uniform1i(U.Sf,3);gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,rpt);gl.uniform1i(U.Rp,5);gl.uniform1f(U.RK,rok?.62:0);gl.uniform1f(U.PX,D*(W<700?.62:.92));gl.uniform1f(U.EN,en);gl.uniform1f(U.DR,still?0:dr);gl.uniform1f(U.HX,hx);gl.uniform1f(U.SM,S.sea.film?0:1);
     gl.uniform1f(U.T,T);gl.uniform1f(U.LV,L);gl.uniform1f(U.DK,dk);gl.uniform1f(U.mx,nxt?ez(mx):0);gl.uniform1f(U.night,ng);
     gl.uniform1f(U.asA,cur.as);gl.uniform1f(U.asB,b.as);gl.uniform1f(U.duA,cur.du);gl.uniform1f(U.duB,b.du);
-    gl.uniform2f(U.M,px,py);gl.uniform1f(U.ME,still?0:me);
+    for(let i=3;i<112;i+=4)if(Q[i]&&T-Q[i-1]>4)Q[i]=0;gl.uniform4fv(U.Q,Q);gl.uniform2f(U.M,px,py);gl.uniform1f(U.ME,still?0:me);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   requestAnimationFrame(fr);
@@ -644,7 +666,7 @@ function render(){
   document.querySelectorAll(".nav [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===(at.r||at.v));});
   scrollTo(0,0);sea.deep(at.v==="list"?1:0);
   document.title="Cleo Park"+(at.v==="work"?", "+at.w.title:at.v==="list"?", "+at.r.charAt(0).toUpperCase()+at.r.slice(1):at.v==="contact"?", Contact":at.v==="about"?", About":"");
-  Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
+  document.body.classList.remove('tide');Paper.stop();document.body.classList.toggle('paper',at.v==='contact');
   if(at.v==="home"){preview(null);}
   else if(at.v==="list"){
     renderList();
@@ -664,7 +686,7 @@ $("rooms").addEventListener("pointerleave",function(e){if(e.pointerType==="mouse
 $("lang").addEventListener("click",function(){kr=!kr;this.textContent=kr?"EN":"KR";this.setAttribute("aria-label",kr?"Switch to English":"한국어로 보기");document.documentElement.lang=kr?"ko":"en";try{localStorage.setItem("lang",kr?"ko":"en");}catch(e){}if(at.v==="work"){wet=0;renderWork(at.w);}else if(at.v==="about"){wet=0;renderAbout();}else if(at.v==="list")renderList();});
 $("contact").addEventListener("input",function(e){if(e.target.name){form[e.target.name]=e.target.value.trim();e.target.parentNode.classList.remove("miss");$("contact").querySelector(".hint").textContent="";e.target.parentNode.classList.toggle("full",!!e.target.value.trim());fitSlots();}});
 $("contact").addEventListener("submit",function(e){e.preventDefault();const m=[].filter.call(e.target.elements,function(i){return i.name&&(!form[i.name]||(i.name==="email"&&!/^\S+@\S+\.\S+$/.test(form.email)));});m.forEach(function(i){i.parentNode.classList.add("miss");});if(m.length){$("contact").querySelector(".hint").textContent=form[m[0].name]?"That email looks incomplete.":"Fill in the yellow "+(m.length>1?"blanks":"blank")+" first.";m[0].focus();return;}send();});
-addEventListener("scroll",function(){if(at.v!=="work"&&at.v!=="about")return;const left=document.documentElement.scrollHeight-innerHeight-scrollY;sea.level(left<innerHeight*.42?.50:-.25);},{passive:true});
+addEventListener("scroll",function(){if(at.v!=="work"&&at.v!=="about")return;const left=document.documentElement.scrollHeight-innerHeight-scrollY;const up=left<innerHeight*.42;document.body.classList.toggle('tide',up);sea.level(up?.46:-.25);},{passive:true});
 addEventListener("keydown",function(e){if(e.key==="Escape"){if(at.v==="work")go(at.r);else if(at.v!=="home")go("home");}});
 try{if(localStorage.getItem("lang")==="ko"&&!kr)$("lang").click();}catch(e){}
 addEventListener("hashchange",render);render();Paper.back();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlots);
