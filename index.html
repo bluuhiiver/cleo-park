@@ -86,7 +86,7 @@ main section.show{display:block}
 #work .pics img{display:block;width:100%;height:auto}
 #work figure{margin:0}#work figcaption{margin-top:9px;color:var(--soft);font-size:15px}#work .pics.duo{grid-template-columns:repeat(2,1fr);align-items:start}#work .pics .wide{grid-column:1/-1}
 #work .pics.three{grid-template-columns:repeat(3,1fr)}
-#work .pics.narrow{max-width:640px}#work .pics.strip{grid-template-columns:repeat(4,1fr);gap:6px;max-width:880px}
+#work .pics.narrow{max-width:640px}#work .pics.strip{grid-template-columns:repeat(3,1fr);gap:6px;max-width:760px}
 #work iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 #work .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;margin-top:clamp(60px,9vw,120px);font-family:var(--serif);font-size:var(--big);letter-spacing:-.022em}#work .more button{padding:.2em 0;color:var(--soft);transition:color .5s}#work .more .next{color:var(--blue)}
 #work .more button:hover{color:var(--ink)}
@@ -176,10 +176,12 @@ const WORKS = [
    tags:["Print Traffic","DCP","Subtitles","Interviews"],
    gallery:"single",
    images:[
-     {src:"assets/riiff-call-1.webp", w:660, h:440, alt:"Cleo Park on a video call, looking away from the camera.", cap:0},
-     {src:"assets/riiff-call-2.webp", w:660, h:440, alt:"A filmmaker explaining with his hands during the interview.", cap:0},
-     {src:"assets/riiff-call-3.webp", w:660, h:440, alt:"The filmmaker listening, hands folded.", cap:0},
-     {src:"assets/riiff-call-4.webp", w:660, h:440, alt:"Cleo Park listening during the interview.", cap:0}
+     {src:"assets/riiff-talk-1.webp", w:660, h:440, alt:"A filmmaker listening with his hands folded.", cap:0},
+     {src:"assets/riiff-talk-2.webp", w:660, h:440, alt:"Cleo Park asking a question on a video call.", cap:0},
+     {src:"assets/riiff-talk-3.webp", w:660, h:440, alt:"A filmmaker in clear glasses, listening.", cap:0},
+     {src:"assets/riiff-talk-4.webp", w:660, h:440, alt:"Cleo Park listening during the interview.", cap:0},
+     {src:"assets/riiff-talk-5.webp", w:660, h:440, alt:"A filmmaker answering, hand at his chin.", cap:0},
+     {src:"assets/riiff-talk-6.webp", w:660, h:440, alt:"A member of a film team smiling at the camera.", cap:0}
    ]},
 
   {id:"gujiff", hook:"Led the rebrand and brought in 180+ paid guests", hookKr:"리브랜딩 총괄, 유료 관객 누적 180명+", no:"02", code:"CP–02", cat:"Film & Festival", krtitle:"GUJIff 독립영화 상영회",
@@ -504,7 +506,7 @@ const ko=function(t){return kr&&KO[t]||t;},when=function(w){return kr?w.year.rep
 const FILMKR=["alien","horizon","nine"],SHORT={gujiff:"GUJIff",irumi:"Irumi",jbs:"JBS",xdinary:"Xdinary Heroes"};
 const name=function(w){return !kr?w.title:FILMKR.indexOf(w.id)>=0?w.krtitle:SHORT[w.id]||w.title;};
 const also=function(w){return kr&&w.krtitle&&FILMKR.indexOf(w.id)<0?w.krtitle:"";};
-function pics(im){return im.length?'<div class="pics'+(im.some(function(i){return i.wide;})?' duo':im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+(/-call-/.test(im[0].src)?' strip':'')+'">'+im.map(function(i){return '<figure'+(i.wide?' class="wide"':'')+'><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy" decoding="async">'+(i.cap?'<figcaption>'+esc(i.cap[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
+function pics(im){return im.length?'<div class="pics'+(im.some(function(i){return i.wide;})?' duo':im.length===3?' three':'')+(im.length===1&&im[0].h>im[0].w?' narrow':'')+(/-talk-/.test(im[0].src)?' strip':'')+'">'+im.map(function(i){return '<figure'+(i.wide?' class="wide"':'')+'><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.alt)+'" loading="lazy" decoding="async">'+(i.cap?'<figcaption>'+esc(i.cap[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
 function vids(w){const v=w.video?[].concat(w.video):[];return v.length?'<div class="pics'+(v.length>1?' duo':'')+'">'+v.map(function(x){return '<figure><iframe src="'+(x.vimeo?'https://player.vimeo.com/video/'+esc(x.vimeo)+'&dnt=1':'https://www.youtube-nocookie.com/embed/'+esc(x.id))+'" title="'+esc(x.title)+'" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'+(x.note?'<figcaption>'+esc(x.note[kr?1:0])+'</figcaption>':'')+'</figure>';}).join('')+'</div>':'';}
 /* a line shows as soon as the water has dropped below it */
 let uncoverId=0,wet=1;
